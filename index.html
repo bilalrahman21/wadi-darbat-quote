@@ -11,8 +11,6 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="WD Quotes">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --navy:#12304f; --navy2:#1d4670; --teal:#0f7a6e; --teal-l:#e3f3f0;
@@ -94,7 +92,7 @@ label.f input:focus,label.f select:focus,label.f textarea:focus{border-color:var
 .hist .s{font-size:12.5px;color:var(--mut)}
 .hist button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 11px;font-weight:700;font-size:13px;color:var(--navy)}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
-nav.tabs button{flex:1;border:0;background:none;padding:8px 4px;border-radius:10px;font-size:12px;font-weight:700;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}
+nav.tabs button{flex:1;border:0;background:none;padding:8px 2px;border-radius:10px;font-size:11px;font-weight:700;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}
 nav.tabs button.on{color:var(--navy);background:#eef2f7}
 nav.tabs svg{width:22px;height:22px}
 .badge{position:absolute;top:3px;left:calc(50% + 6px);background:var(--red);color:#fff;border-radius:999px;font-size:11px;min-width:18px;height:18px;padding:0 5px;display:grid;place-items:center}
@@ -105,6 +103,47 @@ nav.tabs svg{width:22px;height:22px}
 .sheet h2{margin:0 0 12px;font-size:17px}
 #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%)}
+.daycard{background:var(--navy);color:#fff;border:0}
+.daycard .dl{display:flex;justify-content:space-between;align-items:center;font-size:13px;opacity:.85}
+.daycard .big{font-size:30px;font-weight:800;margin:6px 0 10px;letter-spacing:-.5px}
+.daycard .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.daycard .modes div{background:rgba(255,255,255,.1);border-radius:10px;padding:8px 10px;font-size:12px}
+.daycard .modes b{display:block;font-size:15px;margin-top:2px}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:800}
+.pill.open{background:#d8f3ec;color:#0b5e55}
+.pill.closed{background:#ffe6df;color:#a5321f}
+.sync{font-size:12px;margin-top:10px;opacity:.85}
+.banner{background:#fff4e0;border:1px solid #f3d29a;border-radius:12px;padding:12px;margin:12px 16px;font-size:13.5px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.banner button{border:0;background:#b7791f;color:#fff;border-radius:9px;padding:8px 12px;font-weight:800;font-size:13px;white-space:nowrap}
+.addrow{display:flex;gap:8px}
+.addrow input{flex:1;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:16px;min-width:0}
+.addrow button{border:0;background:var(--navy);color:#fff;border-radius:10px;padding:0 16px;font-weight:800}
+.item{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item .nm{flex:1;min-width:0}
+.item .t{font-weight:700}
+.item .s{font-size:12.5px;color:var(--mut);margin-top:1px}
+.item .amt{font-weight:800;white-space:nowrap}
+.sbtn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 10px;font-weight:800;font-size:13px;color:var(--navy);white-space:nowrap}
+.sbtn.g{background:var(--teal);border-color:var(--teal);color:#fff}
+.sbtn.i{padding:7px 9px;min-width:34px}
+.item.done{opacity:.5}
+.item.done .t{text-decoration:line-through}
+.num{width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800;flex:0 0 auto}
+.item.done .num{background:var(--teal)}
+.rbar{display:flex;gap:5px;margin-top:7px;align-items:center}
+.rbar .sbtn{padding:6px 9px;font-size:12.5px}
+.rbar .sbtn.i{min-width:30px;padding:6px 7px}
+.rbar .sp{flex:1}
+.rowbtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.segtop{margin:12px 16px 0}
+.dayh{display:flex;justify-content:space-between;align-items:center;width:100%;background:none;border:0;padding:12px 0;text-align:left;border-top:1px solid var(--line)}
+.dayh:first-child{border-top:0}
+.muted{color:var(--mut);font-size:13px}
+.chk{width:24px;height:24px;border-radius:7px;border:2px solid var(--line);flex:0 0 auto;display:grid;place-items:center;color:#fff;font-weight:900;font-size:14px}
+.on .chk{background:var(--teal);border-color:var(--teal)}
+.sheet.tall{max-height:88vh;overflow:auto}
+.locline{font-size:12.5px;color:var(--mut);margin-top:6px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -169,8 +208,90 @@ nav.tabs svg{width:22px;height:22px}
     <p class="hint" id="pdfHint"></p>
   </section>
 
+
+  <!-- COLLECT -->
+  <section id="tab-collect" hidden>
+    <div class="seg segtop" id="colSeg"><button type="button" data-v="today" class="on">Today</button><button type="button" data-v="history">History</button></div>
+    <div id="colToday">
+      <div id="oldDayBanner"></div>
+      <div class="card daycard">
+        <div class="dl"><span id="dayLabel"></span><span id="dayPill" class="pill open">OPEN</span></div>
+        <div class="big" id="dayTotal">AED 0.00</div>
+        <div class="modes"><div>Cash<b id="dCash">0.00</b></div><div>Cheque<b id="dChq">0.00</b></div><div>Bank<b id="dBank">0.00</b></div></div>
+        <div class="sync" id="syncLine"></div>
+      </div>
+      <div class="card">
+        <h2>To collect today</h2>
+        <div class="addrow"><input id="pendIn" list="custList" placeholder="Type customer name" autocomplete="off" enterkeyhint="done"><button id="pendAdd" type="button">Add</button></div>
+        <div id="pendList" style="margin-top:6px"></div>
+        <button id="pendRoute" class="btn s" type="button" style="margin-top:10px;width:100%" hidden>Plan route for these customers</button>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><h2 style="margin:0" id="entTitle">Collected</h2><button id="addCol" class="sbtn g" type="button">+ Add collection</button></div>
+        <div id="entList"></div>
+      </div>
+      <div class="btns">
+        <button id="closeDay" class="btn p" type="button">Close day</button>
+        <button id="reopenDay" class="btn s" type="button" hidden>Reopen today</button>
+      </div>
+    </div>
+    <div id="colHistory" hidden>
+      <div class="card">
+        <h2>This month by customer</h2>
+        <label class="f" style="margin-bottom:8px">Month<input id="monthPick" type="month"></label>
+        <div id="monthList"></div>
+      </div>
+      <div class="card">
+        <h2>Past days</h2>
+        <div id="dayList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROUTE -->
+  <section id="tab-route" hidden>
+    <div class="seg segtop" id="rtSeg"><button type="button" data-v="plan" class="on">Today's route</button><button type="button" data-v="cust">Customers</button><button type="button" data-v="saved">Saved routes</button></div>
+    <div id="rtPlan">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h2 style="margin:0" id="rtTitle">Stops</h2><button id="rtAdd" class="sbtn g" type="button">+ Add stops</button></div>
+        <div class="rowbtns" style="justify-content:flex-start;margin-bottom:4px">
+          <button id="rtFromPend" class="sbtn" type="button">From collection list</button>
+          <button id="rtSort" class="sbtn" type="button">Sort nearest-first</button>
+          <button id="rtClear" class="sbtn" type="button">Clear</button>
+        </div>
+        <div id="rtList"></div>
+      </div>
+      <div class="btns">
+        <button id="rtOpen" class="btn wa" type="button">Open next stops in Google Maps</button>
+        <button id="rtSave" class="btn s" type="button">Save as a regular route</button>
+      </div>
+      <p class="hint">Google Maps can take up to 4 stops at a time from a phone browser, so this opens your next 4 unfinished stops. "Nearest-first" uses straight-line distance, not traffic.</p>
+    </div>
+    <div id="rtCust" hidden>
+      <div class="card">
+        <div class="addrow"><input id="custSearch" type="search" placeholder="Search customers" autocomplete="off"><button id="custNew" type="button">+ New</button></div>
+        <div id="custListView" style="margin-top:6px"></div>
+      </div>
+    </div>
+    <div id="rtSaved" hidden>
+      <div class="card"><h2>Saved routes</h2><div id="savedList"></div></div>
+    </div>
+  </section>
+
   <!-- SETTINGS -->
   <section id="tab-settings" hidden>
+    <div class="card">
+      <h2>Google Sheet (collections backup)</h2>
+      <div class="grid">
+        <label class="f full">Web app URL<input data-s="sheetUrl" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"></label>
+        <label class="f full">Secret key<input data-s="sheetKey" autocomplete="off"></label>
+      </div>
+      <div class="sync" id="syncLine2" style="color:var(--mut)"></div>
+      <div class="btns" style="margin:12px 0 0;grid-template-columns:1fr 1fr">
+        <button id="syncNow" class="btn s" type="button">Sync now</button>
+        <button id="restoreBtn" class="btn s" type="button">Restore from sheet</button>
+      </div>
+    </div>
     <div class="card">
       <h2>Your company (printed on every quote)</h2>
       <div class="grid">
@@ -216,6 +337,8 @@ nav.tabs svg{width:22px;height:22px}
 <nav class="tabs">
   <button type="button" data-tab="products" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 12h18M3 17h12"/></svg>Products</button>
   <button type="button" data-tab="quote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Quote<span class="badge" id="badge"></span></button>
+  <button type="button" data-tab="collect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M16 12h2M2 10h20M6 3h12"/></svg>Collect</button>
+  <button type="button" data-tab="route"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Route</button>
   <button type="button" data-tab="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
 </nav>
 
@@ -245,6 +368,74 @@ nav.tabs svg{width:22px;height:22px}
     <div class="btns" style="margin:16px 0 0;grid-template-columns:1fr 1fr">
       <button id="cfNo" class="btn s" type="button">Cancel</button>
       <button id="cfYes" class="btn p" type="button">Yes, continue</button>
+    </div>
+  </div>
+</div>
+
+
+<datalist id="custList"></datalist>
+
+<div id="colModal" class="modal" hidden>
+  <div class="sheet tall">
+    <h2 id="colMTitle">Add collection</h2>
+    <div class="grid">
+      <label class="f full">Customer<input id="cmName" list="custList" autocomplete="off"></label>
+      <label class="f full">Amount (AED)<input id="cmAmt" type="number" inputmode="decimal" step="0.01" min="0"></label>
+      <div class="f full">Paid by
+        <div class="seg" id="cmMode"><button type="button" data-v="Cash" class="on">Cash</button><button type="button" data-v="Cheque">Cheque</button><button type="button" data-v="Bank">Bank transfer</button></div>
+      </div>
+      <label class="f" data-chq>Cheque no.<input id="cmChq" autocomplete="off"></label>
+      <label class="f" data-chq>Cheque date<input id="cmChqDate" type="date"></label>
+      <label class="f full">Note (optional)<input id="cmNote" autocomplete="off"></label>
+    </div>
+    <div class="btns" style="margin:16px 0 0;grid-template-columns:1fr 1fr">
+      <button id="cmCancel" class="btn s" type="button">Cancel</button>
+      <button id="cmSave" class="btn p" type="button">Save</button>
+    </div>
+    <button id="cmDelete" class="btn s" type="button" style="width:100%;margin-top:10px;color:var(--red)" hidden>Delete this entry</button>
+  </div>
+</div>
+
+<div id="custModal" class="modal" hidden>
+  <div class="sheet tall">
+    <h2 id="cuTitle">Customer</h2>
+    <div class="grid">
+      <label class="f full">Name<input id="cuName" autocomplete="off"></label>
+      <label class="f">Phone<input id="cuPhone" type="tel" autocomplete="off"></label>
+      <label class="f">Area<input id="cuArea" autocomplete="off" placeholder="e.g. Karama"></label>
+      <div class="f full">Location
+        <div class="btns" style="margin:6px 0 0;grid-template-columns:1fr"><button id="cuHere" class="btn s" type="button">📍 Save my current location</button></div>
+        <label class="f" style="margin-top:8px">…or paste a Google Maps / WhatsApp location link<input id="cuLink" autocomplete="off" placeholder="https://maps.google.com/…"></label>
+        <div class="locline" id="cuLoc"></div>
+      </div>
+    </div>
+    <div class="btns" style="margin:16px 0 0;grid-template-columns:1fr 1fr">
+      <button id="cuCancel" class="btn s" type="button">Cancel</button>
+      <button id="cuSave" class="btn p" type="button">Save</button>
+    </div>
+    <button id="cuDelete" class="btn s" type="button" style="width:100%;margin-top:10px;color:var(--red)" hidden>Delete customer</button>
+  </div>
+</div>
+
+<div id="pickModal" class="modal" hidden>
+  <div class="sheet tall">
+    <h2>Add stops</h2>
+    <input id="pickSearch" class="search" type="search" placeholder="Search customers" autocomplete="off">
+    <div id="pickList" style="margin-top:8px"></div>
+    <div class="btns" style="margin:16px 0 0;grid-template-columns:1fr 1fr">
+      <button id="pickCancel" class="btn s" type="button">Cancel</button>
+      <button id="pickAdd" class="btn p" type="button">Add selected</button>
+    </div>
+  </div>
+</div>
+
+<div id="nameModal" class="modal" hidden>
+  <div class="sheet">
+    <h2 id="nmTitle">Name</h2>
+    <label class="f"><input id="nmIn" autocomplete="off"></label>
+    <div class="btns" style="margin:16px 0 0;grid-template-columns:1fr 1fr">
+      <button id="nmCancel" class="btn s" type="button">Cancel</button>
+      <button id="nmOk" class="btn p" type="button">Save</button>
     </div>
   </div>
 </div>
@@ -337,7 +528,8 @@ const DEFAULT_SETTINGS = {
   trn: "",
   vatMode: "add", vatRate: 5, currency: "AED", validity: 3, prefix: "QT", nextNo: 1,
   payment: "Strictly Cash on Delivery",
-  terms: "Prices are subject to daily market changes.\nBox weights are approximate."
+  terms: "Prices are subject to daily market changes.\nBox weights are approximate.",
+  sheetUrl: "", sheetKey: ""
 };
 let S = Object.assign({}, DEFAULT_SETTINGS, LS.get("settings", {}));
 let PRICES = LS.get("prices", {});
@@ -806,6 +998,7 @@ function recordHistory(){
   const entry = { quoteNo: Q.quoteNo, date: Q.date, name: Q.customer.name, items: Q.lines.length, total: c.anyQty ? c.total : null, q: JSON.parse(JSON.stringify(Q)) };
   HISTORY = [entry, ...HISTORY.filter(h => h.quoteNo !== Q.quoteNo)].slice(0, 30);
   LS.set("history", HISTORY); saveDraft(); renderHistory();
+  if (Q.customer.name) { ensureCustomer(Q.customer.name, { phone: Q.customer.phone, area: Q.customer.addr }); queueSync(); }
 }
 function renderHistory(){
   const cur = S.currency || "AED";
@@ -816,7 +1009,7 @@ function renderHistory(){
 function renderSettings(){
   document.querySelectorAll("[data-s]").forEach(el => { el.value = S[el.dataset.s] ?? ""; });
   document.querySelectorAll("#vatSeg button").forEach(b => b.classList.toggle("on", b.dataset.v === S.vatMode));
-  renderHistory();
+  renderHistory(); renderSyncLine();
 }
 
 /* ---------- Confirm sheet ---------- */
@@ -825,13 +1018,344 @@ function confirmSheet(title, text, action){ $("#cfTitle").textContent = title; $
 $("#cfNo").onclick = () => { $("#confirmModal").hidden = true; cfAction = null; };
 $("#cfYes").onclick = () => { $("#confirmModal").hidden = true; const a = cfAction; cfAction = null; a && a(); };
 
+/* =====================================================================
+   CUSTOMERS · COLLECTIONS · GOOGLE SHEET SYNC · ROUTE PLANNER
+   ===================================================================== */
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const nowISO = () => new Date().toISOString();
+const hhmm = d => { const t = new Date(d); return String(t.getHours()).padStart(2,"0") + ":" + String(t.getMinutes()).padStart(2,"0"); };
+const normName = s => String(s || "").trim().replace(/\s+/g, " ").toLowerCase();
+
+let CUSTOMERS = LS.get("customers", []);      // {id,name,phone,area,lat,lng,link,updatedAt,synced}
+let COLS = LS.get("collections", []);         // {id,date,time,customer,custId,amount,mode,chqNo,chqDate,note,status,updatedAt,synced}
+let DAYS = LS.get("days", {});                // date -> {closed,closedAt,cash,cheque,bank,total,count,updatedAt,synced}
+let PENDING = LS.get("toCollect", []);        // {id,custId,name}
+let ROUTE = LS.get("route", { stops: [] });   // stops: {custId,done}
+let ROUTES = LS.get("routes", []);            // {id,name,custIds}
+const saveCust = () => LS.set("customers", CUSTOMERS);
+const saveCols = () => LS.set("collections", COLS);
+const saveDays = () => LS.set("days", DAYS);
+const savePend = () => LS.set("toCollect", PENDING);
+const saveRoute = () => LS.set("route", ROUTE);
+const saveRoutes = () => LS.set("routes", ROUTES);
+
+/* ---------- customers ---------- */
+const custById = id => CUSTOMERS.find(c => c.id === id);
+const custByName = n => CUSTOMERS.find(c => normName(c.name) === normName(n));
+function ensureCustomer(name, extra){
+  name = String(name || "").trim().replace(/\s+/g, " "); if (!name) return null;
+  let c = custByName(name);
+  if (!c) { c = { id: "c" + uid(), name, phone: "", area: "", lat: null, lng: null, link: "", updatedAt: nowISO(), synced: false }; CUSTOMERS.push(c); }
+  if (extra) { let ch = false; for (const k in extra) if (extra[k] && !c[k]) { c[k] = extra[k]; ch = true; } if (ch) { c.updatedAt = nowISO(); c.synced = false; } }
+  saveCust(); fillCustList(); return c;
+}
+function fillCustList(){ $("#custList").innerHTML = CUSTOMERS.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(c => `<option value="${esc(c.name)}">`).join(""); }
+function parseLoc(text){
+  const t = String(text || "").trim(); if (!t) return null;
+  const pats = [/@(-?\d{1,2}\.\d+),\s*(-?\d{1,3}\.\d+)/, /[?&](?:q|query|ll|destination|daddr|center)=(?:loc:)?(-?\d{1,2}\.\d+)(?:,|%2C)\s*(-?\d{1,3}\.\d+)/i, /!3d(-?\d{1,2}\.\d+)!4d(-?\d{1,3}\.\d+)/, /^\s*(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)\s*$/];
+  for (const p of pats) { const m = t.match(p); if (m) { const lat = +m[1], lng = +m[2]; if (Math.abs(lat) <= 90 && Math.abs(lng) <= 180) return { lat, lng }; } }
+  return null;
+}
+const hasLoc = c => c && c.lat != null && c.lng != null && c.lat !== "" && c.lng !== "";
+function km(a, b){ const R = 6371, r = x => x * Math.PI / 180; const dLa = r(b.lat - a.lat), dLo = r(b.lng - a.lng); const h = Math.sin(dLa/2)**2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dLo/2)**2; return 2 * R * Math.asin(Math.sqrt(h)); }
+function mapsUrl(c){
+  if (hasLoc(c)) return `https://www.google.com/maps/dir/?api=1&destination=${c.lat},${c.lng}&travelmode=driving`;
+  if (c.link) return c.link;
+  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(c.name + " " + (c.area || "") + " Dubai");
+}
+function openUrl(u){ const w = window.open(u, "_blank"); if (!w) location.href = u; }
+
+/* ---------- collections: day maths ---------- */
+const activeCols = date => COLS.filter(c => c.date === date && c.status !== "deleted");
+function dayTotals(date){
+  const t = { cash: 0, cheque: 0, bank: 0, total: 0, count: 0 };
+  activeCols(date).forEach(c => { const a = num(c.amount); t.total += a; t.count++; if (c.mode === "Cheque") t.cheque += a; else if (c.mode === "Bank") t.bank += a; else t.cash += a; });
+  return t;
+}
+const isClosed = date => !!(DAYS[date] && DAYS[date].closed);
+function closeDay(date){
+  const t = dayTotals(date);
+  DAYS[date] = Object.assign({}, DAYS[date] || {}, t, { closed: true, closedAt: nowISO(), updatedAt: nowISO(), synced: false });
+  saveDays(); renderCollect(); queueSync(); toast("Day closed: " + fmtDate(date) + " – AED " + money(t.total));
+}
+
+/* ---------- collect tab ---------- */
+let colView = "today", editColId = null, cmMode = "Cash", cmFromStop = null, cmFromPend = null;
+function renderCollect(){
+  const today = todayISO(), t = dayTotals(today), closed = isClosed(today);
+  $("#dayLabel").textContent = "Today · " + fmtDate(today);
+  $("#dayPill").textContent = closed ? "CLOSED" : "OPEN"; $("#dayPill").className = "pill " + (closed ? "closed" : "open");
+  $("#dayTotal").textContent = "AED " + money(t.total);
+  $("#dCash").textContent = money(t.cash); $("#dChq").textContent = money(t.cheque); $("#dBank").textContent = money(t.bank);
+  $("#closeDay").hidden = closed; $("#reopenDay").hidden = !closed; $("#addCol").hidden = closed;
+  // older days left open
+  const old = [...new Set(COLS.filter(c => c.status !== "deleted" && c.date < today).map(c => c.date))].filter(d => !isClosed(d)).sort();
+  $("#oldDayBanner").innerHTML = old.length ? `<div class="banner"><span><b>${fmtDate(old[0])}</b> wasn't closed (AED ${money(dayTotals(old[0]).total)}).</span><button type="button" data-closeold="${old[0]}">Close it</button></div>` : "";
+  // pending
+  $("#pendList").innerHTML = PENDING.length ? PENDING.map(p => { const c = custById(p.custId) || { name: p.name }; return `<div class="item" data-pid="${p.id}"><div class="nm"><div class="t">${esc(c.name)}</div>${c.area ? `<div class="s">${esc(c.area)}</div>` : ""}</div><button type="button" class="sbtn g" data-pcol ${closed?"disabled":""}>Collect</button><button type="button" class="x" data-pdel aria-label="Remove">✕</button></div>`; }).join("") : `<div class="muted" style="padding:8px 0 2px">Type names above to prepare today's list.</div>`;
+  $("#pendRoute").hidden = PENDING.length === 0;
+  // entries
+  const ents = activeCols(today).sort((a, b) => b.time.localeCompare(a.time));
+  $("#entTitle").textContent = "Collected" + (ents.length ? " (" + ents.length + ")" : "");
+  $("#entList").innerHTML = ents.length ? ents.map(c => `<div class="item" data-cid="${c.id}"><div class="nm"><div class="t">${esc(c.customer)}</div><div class="s">${hhmm(c.time)} · ${esc(c.mode)}${c.chqNo ? " #" + esc(c.chqNo) : ""}${c.note ? " · " + esc(c.note) : ""}${c.synced ? "" : " · ⏳"}</div></div><div class="amt">${money(num(c.amount))}</div>${closed ? "" : `<button type="button" class="sbtn i" data-cedit aria-label="Edit">✎</button>`}</div>`).join("") : `<div class="muted" style="padding:8px 0 2px">No collections yet today.</div>`;
+  renderSyncLine();
+}
+function renderHistoryDays(){
+  const dates = [...new Set(COLS.filter(c => c.status !== "deleted").map(c => c.date))].sort().reverse();
+  $("#dayList").innerHTML = dates.length ? dates.map(d => { const t = dayTotals(d); return `<div><button type="button" class="dayh" data-day="${d}"><div><div style="font-weight:800">${fmtDate(d)}</div><div class="muted">${t.count} collection${t.count===1?"":"s"} · Cash ${money(t.cash)} · Chq ${money(t.cheque)} · Bank ${money(t.bank)}</div></div><div style="text-align:right"><div style="font-weight:800">${money(t.total)}</div><span class="pill ${isClosed(d)?"closed":"open"}">${isClosed(d)?"CLOSED":"OPEN"}</span></div></button><div data-dayents="${d}" hidden></div></div>`; }).join("") : `<div class="muted">No collections recorded yet.</div>`;
+  const m = $("#monthPick").value || todayISO().slice(0, 7); $("#monthPick").value = m;
+  const by = {}; let tot = 0;
+  COLS.filter(c => c.status !== "deleted" && c.date.slice(0, 7) === m).forEach(c => { by[c.customer] = (by[c.customer] || 0) + num(c.amount); tot += num(c.amount); });
+  const rows = Object.entries(by).sort((a, b) => b[1] - a[1]);
+  $("#monthList").innerHTML = rows.length ? rows.map(([n, a]) => `<div class="item"><div class="nm"><div class="t">${esc(n)}</div></div><div class="amt">${money(a)}</div></div>`).join("") + `<div class="tot big"><span>Month total</span><span>AED ${money(tot)}</span></div>` : `<div class="muted">Nothing collected in this month.</div>`;
+}
+function openColModal(opts){
+  opts = opts || {}; editColId = opts.id || null; cmFromStop = opts.stopCustId || null; cmFromPend = opts.pendId || null;
+  const c = editColId ? COLS.find(x => x.id === editColId) : null;
+  $("#colMTitle").textContent = c ? "Edit collection" : "Add collection";
+  $("#cmName").value = c ? c.customer : (opts.name || "");
+  $("#cmAmt").value = c ? c.amount : ""; $("#cmChq").value = c ? c.chqNo || "" : ""; $("#cmChqDate").value = c ? c.chqDate || "" : ""; $("#cmNote").value = c ? c.note || "" : "";
+  setCmMode(c ? c.mode : "Cash"); $("#cmDelete").hidden = !c;
+  $("#colModal").hidden = false; setTimeout(() => (opts.name || c ? $("#cmAmt") : $("#cmName")).focus(), 60);
+}
+function setCmMode(m){ cmMode = m; document.querySelectorAll("#cmMode button").forEach(b => b.classList.toggle("on", b.dataset.v === m)); document.querySelectorAll("[data-chq]").forEach(el => el.hidden = m !== "Cheque"); }
+function saveColModal(){
+  const name = $("#cmName").value.trim(), amt = num($("#cmAmt").value);
+  if (!name) { toast("Enter the customer name"); return; }
+  if (!(amt > 0)) { toast("Enter the amount collected"); return; }
+  const cust = ensureCustomer(name);
+  const data = { customer: cust.name, custId: cust.id, amount: Math.round(amt * 100) / 100, mode: cmMode, chqNo: cmMode === "Cheque" ? $("#cmChq").value.trim() : "", chqDate: cmMode === "Cheque" ? $("#cmChqDate").value : "", note: $("#cmNote").value.trim(), updatedAt: nowISO(), synced: false };
+  if (editColId) { Object.assign(COLS.find(x => x.id === editColId), data); }
+  else {
+    const today = todayISO(); if (isClosed(today)) { toast("Today is closed – reopen it first"); return; }
+    COLS.push(Object.assign({ id: "k" + uid(), date: today, time: nowISO(), status: "active", by: S.salesperson || "" }, data));
+    PENDING = PENDING.filter(p => p.id !== cmFromPend && p.custId !== cust.id); savePend();
+    const st = ROUTE.stops.find(s => s.custId === (cmFromStop || cust.id)); if (st) { st.done = true; saveRoute(); }
+  }
+  saveCols(); $("#colModal").hidden = true; renderCollect(); if (!$("#tab-route").hidden) renderRoute();
+  toast((editColId ? "Updated: " : "Saved: ") + cust.name + " – AED " + money(data.amount)); queueSync();
+}
+
+/* ---------- Google Sheet sync ---------- */
+let syncTimer = null, syncing = false, lastSyncMsg = "";
+function unsyncedCount(){ return COLS.filter(c => !c.synced).length + CUSTOMERS.filter(c => !c.synced).length + Object.values(DAYS).filter(d => !d.synced).length; }
+function renderSyncLine(){
+  const n = unsyncedCount(); let msg;
+  if (!S.sheetUrl) msg = "⚠ Not connected to Google Sheet – set it up in Settings";
+  else if (syncing) msg = "Syncing…";
+  else if (n) msg = "⏳ " + n + " change" + (n===1?"":"s") + " waiting to sync" + (lastSyncMsg ? " (" + lastSyncMsg + ")" : "");
+  else msg = "✓ All saved to Google Sheet";
+  ["#syncLine", "#syncLine2"].forEach(s => { const el = $(s); if (el) el.textContent = msg; });
+}
+function queueSync(){ renderSyncLine(); clearTimeout(syncTimer); syncTimer = setTimeout(syncNow, 800); }
+async function syncNow(manual){
+  if (!S.sheetUrl) { if (manual) toast("Add the Google Sheet web app URL first"); renderSyncLine(); return; }
+  if (syncing) return;
+  const cols = COLS.filter(c => !c.synced), custs = CUSTOMERS.filter(c => !c.synced), days = Object.entries(DAYS).filter(([, d]) => !d.synced);
+  if (!cols.length && !custs.length && !days.length) { if (manual) toast("Everything is already synced"); renderSyncLine(); return; }
+  syncing = true; renderSyncLine();
+  const payload = { key: S.sheetKey || "", action: "save",
+    collections: cols.map(c => ({ id: c.id, date: c.date, time: hhmm(c.time), customer: c.customer, amount: num(c.amount), mode: c.mode, chqNo: c.chqNo || "", chqDate: c.chqDate || "", note: c.note || "", status: c.status, by: c.by || "", updatedAt: c.updatedAt })),
+    customers: custs.map(c => ({ id: c.id, name: c.name, phone: c.phone || "", area: c.area || "", lat: hasLoc(c) ? c.lat : "", lng: hasLoc(c) ? c.lng : "", link: c.link || "", updatedAt: c.updatedAt })),
+    days: days.map(([date, d]) => ({ date, cash: d.cash || 0, cheque: d.cheque || 0, bank: d.bank || 0, total: d.total || 0, count: d.count || 0, closed: d.closed ? "Yes" : "No", closedAt: d.closedAt || "", updatedAt: d.updatedAt || nowISO() })) };
+  const stamp = { c: cols.map(c => [c.id, c.updatedAt]), u: custs.map(c => [c.id, c.updatedAt]), d: days.map(([k, d]) => [k, d.updatedAt]) };
+  try {
+    const r = await fetch(S.sheetUrl, { method: "POST", body: JSON.stringify(payload) });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || "Sheet refused the data");
+    stamp.c.forEach(([id, u]) => { const x = COLS.find(c => c.id === id); if (x && x.updatedAt === u) x.synced = true; });
+    stamp.u.forEach(([id, u]) => { const x = custById(id); if (x && x.updatedAt === u) x.synced = true; });
+    stamp.d.forEach(([k, u]) => { if (DAYS[k] && DAYS[k].updatedAt === u) DAYS[k].synced = true; });
+    saveCols(); saveCust(); saveDays(); lastSyncMsg = "";
+    if (manual) toast("Synced to Google Sheet");
+  } catch(e) {
+    lastSyncMsg = navigator.onLine === false ? "offline" : (e.message || "error");
+    if (manual) toast("Sync failed: " + lastSyncMsg);
+  } finally {
+    syncing = false; renderSyncLine();
+    if (!$("#tab-collect").hidden) renderCollect();
+  }
+}
+async function restoreFromSheet(){
+  if (!S.sheetUrl) { toast("Add the Google Sheet web app URL first"); return; }
+  try {
+    const r = await fetch(S.sheetUrl + (S.sheetUrl.includes("?") ? "&" : "?") + "action=all&key=" + encodeURIComponent(S.sheetKey || ""));
+    const j = await r.json(); if (!j.ok) throw new Error(j.error || "Sheet refused");
+    let n = 0;
+    (j.customers || []).forEach(rc => { if (!rc.id) return; const l = custById(rc.id); const same = !l && custByName(rc.name); if (same) { if (!hasLoc(same) && rc.lat !== "" && rc.lng !== "") { same.lat = rc.lat; same.lng = rc.lng; same.link = same.link || rc.link || ""; same.updatedAt = nowISO(); same.synced = false; } return; } if (!l || (l.synced && String(rc.updatedAt) > String(l.updatedAt))) { const c = { id: rc.id, name: rc.name, phone: rc.phone || "", area: rc.area || "", lat: rc.lat === "" ? null : rc.lat, lng: rc.lng === "" ? null : rc.lng, link: rc.link || "", updatedAt: rc.updatedAt, synced: true }; if (l) Object.assign(l, c); else CUSTOMERS.push(c); n++; } });
+    (j.collections || []).forEach(rc => { if (!rc.id) return; const l = COLS.find(c => c.id === rc.id); if (!l || (l.synced && String(rc.updatedAt) > String(l.updatedAt))) { const cu = custByName(rc.customer); const t = new Date(rc.date + "T" + (rc.time || "00:00") + ":00"); const c = { id: rc.id, date: rc.date, time: isNaN(t) ? nowISO() : t.toISOString(), customer: rc.customer, custId: cu ? cu.id : null, amount: num(rc.amount), mode: rc.mode || "Cash", chqNo: rc.chqNo || "", chqDate: rc.chqDate || "", note: rc.note || "", status: rc.status || "active", by: rc.by || "", updatedAt: rc.updatedAt, synced: true }; if (l) Object.assign(l, c); else COLS.push(c); n++; } });
+    (j.days || []).forEach(rd => { if (!rd.date) return; const l = DAYS[rd.date]; if (!l || (l.synced && String(rd.updatedAt) > String(l.updatedAt))) { DAYS[rd.date] = { closed: rd.closed === "Yes" || rd.closed === true, closedAt: rd.closedAt || "", cash: num(rd.cash), cheque: num(rd.cheque), bank: num(rd.bank), total: num(rd.total), count: num(rd.count), updatedAt: rd.updatedAt, synced: true }; n++; } });
+    saveCust(); saveCols(); saveDays(); fillCustList(); renderCollect();
+    toast(n ? "Restored " + n + " record" + (n===1?"":"s") + " from Google Sheet" : "This phone is already up to date");
+  } catch(e) { toast("Restore failed: " + (e.message || "error")); }
+}
+
+/* ---------- route planner ---------- */
+let rtView = "plan", editCustId = null, cuLocTmp = null, pickSel = new Set(), nameAction = null;
+function renderRoute(){
+  ROUTE.stops = ROUTE.stops.filter(s => custById(s.custId));
+  const st = ROUTE.stops; const done = st.filter(s => s.done).length;
+  $("#rtTitle").textContent = st.length ? `Stops (${done}/${st.length} done)` : "Stops";
+  let prev = null;
+  $("#rtList").innerHTML = st.length ? st.map((s, i) => {
+    const c = custById(s.custId); const sub = [];
+    if (c.area) sub.push(esc(c.area));
+    if (prev && hasLoc(prev) && hasLoc(c)) sub.push(km(prev, c).toFixed(1) + " km from previous");
+    if (!hasLoc(c)) sub.push(c.link ? "map link" : "no location");
+    prev = c;
+    return `<div class="item${s.done ? " done" : ""}" data-sid="${c.id}"><div class="num">${s.done ? "✓" : i + 1}</div><div class="nm"><div class="t">${esc(c.name)}</div>${sub.length ? `<div class="s">${sub.join(" · ")}</div>` : ""}
+      <div class="rbar"><button type="button" class="sbtn g" data-snav>Navigate</button>${s.done ? `<button type="button" class="sbtn" data-sundo>Undo</button>` : `<button type="button" class="sbtn" data-scol>Collect</button><button type="button" class="sbtn i" data-sdone aria-label="Mark done">✓</button>`}<span class="sp"></span><button type="button" class="sbtn i" data-sup aria-label="Move up">↑</button><button type="button" class="sbtn i" data-sdown aria-label="Move down">↓</button><button type="button" class="sbtn i" data-srm aria-label="Remove">✕</button></div></div></div>`;
+  }).join("") : `<div class="muted" style="padding:8px 0 2px">No stops yet. Add customers, or use today's collection list.</div>`;
+  $("#rtOpen").disabled = !st.some(s => !s.done); $("#rtSave").disabled = !st.length;
+}
+function renderCustomers(){
+  const q = normName($("#custSearch").value);
+  const list = CUSTOMERS.filter(c => !q || normName(c.name + " " + (c.area || "")).includes(q)).sort((a, b) => a.name.localeCompare(b.name));
+  $("#custListView").innerHTML = list.length ? list.map(c => `<div class="item" data-cuid="${c.id}"><div class="nm"><div class="t">${esc(c.name)}</div><div class="s">${esc([c.area, c.phone].filter(Boolean).join(" · ") || "—")} · ${hasLoc(c) ? "📍 location saved" : c.link ? "🔗 map link" : "no location"}</div></div><button type="button" class="sbtn" data-cuedit>Edit</button></div>`).join("") : `<div class="muted" style="padding:8px 0">No customers yet. They're added automatically from quotes and collections, or tap + New.</div>`;
+}
+function renderSaved(){
+  $("#savedList").innerHTML = ROUTES.length ? ROUTES.map(r => `<div class="item" data-rid="${r.id}"><div class="nm"><div class="t">${esc(r.name)}</div><div class="s">${r.custIds.map(id => (custById(id) || {}).name).filter(Boolean).map(esc).join(", ")}</div></div><button type="button" class="sbtn g" data-rload>Load</button><button type="button" class="x" data-rdel aria-label="Delete">✕</button></div>`).join("") : `<div class="muted">No saved routes yet. Plan a route and tap "Save as a regular route".</div>`;
+}
+function addStops(ids){ let n = 0; ids.forEach(id => { if (!ROUTE.stops.some(s => s.custId === id)) { ROUTE.stops.push({ custId: id, done: false }); n++; } }); saveRoute(); renderRoute(); return n; }
+function getPosition(){ return new Promise((res, rej) => { if (!navigator.geolocation) return rej(new Error("Location isn't available on this device")); navigator.geolocation.getCurrentPosition(p => res({ lat: +p.coords.latitude.toFixed(6), lng: +p.coords.longitude.toFixed(6) }), e => rej(new Error(e.code === 1 ? "Location permission denied" : "Couldn't get your location")), { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }); }); }
+async function sortNearest(){
+  const todo = ROUTE.stops.filter(s => !s.done), done = ROUTE.stops.filter(s => s.done);
+  const withLoc = todo.filter(s => hasLoc(custById(s.custId))), noLoc = todo.filter(s => !hasLoc(custById(s.custId)));
+  if (withLoc.length < 2) { toast("Need at least 2 stops with saved locations to sort"); return; }
+  let start = null; try { start = await getPosition(); } catch(e) { toast(e.message + " – sorting from the first stop"); }
+  const left = withLoc.slice(), out = [];
+  let cur = start || custById(left[0].custId);
+  while (left.length) { let bi = 0, bd = Infinity; left.forEach((s, i) => { const d = km(cur, custById(s.custId)); if (d < bd) { bd = d; bi = i; } }); const s = left.splice(bi, 1)[0]; out.push(s); cur = custById(s.custId); }
+  ROUTE.stops = [...done, ...out, ...noLoc]; saveRoute(); renderRoute();
+  toast("Sorted nearest-first" + (noLoc.length ? " · " + noLoc.length + " without location at the end" : ""));
+}
+function openNextStops(){
+  const next = ROUTE.stops.filter(s => !s.done).map(s => custById(s.custId));
+  const withLoc = next.filter(hasLoc).slice(0, 4);
+  if (!withLoc.length) { if (next[0]) openUrl(mapsUrl(next[0])); return; }
+  const dest = withLoc[withLoc.length - 1], wps = withLoc.slice(0, -1);
+  let u = `https://www.google.com/maps/dir/?api=1&destination=${dest.lat},${dest.lng}&travelmode=driving`;
+  if (wps.length) u += "&waypoints=" + encodeURIComponent(wps.map(c => c.lat + "," + c.lng).join("|"));
+  openUrl(u);
+  if (next.length > withLoc.length) toast("Opened " + withLoc.length + " stops. Mark them done to open the next ones.");
+}
+function openCustModal(id, presetName){
+  editCustId = id || null; const c = id ? custById(id) : null;
+  cuLocTmp = c && hasLoc(c) ? { lat: c.lat, lng: c.lng } : null;
+  $("#cuTitle").textContent = c ? "Edit customer" : "New customer";
+  $("#cuName").value = c ? c.name : (presetName || ""); $("#cuPhone").value = c ? c.phone || "" : ""; $("#cuArea").value = c ? c.area || "" : ""; $("#cuLink").value = c ? c.link || "" : "";
+  $("#cuDelete").hidden = !c; showCuLoc(); $("#custModal").hidden = false;
+}
+function showCuLoc(){
+  const link = $("#cuLink").value.trim(); const p = parseLoc(link);
+  const loc = p || cuLocTmp;
+  $("#cuLoc").textContent = loc ? `📍 Location saved (${loc.lat.toFixed(5)}, ${loc.lng.toFixed(5)})` : link ? "🔗 Link saved – it will open in Maps, but can't be used for sorting (short links don't include the location)." : "No location yet.";
+}
+function saveCustModal(){
+  const name = $("#cuName").value.trim().replace(/\s+/g, " "); if (!name) { toast("Enter a name"); return; }
+  const other = custByName(name); if (other && other.id !== editCustId) { toast("A customer with this name already exists"); return; }
+  const link = $("#cuLink").value.trim(), p = parseLoc(link), loc = p || cuLocTmp;
+  let c = editCustId ? custById(editCustId) : null;
+  if (!c) { c = { id: "c" + uid() }; CUSTOMERS.push(c); }
+  const oldName = c.name;
+  Object.assign(c, { name, phone: $("#cuPhone").value.trim(), area: $("#cuArea").value.trim(), link, lat: loc ? loc.lat : null, lng: loc ? loc.lng : null, updatedAt: nowISO(), synced: false });
+  if (oldName && oldName !== name) PENDING.forEach(pn => { if (pn.custId === c.id) pn.name = name; });
+  saveCust(); savePend(); fillCustList(); $("#custModal").hidden = true; renderCustomers(); renderRoute(); queueSync(); toast("Customer saved");
+}
+function renderPick(){
+  const q = normName($("#pickSearch").value);
+  const list = CUSTOMERS.filter(c => !ROUTE.stops.some(s => s.custId === c.id)).filter(c => !q || normName(c.name + " " + (c.area || "")).includes(q)).sort((a, b) => a.name.localeCompare(b.name));
+  $("#pickList").innerHTML = list.length ? list.map(c => `<button type="button" class="row${pickSel.has(c.id) ? " on" : ""}" data-pk="${c.id}" style="padding:10px 4px"><div class="chk">${pickSel.has(c.id) ? "✓" : ""}</div><div class="nm"><div class="t">${esc(c.name)}</div><div class="s">${esc(c.area || "")}${hasLoc(c) ? " · 📍" : ""}</div></div></button>`).join("") : `<div class="muted" style="padding:10px 0">No more customers to add. Add customers in the Customers tab.</div>`;
+}
+function askName(title, preset, action){ $("#nmTitle").textContent = title; $("#nmIn").value = preset || ""; nameAction = action; $("#nameModal").hidden = false; setTimeout(() => $("#nmIn").focus(), 60); }
+
+/* ---------- events: collect ---------- */
+$("#colSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; colView = b.dataset.v; document.querySelectorAll("#colSeg button").forEach(x => x.classList.toggle("on", x === b)); $("#colToday").hidden = colView !== "today"; $("#colHistory").hidden = colView !== "history"; if (colView === "history") renderHistoryDays(); else renderCollect(); });
+function addPending(){
+  const v = $("#pendIn").value.trim(); if (!v) return;
+  const c = ensureCustomer(v); if (PENDING.some(p => p.custId === c.id)) { toast(c.name + " is already in the list"); }
+  else { PENDING.push({ id: "p" + uid(), custId: c.id, name: c.name }); savePend(); queueSync(); }
+  $("#pendIn").value = ""; $("#pendIn").focus(); renderCollect();
+}
+$("#pendAdd").onclick = addPending;
+$("#pendIn").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); addPending(); } });
+$("#pendList").addEventListener("click", e => {
+  const it = e.target.closest("[data-pid]"); if (!it) return; const p = PENDING.find(x => x.id === it.dataset.pid); if (!p) return;
+  if (e.target.closest("[data-pdel]")) { PENDING = PENDING.filter(x => x !== p); savePend(); renderCollect(); }
+  else if (e.target.closest("[data-pcol]")) openColModal({ name: (custById(p.custId) || p).name, pendId: p.id });
+});
+$("#pendRoute").onclick = () => { const n = addStops(PENDING.map(p => p.custId)); showTab("route"); toast(n ? n + " stop" + (n===1?"":"s") + " added to today's route" : "They're already on the route"); };
+$("#addCol").onclick = () => openColModal();
+$("#entList").addEventListener("click", e => { const it = e.target.closest("[data-cid]"); if (it && e.target.closest("[data-cedit]")) openColModal({ id: it.dataset.cid }); });
+$("#cmMode").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setCmMode(b.dataset.v); });
+$("#cmCancel").onclick = () => $("#colModal").hidden = true;
+$("#cmSave").onclick = saveColModal;
+$("#cmDelete").onclick = () => { const c = COLS.find(x => x.id === editColId); if (!c) return; $("#colModal").hidden = true; confirmSheet("Delete this collection?", c.customer + " – AED " + money(num(c.amount)) + ". It will be marked as deleted in the Google Sheet.", () => { c.status = "deleted"; c.updatedAt = nowISO(); c.synced = false; saveCols(); renderCollect(); queueSync(); toast("Entry deleted"); }); };
+$("#closeDay").onclick = () => { const d = todayISO(), t = dayTotals(d); confirmSheet("Close " + fmtDate(d) + "?", `Total AED ${money(t.total)} from ${t.count} collection${t.count===1?"":"s"} (cash ${money(t.cash)}, cheque ${money(t.cheque)}, bank ${money(t.bank)}). Entries will be locked.`, () => closeDay(d)); };
+$("#reopenDay").onclick = () => { const d = todayISO(); confirmSheet("Reopen today?", "You'll be able to add and edit today's collections again. Close the day again when you're done.", () => { DAYS[d] = Object.assign({}, DAYS[d], { closed: false, updatedAt: nowISO(), synced: false }); saveDays(); renderCollect(); queueSync(); }); };
+$("#oldDayBanner").addEventListener("click", e => { const b = e.target.closest("[data-closeold]"); if (b) closeDay(b.dataset.closeold); });
+$("#monthPick").addEventListener("input", renderHistoryDays);
+$("#dayList").addEventListener("click", e => {
+  const b = e.target.closest("[data-day]"); if (!b) return; const d = b.dataset.day; const box = document.querySelector(`[data-dayents="${d}"]`);
+  if (!box.hidden) { box.hidden = true; return; }
+  box.innerHTML = activeCols(d).sort((a, b) => a.time.localeCompare(b.time)).map(c => `<div class="item" style="padding-left:10px"><div class="nm"><div class="t">${esc(c.customer)}</div><div class="s">${hhmm(c.time)} · ${esc(c.mode)}${c.chqNo ? " #" + esc(c.chqNo) : ""}${c.note ? " · " + esc(c.note) : ""}</div></div><div class="amt">${money(num(c.amount))}</div></div>`).join("") + (isClosed(d) || d === todayISO() ? "" : `<button type="button" class="btn s" data-closeold="${d}" style="width:100%;margin:6px 0 10px">Close this day</button>`);
+  box.hidden = false;
+});
+$("#dayList").addEventListener("click", e => { const b = e.target.closest("[data-closeold]"); if (b) { closeDay(b.dataset.closeold); renderHistoryDays(); } });
+
+/* ---------- events: sync ---------- */
+$("#syncNow").onclick = () => syncNow(true);
+$("#restoreBtn").onclick = () => confirmSheet("Restore from Google Sheet?", "Collections, closed days and customers saved in the sheet will be added to this phone. Nothing on this phone is deleted.", restoreFromSheet);
+window.addEventListener("online", () => syncNow());
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") syncNow(); });
+
+/* ---------- events: route ---------- */
+$("#rtSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; rtView = b.dataset.v; document.querySelectorAll("#rtSeg button").forEach(x => x.classList.toggle("on", x === b)); $("#rtPlan").hidden = rtView !== "plan"; $("#rtCust").hidden = rtView !== "cust"; $("#rtSaved").hidden = rtView !== "saved"; if (rtView === "cust") renderCustomers(); else if (rtView === "saved") renderSaved(); else renderRoute(); });
+$("#rtAdd").onclick = () => { pickSel = new Set(); $("#pickSearch").value = ""; renderPick(); $("#pickModal").hidden = false; };
+$("#pickSearch").addEventListener("input", renderPick);
+$("#pickList").addEventListener("click", e => { const r = e.target.closest("[data-pk]"); if (!r) return; const id = r.dataset.pk; pickSel.has(id) ? pickSel.delete(id) : pickSel.add(id); renderPick(); });
+$("#pickCancel").onclick = () => $("#pickModal").hidden = true;
+$("#pickAdd").onclick = () => { const n = addStops([...pickSel]); $("#pickModal").hidden = true; if (n) toast(n + " stop" + (n===1?"":"s") + " added"); };
+$("#rtFromPend").onclick = () => { if (!PENDING.length) { toast("The collection list is empty"); return; } const n = addStops(PENDING.map(p => p.custId)); toast(n ? n + " stop" + (n===1?"":"s") + " added" : "They're already on the route"); };
+$("#rtSort").onclick = sortNearest;
+$("#rtClear").onclick = () => { if (!ROUTE.stops.length) return; confirmSheet("Clear today's route?", "All stops will be removed. Customers and saved routes stay.", () => { ROUTE.stops = []; saveRoute(); renderRoute(); }); };
+$("#rtOpen").onclick = openNextStops;
+$("#rtSave").onclick = () => askName("Name this route", "", name => { ROUTES.push({ id: "r" + uid(), name, custIds: ROUTE.stops.map(s => s.custId) }); saveRoutes(); toast("Route saved: " + name); });
+$("#rtList").addEventListener("click", e => {
+  const it = e.target.closest("[data-sid]"); if (!it) return; const id = it.dataset.sid; const i = ROUTE.stops.findIndex(s => s.custId === id); if (i < 0) return; const s = ROUTE.stops[i], c = custById(id);
+  if (e.target.closest("[data-snav]")) openUrl(mapsUrl(c));
+  else if (e.target.closest("[data-scol]")) { if (isClosed(todayISO())) { toast("Today is closed – reopen it in Collect"); return; } openColModal({ name: c.name, stopCustId: id }); }
+  else if (e.target.closest("[data-sdone]")) { s.done = true; saveRoute(); renderRoute(); }
+  else if (e.target.closest("[data-sundo]")) { s.done = false; saveRoute(); renderRoute(); }
+  else if (e.target.closest("[data-sup]") && i > 0) { ROUTE.stops.splice(i - 1, 0, ROUTE.stops.splice(i, 1)[0]); saveRoute(); renderRoute(); }
+  else if (e.target.closest("[data-sdown]") && i < ROUTE.stops.length - 1) { ROUTE.stops.splice(i + 1, 0, ROUTE.stops.splice(i, 1)[0]); saveRoute(); renderRoute(); }
+  else if (e.target.closest("[data-srm]")) { ROUTE.stops.splice(i, 1); saveRoute(); renderRoute(); }
+});
+$("#custSearch").addEventListener("input", renderCustomers);
+$("#custNew").onclick = () => openCustModal(null, $("#custSearch").value.trim());
+$("#custListView").addEventListener("click", e => { const it = e.target.closest("[data-cuid]"); if (it) openCustModal(it.dataset.cuid); });
+$("#cuLink").addEventListener("input", showCuLoc);
+$("#cuHere").onclick = async () => { $("#cuHere").textContent = "Getting location…"; try { cuLocTmp = await getPosition(); $("#cuLink").value = ""; showCuLoc(); toast("Location captured"); } catch(e) { toast(e.message); } $("#cuHere").textContent = "📍 Save my current location"; };
+$("#cuCancel").onclick = () => $("#custModal").hidden = true;
+$("#cuSave").onclick = saveCustModal;
+$("#cuDelete").onclick = () => { const c = custById(editCustId); if (!c) return; $("#custModal").hidden = true; confirmSheet("Delete " + c.name + "?", "Their past collections stay in your records. They'll be removed from routes and the to-collect list.", () => { CUSTOMERS = CUSTOMERS.filter(x => x !== c); ROUTE.stops = ROUTE.stops.filter(s => s.custId !== c.id); PENDING = PENDING.filter(p => p.custId !== c.id); ROUTES.forEach(r => r.custIds = r.custIds.filter(id => id !== c.id)); saveCust(); saveRoute(); savePend(); saveRoutes(); fillCustList(); renderCustomers(); toast("Customer deleted"); }); };
+$("#savedList").addEventListener("click", e => {
+  const it = e.target.closest("[data-rid]"); if (!it) return; const r = ROUTES.find(x => x.id === it.dataset.rid); if (!r) return;
+  if (e.target.closest("[data-rdel]")) confirmSheet("Delete route " + r.name + "?", "The customers themselves are kept.", () => { ROUTES = ROUTES.filter(x => x !== r); saveRoutes(); renderSaved(); });
+  else if (e.target.closest("[data-rload]")) { const go = () => { ROUTE.stops = r.custIds.filter(id => custById(id)).map(id => ({ custId: id, done: false })); saveRoute(); document.querySelector('#rtSeg [data-v="plan"]').click(); toast("Loaded: " + r.name); }; ROUTE.stops.length ? confirmSheet("Load " + r.name + "?", "Today's current stops will be replaced.", go) : go(); }
+});
+$("#nmCancel").onclick = () => $("#nameModal").hidden = true;
+$("#nmOk").onclick = () => { const v = $("#nmIn").value.trim(); if (!v) { toast("Enter a name"); return; } $("#nameModal").hidden = true; const a = nameAction; nameAction = null; a && a(v); };
+
 /* ---------- Tabs & events ---------- */
 function showTab(t){
-  ["products","quote","settings"].forEach(x => $("#tab-" + x).hidden = x !== t);
+  ["products","quote","collect","route","settings"].forEach(x => $("#tab-" + x).hidden = x !== t);
   document.querySelectorAll("nav.tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
   if (t === "quote") { renderQuote(); updateWaLink(); }
   if (t === "settings") renderSettings();
   if (t === "products") refreshCatalog();
+  if (t === "collect") { if (colView === "history") renderHistoryDays(); else renderCollect(); }
+  if (t === "route") { if (rtView === "cust") renderCustomers(); else if (rtView === "saved") renderSaved(); else renderRoute(); }
   window.scrollTo(0, 0);
 }
 document.querySelectorAll("nav.tabs button").forEach(b => b.onclick = () => showTab(b.dataset.tab));
@@ -894,6 +1418,7 @@ document.querySelectorAll(".modal").forEach(m => m.addEventListener("click", e =
 document.querySelectorAll("[data-s]").forEach(el => el.addEventListener("input", () => {
   const k = el.dataset.s; S[k] = el.type === "number" ? (el.value === "" ? "" : Number(el.value)) : el.value;
   if (k === "prefix" && !Q.saved) { Q.quoteNo = makeQuoteNo(); saveDraft(); }
+  if (k === "sheetUrl" || k === "sheetKey") { S[k] = String(S[k]).trim(); renderSyncLine(); }
   saveSettings();
 }));
 $("#vatSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S.vatMode = b.dataset.v; saveSettings(); renderSettings(); });
@@ -909,7 +1434,8 @@ $("#clearPrices").onclick = () => confirmSheet("Clear saved prices?", "All remem
 if ("serviceWorker" in navigator && location.protocol === "https:") { navigator.serviceWorker.register("sw.js").catch(() => {}); }
 // boot
 $("#nojs").remove();
-buildCatalog(); updateBadge(); updateShareUi();
+buildCatalog(); updateBadge(); updateShareUi(); fillCustList(); renderCollect(); renderRoute();
+setTimeout(() => syncNow(), 1500);
 </script>
 </body>
 </html>
