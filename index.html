@@ -150,7 +150,7 @@ nav.tabs svg{width:22px;height:22px}
 <body>
 <header class="top">
   <div class="brand"><div class="logo">WD</div><div><div class="bname">Wadi Darbat</div><div class="bsub">Quotation maker</div></div></div>
-  <button id="newBtn" type="button">+ New quote</button>
+  <div style="display:flex;gap:8px"><button id="langBtn" type="button" aria-label="Language">中文</button><button id="newBtn" type="button">+ New quote</button></div>
 </header>
 
 <main>
@@ -171,14 +171,16 @@ nav.tabs svg{width:22px;height:22px}
 
   <!-- QUOTE -->
   <section id="tab-quote" hidden>
+    <div class="seg segtop" id="modeSeg"><button type="button" data-v="quote" class="on">Quotation</button><button type="button" data-v="cat">Catalogue</button></div>
+    <p class="hint" id="modeHint" style="margin-top:8px" hidden>Catalogue: your selected products with photo, size and price. No quantities, no total.</p>
     <div class="card">
-      <h2>Customer</h2>
+      <h2 id="custTitle">Customer</h2>
       <div class="grid">
         <label class="f full">Customer / shop name<input id="cName" autocomplete="off" placeholder="e.g. Al Madina Supermarket"></label>
         <label class="f">Contact person<input id="cContact" autocomplete="off"></label>
         <label class="f">Phone / WhatsApp<input id="cPhone" type="tel" inputmode="tel" autocomplete="off" placeholder="05x xxx xxxx"></label>
         <label class="f full">Address<input id="cAddr" autocomplete="off" placeholder="Area, Emirate"></label>
-        <label class="f">Quote no.<input id="qNo" autocomplete="off"></label>
+        <label class="f" id="qNoWrap">Quote no.<input id="qNo" autocomplete="off"></label>
         <label class="f">Date<input id="qDate" type="date"></label>
       </div>
     </div>
@@ -186,8 +188,8 @@ nav.tabs svg{width:22px;height:22px}
     <div class="card">
       <h2 id="itemsTitle">Items</h2>
       <div id="lines"></div>
-      <div id="noLines" class="empty" style="padding:20px 10px">No products yet.<br>Pick them in the <b>Products</b> tab.</div>
-      <p class="hint" style="margin:10px 0 0">Leave <b>Qty</b> empty to send a price list. Fill it to get line totals and a grand total.</p>
+      <div id="noLines" class="empty" style="padding:20px 10px" data-i18n="noLines">No products yet.<br>Pick them in the <b>Products</b> tab.</div>
+      <p class="hint" id="qtyHint" style="margin:10px 0 0" data-i18n="qtyHint">Leave <b>Qty</b> empty to send a price list. Fill it to get line totals and a grand total.</p>
     </div>
 
     <div class="card" id="totCard">
@@ -196,12 +198,13 @@ nav.tabs svg{width:22px;height:22px}
     </div>
 
     <div class="card">
-      <label class="f">Notes on this quote (optional)<textarea id="qNotes" placeholder="e.g. Delivery every Monday & Thursday"></textarea></label>
+      <label class="f"><span id="notesLbl">Notes on this quote (optional)</span><textarea id="qNotes" placeholder="e.g. Delivery every Monday & Thursday"></textarea></label>
     </div>
 
     <div class="btns">
       <button id="pdfBtn" class="btn wa" type="button"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" style="vertical-align:-4px;margin-right:6px"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Share PDF on WhatsApp</button>
       <button id="dlBtn" class="btn p" type="button">Download PDF</button>
+      <button id="bothBtn" class="btn s" type="button">Share English + 中文 PDFs</button>
       <a id="waBtn" class="btn s" href="https://wa.me/" target="_blank" rel="noopener">Send as WhatsApp text message</a>
       <button id="copyBtn" class="btn s" type="button">Copy quote as text</button>
     </div>
@@ -281,6 +284,11 @@ nav.tabs svg{width:22px;height:22px}
   <!-- SETTINGS -->
   <section id="tab-settings" hidden>
     <div class="card">
+      <h2>Language</h2>
+      <div class="seg" id="langSeg"><button type="button" data-v="en">English</button><button type="button" data-v="zh">中文</button></div>
+      <p class="hint" style="margin:10px 0 0">Changes the app and everything you send: quotes, catalogues, PDFs and WhatsApp text. In 中文, product names show in Chinese and English.</p>
+    </div>
+    <div class="card">
       <h2>Google Sheet (collections backup)</h2>
       <div class="grid">
         <label class="f full">Web app URL<input data-s="sheetUrl" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"></label>
@@ -320,6 +328,8 @@ nav.tabs svg{width:22px;height:22px}
         <label class="f">Quote no. prefix<input data-s="prefix"></label>
         <label class="f full">Payment terms<input data-s="payment"></label>
         <label class="f full">Other terms (one per line)<textarea data-s="terms"></textarea></label>
+        <label class="f full" data-zhonly hidden>Payment terms in Chinese<input data-s="paymentZh"></label>
+        <label class="f full" data-zhonly hidden>Other terms in Chinese (one per line)<textarea data-s="termsZh"></textarea></label>
       </div>
     </div>
     <div class="card">
@@ -347,6 +357,7 @@ nav.tabs svg{width:22px;height:22px}
     <h2>Add custom product</h2>
     <div class="grid">
       <label class="f full">Product name<input id="mName" autocomplete="off"></label>
+      <label class="f full" data-zhonly hidden>Chinese name (optional)<input id="mNameZh" autocomplete="off"></label>
       <label class="f">Box weight<input id="mBox" placeholder="e.g. 10 kg"></label>
       <label class="f">Unit<select id="mUnit"></select></label>
       <label class="f full">Price<input id="mPrice" type="number" inputmode="decimal" step="0.01"></label>
@@ -443,55 +454,322 @@ nav.tabs svg{width:22px;height:22px}
 <div id="toast"></div>
 
 <script>
+/* ---------- Language: English | 中文 ----------
+   All Chinese text lives here. Keys are the English text; tr() returns the Chinese when 中文 is on,
+   otherwise the English key itself, so English output is unchanged. */
+let LANG = (() => { try { const s = JSON.parse(localStorage.getItem("wdq_settings") || "{}"); return s && s.lang === "zh" ? "zh" : "en"; } catch(e){ return "en"; } })();
+const ZH = {
+  /* header, tabs, products */
+  "Wadi Darbat Quotation Maker": "Wadi Darbat 报价工具", "Quotation maker": "报价工具", "+ New quote": "+ 新报价",
+  "Products": "产品", "Quote": "报价", "Collect": "收款", "Route": "路线", "Settings": "设置",
+  "Search products, sizes, origin…": "搜索产品、规格、产地…", "No products match your search.": "没有符合搜索的产品。",
+  "+ Add a product that's not in the list": "+ 添加列表中没有的产品", "Box": "箱重",
+  /* quote tab */
+  "Quotation": "报价单", "Catalogue": "产品目录",
+  "Catalogue: your selected products with photo, size and price. No quantities, no total.": "产品目录：所选产品附图片、规格和价格，不含数量和总价。",
+  "Customer": "客户", "Customer (optional)": "客户（选填）", "Customer / shop name": "客户 / 店铺名称",
+  "e.g. Al Madina Supermarket": "例如 Al Madina Supermarket", "Contact person": "联系人", "Phone / WhatsApp": "电话 / WhatsApp",
+  "Address": "地址", "Area, Emirate": "区域、酋长国", "Quote no.": "报价单号", "Date": "日期", "Items": "产品",
+  "Notes on this quote (optional)": "本报价单备注（选填）", "Notes on this catalogue (optional)": "本目录备注（选填）",
+  "e.g. Delivery every Monday & Thursday": "例如：每周一和周四送货",
+  "Share PDF on WhatsApp": "通过 WhatsApp 分享 PDF", "Download PDF": "下载 PDF", "Share English + 中文 PDFs": "分享中文 + 英文 PDF", "Send as WhatsApp text message": "以 WhatsApp 文字发送",
+  "Copy quote as text": "复制报价文字", "Share catalogue PDF on WhatsApp": "通过 WhatsApp 分享目录 PDF", "Download catalogue PDF": "下载目录 PDF",
+  "Send catalogue as WhatsApp text": "以 WhatsApp 文字发送目录", "Copy catalogue as text": "复制目录文字",
+  "Price": "价格", "Per": "单位", "Qty (optional)": "数量（选填）", "Remove": "删除",
+  "Catalogue – prices per unit, no total": "产品目录 – 仅单价，无总价", "Price list – no quantities entered": "价格表 – 未填写数量",
+  "Prices shown exclude {r}% VAT.": "所示价格不含 {r}% 增值税。", "Prices include {r}% VAT.": "价格含 {r}% 增值税。",
+  "Prices exclude {r}% VAT.": "价格不含 {r}% 增值税。",
+  "Subtotal": "小计", "VAT {r}%": "增值税 {r}%", "Includes VAT {r}%": "含增值税 {r}%", "Total": "总计",
+  /* customer output: text + PDF */
+  "*PRODUCT CATALOGUE*": "*产品目录*", "PRODUCT CATALOGUE": "产品目录", "QUOTATION": "报价单", "Product Catalogue": "产品目录",
+  "Date: ": "日期：", "For: ": "致：", "To: ": "致：", "  |  Valid until: ": "  |  有效期至：", "Price on request": "价格面议",
+  "Payment: ": "付款方式：", "Subtotal: ": "小计：", "VAT {r}%: ": "增值税 {r}%：", "Total: ": "总计：", " (incl. {r}% VAT)": "（含 {r}% 增值税）",
+  "Tel: ": "电话：", "TRN: ": "税号：", "OUR PRODUCTS": "我们的产品", "{n} product with prices": "共 {n} 个产品（含价格）",
+  "{n} products with prices": "共 {n} 个产品（含价格）", "PREPARED FOR": "客户", "QUOTATION TO": "报价对象", "Attn: ": "联系人：",
+  "Quote No.": "报价单号", "Valid Until": "有效期至", "Sales Person": "销售人员", "Mobile": "手机",
+  "Photo": "图片", "Product": "产品", "Box Wt": "箱重", "Box Weight": "箱重", "Unit": "单位", "Rate": "单价", "Qty": "数量", "Amount": "金额",
+  "On request": "面议", "VAT {r}% (included)": "增值税 {r}%（已含）", "TOTAL": "总计", " (incl. VAT)": "（含增值税）",
+  "Amount in words: ": "金额大写：",
+  "All prices are in {cur} per unit shown and exclude {r}% VAT.": "所有价格均以 {cur} 按所示单位计，不含 {r}% 增值税。",
+  "All prices are in {cur} per unit shown and include {r}% VAT.": "所有价格均以 {cur} 按所示单位计，含 {r}% 增值税。",
+  "All prices are in {cur} per unit shown.": "所有价格均以 {cur} 按所示单位计。",
+  "This quotation is valid until {d}.": "本报价有效期至 {d}。", "TERMS & CONDITIONS": "条款与条件", "NOTES": "备注",
+  "Thank you for your business!": "感谢惠顾！", "Page {i} of {n}": "第 {i} 页，共 {n} 页",
+  /* PDF sharing */
+  "Add at least one product first": "请先添加至少一个产品",
+  "{n} item has no price – shown as 'On request'": "{n} 个产品没有价格 – 显示为“面议”",
+  "{n} items have no price – shown as 'On request'": "{n} 个产品没有价格 – 显示为“面议”",
+  "Shared": "已分享", "PDF saved – now attach it in WhatsApp": "PDF 已保存 – 请在 WhatsApp 中添加附件", "PDF saved: {f}": "PDF 已保存：{f}",
+  "Cancelled": "已取消", "Please wait a moment and try again": "请稍候再试", "Couldn't save the PDF here": "无法在此保存 PDF",
+  "PDF downloaded: {f}": "PDF 已下载：{f}", "Couldn't create the PDF download on this device": "无法在此设备上下载 PDF",
+  "Making the PDF…": "正在生成 PDF…",
+  "Share PDF opens your phone's share menu – tap WhatsApp, pick the customer, send. The PDF goes as an attachment.": "“分享 PDF”会打开手机的分享菜单 – 点 WhatsApp，选择客户，发送。PDF 会作为附件发送。",
+  "Inside Claude, the PDF is saved first (on iPhone the share sheet opens, so you can tap WhatsApp). For one-tap WhatsApp sharing on Android, use the standalone version of this page in Chrome.": "在 Claude 中会先保存 PDF（iPhone 会打开分享菜单，可点 WhatsApp）。如需在 Android 上一键分享到 WhatsApp，请在 Chrome 中使用此页面的独立版本。",
+  "This browser can't share files directly, so the PDF is downloaded – attach it in WhatsApp from your Downloads.": "此浏览器无法直接分享文件，PDF 会被下载 – 请从“下载”中在 WhatsApp 添加附件。",
+  "No name": "无名称", "{n} item": "{n} 个产品", "{n} items": "{n} 个产品", "price list": "价格表", "Open": "打开",
+  "Quotes appear here after you save a PDF.": "保存 PDF 后，报价单会显示在这里。",
+  "Catalogue copied – paste it in WhatsApp or email": "目录已复制 – 可粘贴到 WhatsApp 或邮件",
+  "Quote copied – paste it in WhatsApp or email": "报价已复制 – 可粘贴到 WhatsApp 或邮件", "Quote copied": "已复制",
+  "Copy isn't allowed here – use the WhatsApp button": "此处不允许复制 – 请使用 WhatsApp 按钮", "Add products first": "请先添加产品",
+  "New quote {no}": "新报价 {no}", "Start a new quote?": "开始新报价？",
+  "This quote hasn't been saved as a PDF yet. It will be cleared.": "此报价尚未保存为 PDF，将被清空。",
+  "The current quote will be cleared. Quotes you saved as PDF stay under Settings → Recent quotes.": "当前报价将被清空。已保存为 PDF 的报价仍在“设置 → 最近的报价单”中。",
+  "Cancel": "取消", "Yes, continue": "是，继续", "Save": "保存",
+  /* custom product */
+  "Add custom product": "添加自定义产品", "Product name": "产品名称", "Chinese name (optional)": "中文名称（选填）",
+  "Box weight": "箱重", "e.g. 10 kg": "例如 10 kg", "Photo (optional)": "图片（选填）", "No photo": "无图片", "Choose photo": "选择图片",
+  "Add to quote": "加入报价", "Enter a product name": "请输入产品名称", "Added to quote": "已加入报价", "Could not read that image": "无法读取该图片",
+  /* collect */
+  "Today": "今天", "History": "历史", "OPEN": "未日结", "CLOSED": "已日结", "Cash": "现金", "Cheque": "支票", "Bank": "银行",
+  "To collect today": "今日待收款", "Type customer name": "输入客户名称", "Add": "添加", "Plan route for these customers": "为这些客户规划路线",
+  "Collected": "已收款", "+ Add collection": "+ 添加收款", "Close day": "日结", "Reopen today": "重新开启今天",
+  "This month by customer": "本月按客户汇总", "Month": "月份", "Past days": "以往日期", "Today · {d}": "今天 · {d}",
+  "Day closed: {d} – AED {t}": "已日结：{d} – AED {t}", "{d} wasn't closed (AED {t}).": "{d} 尚未日结（AED {t}）。", "Close it": "立即日结",
+  "Type names above to prepare today's list.": "在上方输入名称，准备今日清单。", "No collections yet today.": "今天还没有收款。",
+  "{n} collection · Cash {a} · Chq {b} · Bank {c}": "{n} 笔收款 · 现金 {a} · 支票 {b} · 银行 {c}",
+  "{n} collections · Cash {a} · Chq {b} · Bank {c}": "{n} 笔收款 · 现金 {a} · 支票 {b} · 银行 {c}",
+  "No collections recorded yet.": "还没有收款记录。", "Month total": "本月合计", "Nothing collected in this month.": "本月没有收款。",
+  "Add collection": "添加收款", "Edit collection": "编辑收款", "Amount (AED)": "金额（AED）", "Paid by": "付款方式", "Bank transfer": "银行转账",
+  "Cheque no.": "支票号", "Cheque date": "支票日期", "Note (optional)": "备注（选填）", "Delete this entry": "删除此记录",
+  "Enter the customer name": "请输入客户名称", "Enter the amount collected": "请输入收款金额", "Today is closed – reopen it first": "今天已日结 – 请先重新开启",
+  "Saved: ": "已保存：", "Updated: ": "已更新：",
+  "⚠ Not connected to Google Sheet – set it up in Settings": "⚠ 未连接 Google 表格 – 请在设置中设置", "Syncing…": "同步中…",
+  "⏳ {n} change waiting to sync": "⏳ {n} 项更改等待同步", "⏳ {n} changes waiting to sync": "⏳ {n} 项更改等待同步",
+  "✓ All saved to Google Sheet": "✓ 已全部保存到 Google 表格", "Add the Google Sheet web app URL first": "请先添加 Google 表格网页应用网址",
+  "Everything is already synced": "所有内容已同步", "Synced to Google Sheet": "已同步到 Google 表格", "Sync failed: ": "同步失败：",
+  "Restore failed: ": "恢复失败：", "Restored {n} record from Google Sheet": "已从 Google 表格恢复 {n} 条记录",
+  "Restored {n} records from Google Sheet": "已从 Google 表格恢复 {n} 条记录", "This phone is already up to date": "此手机已是最新",
+  "{n} is already in the list": "{n} 已在清单中", "{n} stop added to today's route": "已将 {n} 个站点加入今日路线",
+  "{n} stops added to today's route": "已将 {n} 个站点加入今日路线", "They're already on the route": "他们已在路线中",
+  "Delete this collection?": "删除这笔收款？", "{c} – AED {a}. It will be marked as deleted in the Google Sheet.": "{c} – AED {a}。在 Google 表格中会标记为已删除。",
+  "Entry deleted": "记录已删除", "Close {d}?": "日结 {d}？",
+  "Total AED {t} from {n} collection (cash {a}, cheque {b}, bank {c}). Entries will be locked.": "共 {n} 笔收款，合计 AED {t}（现金 {a}，支票 {b}，银行 {c}）。记录将被锁定。",
+  "Total AED {t} from {n} collections (cash {a}, cheque {b}, bank {c}). Entries will be locked.": "共 {n} 笔收款，合计 AED {t}（现金 {a}，支票 {b}，银行 {c}）。记录将被锁定。",
+  "Reopen today?": "重新开启今天？", "You'll be able to add and edit today's collections again. Close the day again when you're done.": "您可以再次添加和编辑今天的收款。完成后请再次日结。",
+  "Close this day": "日结这一天", "Restore from Google Sheet?": "从 Google 表格恢复？",
+  "Collections, closed days and customers saved in the sheet will be added to this phone. Nothing on this phone is deleted.": "表格中保存的收款、已日结日期和客户会添加到此手机，不会删除此手机上的任何内容。",
+  /* route */
+  "Today's route": "今日路线", "Customers": "客户", "Saved routes": "已存路线", "Stops": "站点", "+ Add stops": "+ 添加站点",
+  "From collection list": "从收款清单添加", "Sort nearest-first": "按最近排序", "Clear": "清空",
+  "Open next stops in Google Maps": "在 Google 地图打开接下来的站点", "Save as a regular route": "保存为常用路线",
+  "Google Maps can take up to 4 stops at a time from a phone browser, so this opens your next 4 unfinished stops. \"Nearest-first\" uses straight-line distance, not traffic.": "手机浏览器中 Google 地图一次最多 4 个站点，因此会打开接下来 4 个未完成的站点。“按最近排序”按直线距离计算，不考虑路况。",
+  "Search customers": "搜索客户", "+ New": "+ 新建", "Stops ({d}/{n} done)": "站点（已完成 {d}/{n}）", "{k} km from previous": "距上一站 {k} 公里",
+  "map link": "地图链接", "no location": "无位置", "Navigate": "导航", "Undo": "撤销", "Edit": "编辑", "Load": "载入",
+  "No stops yet. Add customers, or use today's collection list.": "还没有站点。请添加客户，或使用今日收款清单。",
+  "📍 location saved": "📍 已存位置", "🔗 map link": "🔗 地图链接",
+  "No customers yet. They're added automatically from quotes and collections, or tap + New.": "还没有客户。客户会从报价和收款中自动添加，也可点“+ 新建”。",
+  "No saved routes yet. Plan a route and tap \"Save as a regular route\".": "还没有已存路线。规划路线后点“保存为常用路线”。",
+  "Need at least 2 stops with saved locations to sort": "至少需要 2 个已存位置的站点才能排序", " – sorting from the first stop": " – 从第一站开始排序",
+  "Sorted nearest-first": "已按最近排序", " · {n} without location at the end": " · {n} 个无位置的站点排在最后",
+  "Location isn't available on this device": "此设备无法获取位置", "Location permission denied": "位置权限被拒绝", "Couldn't get your location": "无法获取您的位置",
+  "Opened {n} stops. Mark them done to open the next ones.": "已打开 {n} 个站点。标记完成后可打开下一批。",
+  "Edit customer": "编辑客户", "New customer": "新客户", "📍 Location saved ({a}, {b})": "📍 已存位置（{a}, {b}）",
+  "🔗 Link saved – it will open in Maps, but can't be used for sorting (short links don't include the location).": "🔗 已存链接 – 可在地图中打开，但无法用于排序（短链接不含位置）。",
+  "No location yet.": "还没有位置。", "Enter a name": "请输入名称", "A customer with this name already exists": "已有同名客户", "Customer saved": "客户已保存",
+  "No more customers to add. Add customers in the Customers tab.": "没有更多可添加的客户。请在“客户”中添加。",
+  "{n} stop added": "已添加 {n} 个站点", "{n} stops added": "已添加 {n} 个站点", "The collection list is empty": "收款清单为空",
+  "Clear today's route?": "清空今日路线？", "All stops will be removed. Customers and saved routes stay.": "所有站点将被移除，客户和已存路线会保留。",
+  "Name this route": "为此路线命名", "Route saved: {n}": "路线已保存：{n}", "Today is closed – reopen it in Collect": "今天已日结 – 请在“收款”中重新开启",
+  "Getting location…": "正在获取位置…", "Location captured": "已获取位置", "📍 Save my current location": "📍 保存我当前的位置",
+  "Delete {n}?": "删除 {n}？", "Their past collections stay in your records. They'll be removed from routes and the to-collect list.": "其过往收款仍保留在记录中，但会从路线和待收款清单中移除。",
+  "Customer deleted": "客户已删除", "Delete route {n}?": "删除路线 {n}？", "The customers themselves are kept.": "客户本身会保留。",
+  "Load {n}?": "载入 {n}？", "Today's current stops will be replaced.": "今天的当前站点将被替换。", "Loaded: {n}": "已载入：{n}",
+  "Name": "名称", "Phone": "电话", "Area": "区域", "e.g. Karama": "例如 Karama", "Location": "位置",
+  "…or paste a Google Maps / WhatsApp location link": "…或粘贴 Google 地图 / WhatsApp 位置链接", "Delete customer": "删除客户",
+  "Add stops": "添加站点", "Add selected": "添加所选",
+  /* settings */
+  "Language": "语言 / Language",
+  "Changes the app and everything you send: quotes, catalogues, PDFs and WhatsApp text. In 中文, product names show in Chinese and English.": "切换应用界面及发送的所有内容：报价单、产品目录、PDF 和 WhatsApp 文字。中文模式下，产品名称同时显示中文和英文。",
+  "Google Sheet (collections backup)": "Google 表格（收款备份）", "Web app URL": "网页应用网址", "Secret key": "密钥",
+  "Sync now": "立即同步", "Restore from sheet": "从表格恢复", "Your company (printed on every quote)": "公司信息（印在每份报价单上）",
+  "Company name": "公司名称", "Email": "邮箱", "Sales person": "销售人员", "Sales mobile": "销售手机", "TRN (VAT number, optional)": "税号 TRN（选填）",
+  "Pricing & terms": "价格与条款", "VAT": "增值税", "Add VAT": "另加增值税", "Prices incl. VAT": "价格含增值税", "No VAT": "不计增值税",
+  "VAT rate %": "增值税率 %", "Currency": "货币", "Quote valid for (days)": "报价有效期（天）", "Quote no. prefix": "报价单号前缀",
+  "Payment terms": "付款条件（英文）", "Other terms (one per line)": "其他条款（英文，每行一条）",
+  "Payment terms in Chinese": "付款条件（中文）", "Other terms in Chinese (one per line)": "其他条款（中文，每行一条）",
+  "Recent quotes": "最近的报价单", "Saved prices": "已存价格",
+  "The last price you used for each product is filled in automatically next time.": "每个产品上次使用的价格会在下次自动填入。",
+  "Clear all saved prices": "清除所有已存价格", "Clear saved prices?": "清除已存价格？",
+  "All remembered prices will be removed. Quotes already made are not affected.": "所有记住的价格将被删除，已做的报价不受影响。",
+  "Saved prices cleared": "已存价格已清除", "Open {no}?": "打开 {no}？", "Your current unsaved quote will be replaced.": "当前未保存的报价将被替换。",
+};
+const ZH_HTML = {
+  noLines: "还没有产品。<br>请在<b>产品</b>页面选择。",
+  qtyHint: "<b>数量</b>留空即发送价格表。填写数量可得到每行金额和总计。",
+};
+function tr(s, p){
+  let r = LANG === "zh" && Object.prototype.hasOwnProperty.call(ZH, s) ? ZH[s] : s;
+  if (p) r = r.replace(/\{(\w+)\}/g, (m, k) => p[k] != null ? String(p[k]) : m);
+  return r;
+}
+const UNIT_ZH = { kg: "公斤", box: "箱", ctn: "纸箱", pcs: "件", pkt: "包", tray: "盘" };
+const unitT = u => LANG === "zh" && UNIT_ZH[u] ? UNIT_ZH[u] : (u || "");
+const boxT = b => (LANG !== "zh" || !b) ? (b || "") : String(b).replace("As per order", "按订单").replace("Per piece", "按件").replace(/ or /g, " 或 ").replace(/ to /g, " 至 ").replace(/(\d)\s*kg\b/g, "$1 公斤");
+const SEC_ZH = {"Chicken Whole": "整鸡", "Chicken Parts": "鸡肉分割", "Duck": "鸭", "Quail": "鹌鹑", "Brazil Beef": "巴西牛肉", "Brazil Veal": "巴西小牛肉", "Brazil Ox": "巴西牛", "Indian Beef": "印度牛肉", "Indian Veal": "印度小牛肉", "Indian Ox": "印度牛", "South Africa Veal & Beef": "南非小牛肉及牛肉", "Shrimps PD": "去壳去肠虾仁", "Shrimps PD Tail-on": "去壳去肠留尾虾仁", "Shrimps Blanched": "焯水虾仁", "Shrimps PUD": "去壳未去肠虾仁", "Vannamei Shrimps": "南美白对虾", "Sea White Shrimps": "海捕白虾", "Irani & Ecuador Shrimps (net weight)": "伊朗及厄瓜多尔虾（净重）", "Tiger Shrimps": "黑虎虾", "Scampi Shrimps": "海螯虾", "Squid Whole Cleaned": "整只鱿鱼（已清洗）", "Squid Whole Uncleaned": "整只鱿鱼（未清洗）", "Squid Parts": "鱿鱼制品", "Octopus": "章鱼", "Cuttle Fish": "墨鱼", "Fish Fillet": "鱼柳", "Salmon": "三文鱼", "Tilapia": "罗非鱼", "Milk Fish": "虱目鱼", "Belt Fish": "带鱼", "Hamour / Grouper": "石斑鱼", "Mackerel": "鲭鱼", "Barracuda": "梭鱼", "Pomfret": "鲳鱼", "Seabass": "海鲈鱼", "Seabream": "海鲷", "King Fish": "马鲛鱼", "Tuna": "金枪鱼", "Sheri": "龙占鱼", "Moka": "Moka 鱼", "Sardine": "沙丁鱼", "Crab Whole": "整蟹", "Crab Parts": "蟹制品", "Lobster Whole": "整只龙虾", "Lobster Parts": "龙虾制品", "Fish with Shell": "带壳贝类"};
+const GROUP_ZH = {"All": "全部", "Poultry": "禽类", "Meat": "肉类", "Shrimps": "虾类", "Squid & Octopus": "鱿鱼及章鱼", "Fish": "鱼类", "Crab & Lobster": "蟹及龙虾", "Shellfish": "贝类"};
+const secT = s => LANG === "zh" && SEC_ZH[s] ? SEC_ZH[s] + " " + s : (s || "");
+const groupT = g => LANG === "zh" && GROUP_ZH[g] ? GROUP_ZH[g] : g;
+/* Chinese capital numbers for the amount in words, e.g. 壹仟贰佰叁拾肆 */
+function cnUpper(n){
+  const D = "零壹贰叁肆伍陆柒捌玖", U = ["", "拾", "佰", "仟"], G = ["", "万", "亿", "万亿"];
+  const s = String(Math.floor(n)); if (!/[1-9]/.test(s)) return "零";
+  let out = "", zero = false;
+  for (let i = 0; i < s.length; i++){
+    const d = +s[i], pos = s.length - 1 - i, u = pos % 4, g = Math.floor(pos / 4);
+    if (d === 0) zero = true; else { if (zero && out) out += "零"; zero = false; out += D[d] + U[u]; }
+    if (u === 0 && g > 0 && /[1-9]/.test(s.slice(Math.max(0, i - 3), i + 1))) out += G[g];
+  }
+  return out;
+}
+function amountInWordsZh(n, cur){
+  const cents = Math.round(n * 100), whole = Math.floor(cents / 100), fils = cents % 100;
+  const aed = (cur || "AED").toUpperCase() === "AED";
+  return cnUpper(whole) + (aed ? "迪拉姆" : " " + cur + " ") + (fils ? cnUpper(fils) + (aed ? "费尔" : "分") : "整");
+}
+/* Turn the page's own English text into Chinese once, at start-up */
+(function translateStatic(){
+  if (LANG !== "zh") return;
+  document.documentElement.lang = "zh-CN"; document.title = tr(document.title);
+  const own = k => Object.prototype.hasOwnProperty.call(ZH, k);
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); const nodes = [];
+  while (w.nextNode()) nodes.push(w.currentNode);
+  nodes.forEach(n => { if (n.parentNode && n.parentNode.nodeName === "SCRIPT") return; const s = n.nodeValue.trim(); if (s && own(s)) n.nodeValue = n.nodeValue.replace(s, ZH[s]); });
+  document.querySelectorAll("[placeholder],[aria-label]").forEach(el => ["placeholder", "aria-label"].forEach(a => { const v = el.getAttribute(a); if (v && own(v)) el.setAttribute(a, ZH[v]); }));
+  document.querySelectorAll("[data-i18n]").forEach(el => { const h = ZH_HTML[el.dataset.i18n]; if (h) el.innerHTML = h; });
+  document.querySelectorAll("[data-zhonly]").forEach(el => el.hidden = false);
+})();
+
+/* Product name in Chinese for a quote line (custom products can carry their own) */
+function zhName(l){ if (!l) return ""; if (l.nameZh) return l.nameZh; const p = l.pid && typeof BY_ID !== "undefined" ? BY_ID[l.pid] : null; return p && p.nameZh ? p.nameZh : ""; }
+/* Photos decoded ahead of time, so a Chinese PDF can be made straight away when Share is tapped */
+const PDF_IMGS = new Map();
+function pdfImg(key, b64){
+  let e = PDF_IMGS.get(key);
+  if (!e || e.b64 !== b64) {
+    const img = new Image();
+    const ready = new Promise(res => { img.onload = res; img.onerror = res; });
+    img.src = "data:image/jpeg;base64," + b64;
+    e = { img, b64, ready: img.complete ? Promise.resolve() : ready };
+    PDF_IMGS.set(key, e);
+  }
+  return e;
+}
+
+/* ---------- PDF pages drawn on a canvas (used in 中文 mode) ----------
+   PDF base fonts can't show Chinese, so each page is drawn with the phone's own fonts on a canvas
+   and placed in the PDF as a full-page picture. Same drawing calls as PDFDoc. */
+const CANVAS_FONT = '"Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", "WenQuanYi Zen Hei", "Heiti SC", sans-serif';
+class CanvasDoc {
+  constructor(){ this.W = 595.28; this.H = 841.89; this.K = 2.5; this.pages = []; this.imgs = new Map(); this.mc = document.createElement("canvas").getContext("2d"); this.addPage(); }
+  addPage(){ this.cur = []; this.pages.push(this.cur); }
+  font(size, bold){ return (bold ? "bold " : "") + size + "px " + CANVAS_FONT; }
+  measure(s, size, bold){ this.mc.font = this.font(size * 10, bold); return this.mc.measureText(s).width / 10; }
+  rect(x, y, w, h, fill){ this.cur.push(g => { g.fillStyle = fill; g.fillRect(x, y, w, h); }); }
+  line(x1, y1, x2, y2, color, width){ this.cur.push(g => { g.strokeStyle = color; g.lineWidth = width || 0.5; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); }); }
+  text(x, y, s, o){
+    o = o || {}; const size = o.size || 10, bold = !!o.bold; s = String(s ?? "");
+    const w = this.measure(s, size, bold);
+    if (o.align === "right") x -= w; else if (o.align === "center") x -= w / 2;
+    const color = o.color || "#15202b", f = this.font(size, bold);
+    this.cur.push(g => { g.font = f; g.fillStyle = color; g.textAlign = "left"; g.textBaseline = "alphabetic"; g.fillText(s, x, y); });
+    return w;
+  }
+  image(key, b64, iw, ih, x, y, bw, bh){
+    if (!this.imgs.has(key)) this.imgs.set(key, pdfImg(key, b64));
+    const im = this.imgs.get(key);
+    const k = Math.min(bw / iw, bh / ih), w = iw * k, h = ih * k;
+    const ox = x + (bw - w) / 2, oy = y + (bh - h) / 2;
+    this.cur.push(g => { try { g.drawImage(im.img, ox, oy, w, h); } catch(e){} });
+  }
+  /* wraps English at spaces and Chinese between characters */
+  wrap(s, maxW, size, bold){
+    const out = [];
+    const CJK = /[⺀-鿿豈-﫿＀-￯　-〿]/;
+    const NOSTART = /^[，。、；：！？）」』》%,.;:!?)]$/;
+    String(s ?? "").split("\n").forEach(para => {
+      const toks = para.match(/[⺀-鿿豈-﫿＀-￯　-〿]|[^\s⺀-鿿豈-﫿＀-￯　-〿]+|\s+/g) || [];
+      let line = "", space = false;
+      if (!toks.some(x => x.trim())) { out.push(""); return; }
+      toks.forEach(tk => {
+        if (!tk.trim()) { space = true; return; }
+        const cand = line + (space && line ? " " : "") + tk; space = false;
+        if (!line || this.measure(cand, size, bold) <= maxW || NOSTART.test(tk)) { line = cand; }
+        else { out.push(line); line = tk; }
+        while (this.measure(line, size, bold) > maxW && line.length > 1 && !CJK.test(line)) {
+          let k = line.length; while (k > 1 && this.measure(line.slice(0, k), size, bold) > maxW) k--;
+          out.push(line.slice(0, k)); line = line.slice(k);
+        }
+      });
+      out.push(line);
+    });
+    return out;
+  }
+  async output(){
+    await Promise.all([...this.imgs.values()].map(i => i.ready));
+    const pdf = new PDFDoc(), K = this.K;
+    this.pages.forEach((ops, i) => {
+      if (i) pdf.addPage();
+      const c = document.createElement("canvas"); c.width = Math.round(this.W * K); c.height = Math.round(this.H * K);
+      const g = c.getContext("2d"); g.fillStyle = "#ffffff"; g.fillRect(0, 0, c.width, c.height);
+      g.setTransform(K, 0, 0, K, 0, 0);
+      ops.forEach(op => op(g));
+      const b64 = c.toDataURL("image/jpeg", 0.9).split(",")[1];
+      pdf.image("page" + i, b64, c.width, c.height, 0, 0, this.W, this.H);
+      c.width = c.height = 1;
+    });
+    return pdf.output();
+  }
+}
+
 /* ---------- Product catalogue (from the Wadi Darbat official product list) ----------
    Each item: "Name|box weight". Box weight in kg unless "APO" (as per order) or "PCS". */
 const DATA = [
- ["Poultry","Chicken Whole",["Chicken Whole 700g|","Chicken Whole 800g|","Chicken Whole 900g|","Chicken Whole 1000g|","Chicken Whole 1100g|","Chicken Whole 1200g|","Chicken Whole 1300g|","Chicken Whole 1400g|","Chicken Whole 1500g|","Chicken Whole 1600g|"]],
- ["Poultry","Chicken Parts",["Chicken Tender Breast|10","Chicken Drumstick Big Size|10.8","Chicken Drumstick Small Size|10.8","Chicken Leg Quarter (15 kg box)|15","Chicken Leg Boneless without Skin|12","Chicken Leg Boneless with Skin|12","Chicken Skin (15 kg)|15","Chicken Sausage|8.4","Chicken Heart|7.5","Chicken Gizzard|9","Chicken Liver|9","Chicken Shawarma|10","Chicken Breast Inner Fillet|15","Chicken Minced|8","Chicken Thigh Boneless without Skin|12","Chicken Feet Big Size|15","Chicken Wings Small Size - Try Pack|10.8"]],
- ["Poultry","Duck",["Duck Whole|15","Duck Breast|12","Duck Neck|12","Duck Head|9","Duck Gizzard|9","Duck Liver|10","Duck Feet|15","Duck Wings|8","Duck Leg Bone-in|12"]],
- ["Poultry","Quail",["Quail Whole - Try Pack|8"]],
- ["Meat","Brazil Beef",["Beef Topside|19-22","Beef Cube Roll|19-22","Beef Eye Round|19-22","Beef Chuck Roll|19-22","Beef Striploin|19-22","Beef Brisket|18-22","Beef Tripe|18-22","Beef Tripe White Blanched|18-22","Beef Tenderloin Chain Off|12-18","Beef Tenderloin Chain On|12-18","Beef Heart|12-18","Beef Testicles|18-20","Beef Bone|20-22","Beef Feet|20-22","Beef Minced|8.4","Beef Flank|18-22","Beef Liver|18-22","Beef Shank Boneless|18-22","Beef Shank Bone-in|18-22","Beef Shin Shank|18-22","Beef Rib Eye|18-22","Beef Short Ribs|18-22","Beef Long Ribs|18-22","Beef Tongue|18-22","Beef Forequarter|18-22","Beef Rump|18-22","Beef Knuckle|18-22","Beef Sirloin|18-22"]],
- ["Meat","Brazil Veal",["Veal Bible Tripe|11-16"]],
- ["Meat","Brazil Ox",["Ox Tail|18-22"]],
- ["Meat","Indian Beef",["Beef Topside|20","Beef Cube Roll|20","Beef Tenderloin|20","Beef Striploin|20","Beef Brisket|20","Beef Shin Shank|20","Beef Tongue|20"]],
- ["Meat","Indian Veal",["Bobby Veal Boneless (Medium Quality Brands)|18","Bobby Veal Boneless (Good Quality Brands)|18","Veal Leg (Medium Quality Brands)|18","Veal Leg (Good Quality Brands)|18","Veal Tenderloin|18"]],
- ["Meat","Indian Ox",["Ox Tail|18-22"]],
- ["Meat","South Africa Veal & Beef",["Veal Shank Bulalo (Cut)|18-22"]],
- ["Shrimps","Shrimps PD",["Shrimps PD 61/80|10","Shrimps PD 51/60|10","Shrimps PD 41/50|10","Shrimps PD 31/40|10","Shrimps PD 26/30|10","Shrimps PD 21/25|10","Shrimps PD 16/20|10","Shrimps PD 11/15|10","Shrimps PD 8/12|10"]],
- ["Shrimps","Shrimps PD Tail-on",["Shrimps PD T-on 41/50|10","Shrimps PD T-on 31/40|10","Shrimps PD T-on 26/30|10","Shrimps PD T-on 21/25|10","Shrimps PD T-on 16/20|10","Shrimps PD T-on 11/15|10","Shrimps PD T-on 8/12|10"]],
- ["Shrimps","Shrimps Blanched",["Shrimps Blanched 41/50|10","Shrimps Blanched 31/40|10","Shrimps Blanched 21/25|10","Shrimps Blanched 16/20|10"]],
- ["Shrimps","Shrimps PUD",["Shrimps PUD 100/200|10","Shrimps PUD 80/120|10"]],
- ["Shrimps","Vannamei Shrimps",["Shrimps Vannamei 40/50|12","Shrimps Vannamei 30/40|12","Shrimps Vannamei 20/30|12","Shrimps Vannamei 10/20|12","Shrimps Vannamei U15|12"]],
- ["Shrimps","Sea White Shrimps",["Shrimps Sea White 40/50|12","Shrimps Sea White 30/40|12","Shrimps Sea White 20/30|12","Shrimps Sea White 10/20|12","Shrimps Sea White U15|12"]],
- ["Shrimps","Irani & Ecuador Shrimps (net weight)",["Shrimps Irani 70/80|12","Shrimps Irani 60/70|12","Shrimps Irani 50/60|12","Shrimps Irani 40/50|12","Shrimps Irani 30/40|12","Shrimps Irani / Ecuador 20/30|12"]],
- ["Shrimps","Tiger Shrimps",["Shrimps Tiger Head-on 20/30|10 or 12","Shrimps Tiger Head-on 10/20|10 or 12","Shrimps Tiger Head-on U15|10 or 12","Shrimps Tiger Head-on U12|10 or 12","Shrimps Tiger Head-on U10|10 or 12","Shrimps Tiger Head-on U7|10 or 12","Shrimps Tiger Head-on U5|10 or 12"]],
- ["Shrimps","Scampi Shrimps",["Shrimps PD Scampi 8/12|10"]],
- ["Squid & Octopus","Squid Whole Cleaned",["Squid Whole Cleaned 20/40|12","Squid Whole Cleaned 10/20|12"]],
- ["Squid & Octopus","Squid Whole Uncleaned",["Squid Whole Uncleaned 20/40|12","Squid Whole Uncleaned 10/20|12","Squid Whole Uncleaned 6/10|12","Squid Whole Uncleaned 3/6|12","Squid Whole Uncleaned U3|12"]],
- ["Squid & Octopus","Squid Parts",["Squid Pineapple Cut (Flower)|10","Squid Head|12","Squid Tentacle|10","Squid Wings|10","Squid Cuts|10","Squid Rings|10","Squid Tube 3 pcs|10","Squid Tube 4 pcs|10","Squid Tube 6 to 7 pcs|10","Squid Ball|10","Breaded Squid Rings|10"]],
- ["Squid & Octopus","Octopus",["Fresh Whole Octopus all sizes|APO","Octopus Whole 500/700g|10","Octopus Whole 700g/1kg|10","Octopus Whole 1kg Up|10","Baby Octopus 20/40|12","Baby Octopus 16/20|12","Baby Octopus 10/20|12","Octopus Ball|10"]],
- ["Squid & Octopus","Cuttle Fish",["Baby Cuttle Fish|10","Cuttle Fish 1kg Up|10"]],
- ["Fish","Fish Fillet",["Tilapia Fillet|10","Cod Fillet|10","Barramundi Fillet|10","Red Snapper Fillet|10","Sea Bass Fillet|10","Bangus Fillet|10","Salmon Fillet|10","Nile Perch Fillet|6","Seabream Fillet|10","Basa Fillet|10","Hamour Fillet|10"]],
- ["Fish","Salmon",["Salmon Whole Chilled all sizes|APO","Salmon Whole 2/3|10","Salmon Whole 4/5|10 to 12","Salmon Fillet Skin On|10","Salmon Fillet Skin Off|10","Salmon Head|15","Salmon Tail|10","Salmon Fillet Sliced|APO"]],
- ["Fish","Tilapia",["Tilapia Cleaned 100/200|APO","Tilapia Cleaned 200/300|10","Tilapia Cleaned 300/500|10","Tilapia Uncleaned 3/5|10","Tilapia Uncleaned 4/6|10","Tilapia Uncleaned 800/1000|10","Tilapia Uncleaned 1kg Up|10","Red Tilapia|10","Tilapia Fillet|10"]],
- ["Fish","Milk Fish",["Milk Fish 300/500|10","Milk Fish 500/800|10"]],
- ["Fish","Belt Fish",["Belt Fish 500/700|7 to 10","Belt Fish 700/1000|7 to 10"]],
- ["Fish","Hamour / Grouper",["Hamour / Grouper Whole 500/700|10","Hamour / Grouper Whole 700/1000|10","Hamour / Grouper Whole 1kg Up|10"]],
- ["Fish","Mackerel",["Mackerel Whole 400/600|10","Mackerel Whole 600/800|10"]],
- ["Fish","Barracuda",["Barracuda Whole 500/700|10","Barracuda Whole 1kg Up|10"]],
- ["Fish","Pomfret",["White Pomfret all sizes|10","Black Pomfret all sizes|10","Silver Pomfret all sizes|10"]],
- ["Fish","Seabass",["Seabass Chilled & Frozen all sizes|10","Seabass Fillet|10"]],
- ["Fish","Seabream",["Whole Seabream Frozen & Chilled all sizes|10","Seabream Fillet|10"]],
- ["Fish","King Fish",["King Fish Whole 1/2|APO","King Fish Whole 2/3|10","King Fish Whole 3kg Up|10","King Fish Cross Cut 1/2|10","King Fish Cross Cut 2/3|10","King Fish Straight Cut 1/2|10","King Fish Straight Cut 2/3|10"]],
- ["Fish","Tuna",["Tuna Whole all sizes|10","Tuna Loin|10"]],
- ["Fish","Sheri",["Sheri Fish Whole all sizes|10"]],
- ["Fish","Moka",["Moka Fish|6"]],
- ["Fish","Sardine",["Sardine Fish|10"]],
- ["Crab & Lobster","Crab Whole",["Fresh Crab all sizes|APO","Blue Crab Whole 80/120|10","Blue Crab Whole 100/150|8 or 10","Blue Crab Whole 150/200|8 or 10","Blue Crab Whole 200/300|8 or 10","Blue Crab Whole 300/400|8 or 10","Soft Shell Crab Whole|10","Live Crab|APO","Mud Crab Whole|10"]],
- ["Crab & Lobster","Crab Parts",["Crab Meat|10","Crab Balls|10","Crab Stick (India & China)|10","Crab Claw (Shell & Meat)|APO","Crab Claw Meat|APO","Broken Crab|8 or 10","King Crab Leg|6 to 10"]],
- ["Crab & Lobster","Lobster Whole",["Live Lobster|APO","Fresh Lobster|APO","Lobster Whole 200/300|10","Lobster Whole 300/500|10","Lobster Whole 500/700|10","Lobster Whole 700/1000|10","Lobster Whole 1000 Up|10","Lobster Whole 1000/1500|10","Sand Lobster Whole all sizes|10"]],
- ["Crab & Lobster","Lobster Parts",["Lobster Tail 50/100|10","Lobster Tail 100/200|10","Lobster Balls|10","Lobster Head|10","Lobster Meat|10"]],
- ["Shellfish","Fish with Shell",["Baigai|10","Green Shell Mussels|10","Half Shell Mussels NZ|12","Half Shell Mussels China|10","Cooked Mussels (Black Mussels)|5","Scallops (Half Shell)|10","Oyster|PCS","Clams Fresh & Frozen|10","Mussels Meat China|10","Mussels Meat India|10","Seafood Mix|10","Clams Meat|10"]]
+ ["Poultry","Chicken Whole",["Chicken Whole 700g||整鸡 700克","Chicken Whole 800g||整鸡 800克","Chicken Whole 900g||整鸡 900克","Chicken Whole 1000g||整鸡 1000克","Chicken Whole 1100g||整鸡 1100克","Chicken Whole 1200g||整鸡 1200克","Chicken Whole 1300g||整鸡 1300克","Chicken Whole 1400g||整鸡 1400克","Chicken Whole 1500g||整鸡 1500克","Chicken Whole 1600g||整鸡 1600克"]],
+ ["Poultry","Chicken Parts",["Chicken Tender Breast|10|嫩鸡胸肉","Chicken Drumstick Big Size|10.8|鸡琵琶腿（大号）","Chicken Drumstick Small Size|10.8|鸡琵琶腿（小号）","Chicken Leg Quarter (15 kg box)|15|鸡全腿（15公斤箱）","Chicken Leg Boneless without Skin|12|去骨去皮鸡腿肉","Chicken Leg Boneless with Skin|12|去骨带皮鸡腿肉","Chicken Skin (15 kg)|15|鸡皮（15公斤）","Chicken Sausage|8.4|鸡肉肠","Chicken Heart|7.5|鸡心","Chicken Gizzard|9|鸡胗","Chicken Liver|9|鸡肝","Chicken Shawarma|10|沙威玛鸡肉","Chicken Breast Inner Fillet|15|鸡小胸（鸡里脊）","Chicken Minced|8|鸡肉末","Chicken Thigh Boneless without Skin|12|去骨去皮鸡大腿肉","Chicken Feet Big Size|15|鸡爪（大号）","Chicken Wings Small Size - Try Pack|10.8|鸡翅（小号，托盘装）"]],
+ ["Poultry","Duck",["Duck Whole|15|整鸭","Duck Breast|12|鸭胸肉","Duck Neck|12|鸭脖","Duck Head|9|鸭头","Duck Gizzard|9|鸭胗","Duck Liver|10|鸭肝","Duck Feet|15|鸭掌","Duck Wings|8|鸭翅","Duck Leg Bone-in|12|带骨鸭腿"]],
+ ["Poultry","Quail",["Quail Whole - Try Pack|8|整只鹌鹑（托盘装）"]],
+ ["Meat","Brazil Beef",["Beef Topside|19-22|牛米龙（针扒）","Beef Cube Roll|19-22|牛眼肉","Beef Eye Round|19-22|牛小米龙（鲤鱼管）","Beef Chuck Roll|19-22|牛上脑","Beef Striploin|19-22|牛西冷","Beef Brisket|18-22|牛胸肉（牛腩）","Beef Tripe|18-22|牛肚","Beef Tripe White Blanched|18-22|白牛肚（漂白）","Beef Tenderloin Chain Off|12-18|牛柳（去侧边肉）","Beef Tenderloin Chain On|12-18|牛柳（带侧边肉）","Beef Heart|12-18|牛心","Beef Testicles|18-20|牛睾丸","Beef Bone|20-22|牛骨","Beef Feet|20-22|牛蹄","Beef Minced|8.4|牛肉末","Beef Flank|18-22|牛腹肉","Beef Liver|18-22|牛肝","Beef Shank Boneless|18-22|去骨牛腱","Beef Shank Bone-in|18-22|带骨牛腱","Beef Shin Shank|18-22|牛腱子","Beef Rib Eye|18-22|牛肉眼","Beef Short Ribs|18-22|牛小排","Beef Long Ribs|18-22|牛长肋排","Beef Tongue|18-22|牛舌","Beef Forequarter|18-22|牛前四分体","Beef Rump|18-22|牛臀腰肉","Beef Knuckle|18-22|牛霖（和尚头）","Beef Sirloin|18-22|牛外脊（沙朗）"]],
+ ["Meat","Brazil Veal",["Veal Bible Tripe|11-16|小牛百叶"]],
+ ["Meat","Brazil Ox",["Ox Tail|18-22|牛尾"]],
+ ["Meat","Indian Beef",["Beef Topside|20|牛米龙（针扒）","Beef Cube Roll|20|牛眼肉","Beef Tenderloin|20|牛柳（牛里脊）","Beef Striploin|20|牛西冷","Beef Brisket|20|牛胸肉（牛腩）","Beef Shin Shank|20|牛腱子","Beef Tongue|20|牛舌"]],
+ ["Meat","Indian Veal",["Bobby Veal Boneless (Medium Quality Brands)|18|去骨小牛肉（中档品牌）","Bobby Veal Boneless (Good Quality Brands)|18|去骨小牛肉（优质品牌）","Veal Leg (Medium Quality Brands)|18|小牛腿（中档品牌）","Veal Leg (Good Quality Brands)|18|小牛腿（优质品牌）","Veal Tenderloin|18|小牛柳"]],
+ ["Meat","Indian Ox",["Ox Tail|18-22|牛尾"]],
+ ["Meat","South Africa Veal & Beef",["Veal Shank Bulalo (Cut)|18-22|小牛腱骨（切块）"]],
+ ["Shrimps","Shrimps PD",["Shrimps PD 61/80|10|去壳去肠虾仁 61/80","Shrimps PD 51/60|10|去壳去肠虾仁 51/60","Shrimps PD 41/50|10|去壳去肠虾仁 41/50","Shrimps PD 31/40|10|去壳去肠虾仁 31/40","Shrimps PD 26/30|10|去壳去肠虾仁 26/30","Shrimps PD 21/25|10|去壳去肠虾仁 21/25","Shrimps PD 16/20|10|去壳去肠虾仁 16/20","Shrimps PD 11/15|10|去壳去肠虾仁 11/15","Shrimps PD 8/12|10|去壳去肠虾仁 8/12"]],
+ ["Shrimps","Shrimps PD Tail-on",["Shrimps PD T-on 41/50|10|去壳去肠留尾虾仁 41/50","Shrimps PD T-on 31/40|10|去壳去肠留尾虾仁 31/40","Shrimps PD T-on 26/30|10|去壳去肠留尾虾仁 26/30","Shrimps PD T-on 21/25|10|去壳去肠留尾虾仁 21/25","Shrimps PD T-on 16/20|10|去壳去肠留尾虾仁 16/20","Shrimps PD T-on 11/15|10|去壳去肠留尾虾仁 11/15","Shrimps PD T-on 8/12|10|去壳去肠留尾虾仁 8/12"]],
+ ["Shrimps","Shrimps Blanched",["Shrimps Blanched 41/50|10|焯水虾仁 41/50","Shrimps Blanched 31/40|10|焯水虾仁 31/40","Shrimps Blanched 21/25|10|焯水虾仁 21/25","Shrimps Blanched 16/20|10|焯水虾仁 16/20"]],
+ ["Shrimps","Shrimps PUD",["Shrimps PUD 100/200|10|去壳未去肠虾仁 100/200","Shrimps PUD 80/120|10|去壳未去肠虾仁 80/120"]],
+ ["Shrimps","Vannamei Shrimps",["Shrimps Vannamei 40/50|12|南美白对虾 40/50","Shrimps Vannamei 30/40|12|南美白对虾 30/40","Shrimps Vannamei 20/30|12|南美白对虾 20/30","Shrimps Vannamei 10/20|12|南美白对虾 10/20","Shrimps Vannamei U15|12|南美白对虾 U15"]],
+ ["Shrimps","Sea White Shrimps",["Shrimps Sea White 40/50|12|海捕白虾 40/50","Shrimps Sea White 30/40|12|海捕白虾 30/40","Shrimps Sea White 20/30|12|海捕白虾 20/30","Shrimps Sea White 10/20|12|海捕白虾 10/20","Shrimps Sea White U15|12|海捕白虾 U15"]],
+ ["Shrimps","Irani & Ecuador Shrimps (net weight)",["Shrimps Irani 70/80|12|伊朗虾 70/80","Shrimps Irani 60/70|12|伊朗虾 60/70","Shrimps Irani 50/60|12|伊朗虾 50/60","Shrimps Irani 40/50|12|伊朗虾 40/50","Shrimps Irani 30/40|12|伊朗虾 30/40","Shrimps Irani / Ecuador 20/30|12|伊朗/厄瓜多尔虾 20/30"]],
+ ["Shrimps","Tiger Shrimps",["Shrimps Tiger Head-on 20/30|10 or 12|带头黑虎虾 20/30","Shrimps Tiger Head-on 10/20|10 or 12|带头黑虎虾 10/20","Shrimps Tiger Head-on U15|10 or 12|带头黑虎虾 U15","Shrimps Tiger Head-on U12|10 or 12|带头黑虎虾 U12","Shrimps Tiger Head-on U10|10 or 12|带头黑虎虾 U10","Shrimps Tiger Head-on U7|10 or 12|带头黑虎虾 U7","Shrimps Tiger Head-on U5|10 or 12|带头黑虎虾 U5"]],
+ ["Shrimps","Scampi Shrimps",["Shrimps PD Scampi 8/12|10|去壳去肠海螯虾仁 8/12"]],
+ ["Squid & Octopus","Squid Whole Cleaned",["Squid Whole Cleaned 20/40|12|整只鱿鱼（已清洗） 20/40","Squid Whole Cleaned 10/20|12|整只鱿鱼（已清洗） 10/20"]],
+ ["Squid & Octopus","Squid Whole Uncleaned",["Squid Whole Uncleaned 20/40|12|整只鱿鱼（未清洗） 20/40","Squid Whole Uncleaned 10/20|12|整只鱿鱼（未清洗） 10/20","Squid Whole Uncleaned 6/10|12|整只鱿鱼（未清洗） 6/10","Squid Whole Uncleaned 3/6|12|整只鱿鱼（未清洗） 3/6","Squid Whole Uncleaned U3|12|整只鱿鱼（未清洗） U3"]],
+ ["Squid & Octopus","Squid Parts",["Squid Pineapple Cut (Flower)|10|鱿鱼花（菠萝花刀）","Squid Head|12|鱿鱼头","Squid Tentacle|10|鱿鱼须","Squid Wings|10|鱿鱼鳍（鱿鱼耳）","Squid Cuts|10|鱿鱼块","Squid Rings|10|鱿鱼圈","Squid Tube 3 pcs|10|鱿鱼筒 3只","Squid Tube 4 pcs|10|鱿鱼筒 4只","Squid Tube 6 to 7 pcs|10|鱿鱼筒 6至7只","Squid Ball|10|鱿鱼丸","Breaded Squid Rings|10|裹粉鱿鱼圈"]],
+ ["Squid & Octopus","Octopus",["Fresh Whole Octopus all sizes|APO|新鲜整只章鱼 各种规格","Octopus Whole 500/700g|10|整只章鱼 500/700克","Octopus Whole 700g/1kg|10|整只章鱼 700克/1公斤","Octopus Whole 1kg Up|10|整只章鱼 1公斤以上","Baby Octopus 20/40|12|小章鱼 20/40","Baby Octopus 16/20|12|小章鱼 16/20","Baby Octopus 10/20|12|小章鱼 10/20","Octopus Ball|10|章鱼丸"]],
+ ["Squid & Octopus","Cuttle Fish",["Baby Cuttle Fish|10|小墨鱼","Cuttle Fish 1kg Up|10|墨鱼 1公斤以上"]],
+ ["Fish","Fish Fillet",["Tilapia Fillet|10|罗非鱼柳","Cod Fillet|10|鳕鱼柳","Barramundi Fillet|10|尖吻鲈鱼柳（盲曹）","Red Snapper Fillet|10|红鲷鱼柳","Sea Bass Fillet|10|海鲈鱼柳","Bangus Fillet|10|虱目鱼柳","Salmon Fillet|10|三文鱼柳","Nile Perch Fillet|6|尼罗河鲈鱼柳","Seabream Fillet|10|海鲷鱼柳","Basa Fillet|10|巴沙鱼柳","Hamour Fillet|10|石斑鱼柳"]],
+ ["Fish","Salmon",["Salmon Whole Chilled all sizes|APO|冰鲜整条三文鱼 各种规格","Salmon Whole 2/3|10|整条三文鱼 2/3","Salmon Whole 4/5|10 to 12|整条三文鱼 4/5","Salmon Fillet Skin On|10|带皮三文鱼柳","Salmon Fillet Skin Off|10|去皮三文鱼柳","Salmon Head|15|三文鱼头","Salmon Tail|10|三文鱼尾","Salmon Fillet Sliced|APO|三文鱼切片"]],
+ ["Fish","Tilapia",["Tilapia Cleaned 100/200|APO|罗非鱼（已处理） 100/200","Tilapia Cleaned 200/300|10|罗非鱼（已处理） 200/300","Tilapia Cleaned 300/500|10|罗非鱼（已处理） 300/500","Tilapia Uncleaned 3/5|10|罗非鱼（未处理） 3/5","Tilapia Uncleaned 4/6|10|罗非鱼（未处理） 4/6","Tilapia Uncleaned 800/1000|10|罗非鱼（未处理） 800/1000","Tilapia Uncleaned 1kg Up|10|罗非鱼（未处理） 1公斤以上","Red Tilapia|10|红罗非鱼","Tilapia Fillet|10|罗非鱼柳"]],
+ ["Fish","Milk Fish",["Milk Fish 300/500|10|虱目鱼 300/500","Milk Fish 500/800|10|虱目鱼 500/800"]],
+ ["Fish","Belt Fish",["Belt Fish 500/700|7 to 10|带鱼 500/700","Belt Fish 700/1000|7 to 10|带鱼 700/1000"]],
+ ["Fish","Hamour / Grouper",["Hamour / Grouper Whole 500/700|10|整条石斑鱼 500/700","Hamour / Grouper Whole 700/1000|10|整条石斑鱼 700/1000","Hamour / Grouper Whole 1kg Up|10|整条石斑鱼 1公斤以上"]],
+ ["Fish","Mackerel",["Mackerel Whole 400/600|10|整条鲭鱼 400/600","Mackerel Whole 600/800|10|整条鲭鱼 600/800"]],
+ ["Fish","Barracuda",["Barracuda Whole 500/700|10|整条梭鱼 500/700","Barracuda Whole 1kg Up|10|整条梭鱼 1公斤以上"]],
+ ["Fish","Pomfret",["White Pomfret all sizes|10|白鲳鱼 各种规格","Black Pomfret all sizes|10|黑鲳鱼 各种规格","Silver Pomfret all sizes|10|银鲳鱼 各种规格"]],
+ ["Fish","Seabass",["Seabass Chilled & Frozen all sizes|10|海鲈鱼（冰鲜及冷冻） 各种规格","Seabass Fillet|10|海鲈鱼柳"]],
+ ["Fish","Seabream",["Whole Seabream Frozen & Chilled all sizes|10|整条海鲷（冷冻及冰鲜） 各种规格","Seabream Fillet|10|海鲷鱼柳"]],
+ ["Fish","King Fish",["King Fish Whole 1/2|APO|整条马鲛鱼 1/2","King Fish Whole 2/3|10|整条马鲛鱼 2/3","King Fish Whole 3kg Up|10|整条马鲛鱼 3公斤以上","King Fish Cross Cut 1/2|10|马鲛鱼（横切） 1/2","King Fish Cross Cut 2/3|10|马鲛鱼（横切） 2/3","King Fish Straight Cut 1/2|10|马鲛鱼（直切） 1/2","King Fish Straight Cut 2/3|10|马鲛鱼（直切） 2/3"]],
+ ["Fish","Tuna",["Tuna Whole all sizes|10|整条金枪鱼 各种规格","Tuna Loin|10|金枪鱼柳"]],
+ ["Fish","Sheri",["Sheri Fish Whole all sizes|10|整条龙占鱼（Sheri） 各种规格"]],
+ ["Fish","Moka",["Moka Fish|6|Moka 鱼"]],
+ ["Fish","Sardine",["Sardine Fish|10|沙丁鱼"]],
+ ["Crab & Lobster","Crab Whole",["Fresh Crab all sizes|APO|新鲜螃蟹 各种规格","Blue Crab Whole 80/120|10|整只蓝蟹（梭子蟹） 80/120","Blue Crab Whole 100/150|8 or 10|整只蓝蟹（梭子蟹） 100/150","Blue Crab Whole 150/200|8 or 10|整只蓝蟹（梭子蟹） 150/200","Blue Crab Whole 200/300|8 or 10|整只蓝蟹（梭子蟹） 200/300","Blue Crab Whole 300/400|8 or 10|整只蓝蟹（梭子蟹） 300/400","Soft Shell Crab Whole|10|整只软壳蟹","Live Crab|APO|活蟹","Mud Crab Whole|10|整只青蟹（泥蟹）"]],
+ ["Crab & Lobster","Crab Parts",["Crab Meat|10|蟹肉","Crab Balls|10|蟹肉丸","Crab Stick (India & China)|10|蟹棒（印度及中国）","Crab Claw (Shell & Meat)|APO|蟹钳（带壳及肉）","Crab Claw Meat|APO|蟹钳肉","Broken Crab|8 or 10|碎蟹块","King Crab Leg|6 to 10|帝王蟹腿"]],
+ ["Crab & Lobster","Lobster Whole",["Live Lobster|APO|活龙虾","Fresh Lobster|APO|新鲜龙虾","Lobster Whole 200/300|10|整只龙虾 200/300","Lobster Whole 300/500|10|整只龙虾 300/500","Lobster Whole 500/700|10|整只龙虾 500/700","Lobster Whole 700/1000|10|整只龙虾 700/1000","Lobster Whole 1000 Up|10|整只龙虾 1000以上","Lobster Whole 1000/1500|10|整只龙虾 1000/1500","Sand Lobster Whole all sizes|10|整只琵琶虾（沙龙虾） 各种规格"]],
+ ["Crab & Lobster","Lobster Parts",["Lobster Tail 50/100|10|龙虾尾 50/100","Lobster Tail 100/200|10|龙虾尾 100/200","Lobster Balls|10|龙虾丸","Lobster Head|10|龙虾头","Lobster Meat|10|龙虾肉"]],
+ ["Shellfish","Fish with Shell",["Baigai|10|Baigai 贝类","Green Shell Mussels|10|青口贝（绿壳贻贝）","Half Shell Mussels NZ|12|半壳青口（新西兰）","Half Shell Mussels China|10|半壳青口（中国）","Cooked Mussels (Black Mussels)|5|熟青口（黑贻贝）","Scallops (Half Shell)|10|半壳扇贝","Oyster|PCS|生蚝","Clams Fresh & Frozen|10|蛤蜊（新鲜及冷冻）","Mussels Meat China|10|青口肉（中国）","Mussels Meat India|10|青口肉（印度）","Seafood Mix|10|什锦海鲜","Clams Meat|10|蛤蜊肉"]]
 ];
 const UNITS = ["kg","box","ctn","pcs","pkt","tray"];
 /* Product photos from the official list: id -> [width, height, base64 JPEG] */
@@ -499,8 +777,8 @@ const IMG = {"p1_0":[96,73,"/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgK
 
 const CATALOG = [];
 DATA.forEach(([group, section, items], si) => items.forEach((s, ii) => {
-  const [name, box] = s.split("|");
-  CATALOG.push({ id: "p" + si + "_" + ii, group, section, name, box: fmtBox(box), unit: box === "PCS" ? "pcs" : "kg" });
+  const [name, box, nameZh] = s.split("|");
+  CATALOG.push({ id: "p" + si + "_" + ii, group, section, name, nameZh: nameZh || "", box: fmtBox(box), unit: box === "PCS" ? "pcs" : "kg" });
 }));
 const BY_ID = Object.fromEntries(CATALOG.map(p => [p.id, p]));
 const GROUPS = ["All", ...new Set(DATA.map(d => d[0]))];
@@ -529,7 +807,8 @@ const DEFAULT_SETTINGS = {
   vatMode: "add", vatRate: 5, currency: "AED", validity: 3, prefix: "QT", nextNo: 1,
   payment: "Strictly Cash on Delivery",
   terms: "Prices are subject to daily market changes.\nBox weights are approximate.",
-  sheetUrl: "", sheetKey: ""
+  sheetUrl: "", sheetKey: "",
+  lang: "en", paymentZh: "严格货到付款（现金）", termsZh: "价格随每日市场行情变动。\n箱重为约数。"
 };
 let S = Object.assign({}, DEFAULT_SETTINGS, LS.get("settings", {}));
 let PRICES = LS.get("prices", {});
@@ -540,6 +819,7 @@ function todayISO(){ const d = new Date(); d.setMinutes(d.getMinutes() - d.getTi
 function makeQuoteNo(){ const d = new Date(); const ym = String(d.getFullYear()).slice(2) + String(d.getMonth()+1).padStart(2,"0"); return (S.prefix || "QT") + "-" + ym + "-" + String(S.nextNo).padStart(3,"0"); }
 function newQuote(){ return { quoteNo: makeQuoteNo(), date: todayISO(), customer: {name:"",contact:"",phone:"",addr:""}, lines: [], notes: "", saved: false }; }
 function saveDraft(){ LS.set("draft", Q); }
+const isCat = () => Q.mode === "cat";
 function saveSettings(){ LS.set("settings", S); }
 
 /* ---------- helpers ---------- */
@@ -547,7 +827,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const num = v => { const n = parseFloat(String(v).replace(/,/g,"")); return isFinite(n) ? n : 0; };
 const money = n => (Math.round(n * 100) / 100).toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2});
-const fmtDate = iso => { if(!iso) return ""; const [y,m,d] = iso.split("-").map(Number); return d + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m-1] + " " + y; };
+const fmtDate = iso => { if(!iso) return ""; const [y,m,d] = iso.split("-").map(Number); if (LANG === "zh") return y + "年" + m + "月" + d + "日"; return d + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m-1] + " " + y; };
 const addDays = (iso, n) => { const [y,m,d] = iso.split("-").map(Number); const dt = new Date(Date.UTC(y, m-1, d + (Number(n)||0))); return dt.toISOString().slice(0,10); };
 let toastT;
 function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2600); }
@@ -555,7 +835,7 @@ function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add
 function calc(){
   const r = num(S.vatRate);
   let sub = 0, anyQty = false;
-  Q.lines.forEach(l => { const q = num(l.qty); if (q > 0) { anyQty = true; sub += q * num(l.price); } });
+  if (!isCat()) Q.lines.forEach(l => { const q = num(l.qty); if (q > 0) { anyQty = true; sub += q * num(l.price); } });
   let vat = 0, total = sub;
   if (S.vatMode === "add") { vat = sub * r / 100; total = sub + vat; }
   else if (S.vatMode === "incl") { vat = sub - sub / (1 + r/100); }
@@ -563,6 +843,7 @@ function calc(){
 }
 
 function amountInWords(n, cur){
+  if (LANG === "zh") return amountInWordsZh(n, cur);
   const ones = ["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen"];
   const tens = ["","","Twenty","Thirty","Forty","Fifty","Sixty","Seventy","Eighty","Ninety"];
   const w3 = x => { let s = ""; if (x >= 100) { s += ones[Math.floor(x/100)] + " Hundred"; x %= 100; if (x) s += " and "; } if (x >= 20) { s += tens[Math.floor(x/10)]; if (x % 10) s += "-" + ones[x%10]; } else if (x) s += ones[x]; return s; };
@@ -594,12 +875,14 @@ function fileToJpeg(file, maxW, maxH){
 /* ---------- Products tab ---------- */
 let activeGroup = "All";
 function buildCatalog(){
-  $("#chips").innerHTML = GROUPS.map(g => `<button type="button" class="chip${g===activeGroup?" on":""}" data-g="${esc(g)}">${esc(g)}</button>`).join("");
+  $("#chips").innerHTML = GROUPS.map(g => `<button type="button" class="chip${g===activeGroup?" on":""}" data-g="${esc(g)}">${esc(groupT(g))}</button>`).join("");
   let html = "";
   DATA.forEach(([group, section], si) => {
     const items = CATALOG.filter(p => p.section === section && p.group === group);
-    html += `<div class="sec" data-group="${esc(group)}"><h3>${esc(section)}</h3><div class="list">` +
-      items.map(p => `<button type="button" class="row" data-id="${p.id}" data-k="${esc((p.name+" "+section+" "+group).toLowerCase())}">${thumb(IMG[p.id] ? imgURL(IMG[p.id][2]) : "")}<div class="nm"><div class="t">${esc(p.name)}</div><div class="s">${p.box ? "Box " + esc(p.box) : "&nbsp;"}</div></div><div class="lp" data-lp></div><div class="tick">✓</div></button>`).join("") +
+    html += `<div class="sec" data-group="${esc(group)}"><h3>${LANG === "zh" && SEC_ZH[section] ? esc(SEC_ZH[section]) + " · " + esc(section) : esc(section)}</h3><div class="list">` +
+      items.map(p => LANG === "zh"
+        ? `<button type="button" class="row" data-id="${p.id}" data-k="${esc((p.name+" "+p.nameZh+" "+section+" "+(SEC_ZH[section]||"")+" "+group+" "+(GROUP_ZH[group]||"")).toLowerCase())}">${thumb(IMG[p.id] ? imgURL(IMG[p.id][2]) : "")}<div class="nm"><div class="t">${esc(p.nameZh || p.name)}</div><div class="s">${esc(p.name)}${p.box ? " · " + tr("Box") + " " + esc(boxT(p.box)) : ""}</div></div><div class="lp" data-lp></div><div class="tick">✓</div></button>`
+        : `<button type="button" class="row" data-id="${p.id}" data-k="${esc((p.name+" "+section+" "+group).toLowerCase())}">${thumb(IMG[p.id] ? imgURL(IMG[p.id][2]) : "")}<div class="nm"><div class="t">${esc(p.name)}</div><div class="s">${p.box ? "Box " + esc(p.box) : "&nbsp;"}</div></div><div class="lp" data-lp></div><div class="tick">✓</div></button>`).join("") +
       `</div></div>`;
   });
   $("#catalog").innerHTML = html;
@@ -635,7 +918,22 @@ function toggleProduct(id){
 }
 
 /* ---------- Quote tab ---------- */
+function applyMode(){
+  const cat = isCat();
+  document.querySelectorAll("#modeSeg button").forEach(b => b.classList.toggle("on", b.dataset.v === (cat ? "cat" : "quote")));
+  $("#modeHint").hidden = !cat;
+  $("#custTitle").textContent = cat ? tr("Customer (optional)") : tr("Customer");
+  $("#qNoWrap").hidden = cat;
+  $("#qtyHint").hidden = cat;
+  $("#notesLbl").textContent = cat ? tr("Notes on this catalogue (optional)") : tr("Notes on this quote (optional)");
+  const w = $("#pdfBtn").lastChild; if (w && w.nodeType === 3) w.textContent = cat ? tr("Share catalogue PDF on WhatsApp") : PDF_BTN_TEXT;
+  $("#dlBtn").textContent = cat ? tr("Download catalogue PDF") : tr("Download PDF");
+  $("#waBtn").textContent = cat ? tr("Send catalogue as WhatsApp text") : tr("Send as WhatsApp text message");
+  $("#copyBtn").textContent = cat ? tr("Copy catalogue as text") : tr("Copy quote as text");
+}
+const PDF_BTN_TEXT = (() => { const w = document.querySelector("#pdfBtn").lastChild; return w && w.nodeType === 3 ? w.textContent : ""; })();
 function renderQuote(){
+  applyMode();
   $("#cName").value = Q.customer.name; $("#cContact").value = Q.customer.contact;
   $("#cPhone").value = Q.customer.phone; $("#cAddr").value = Q.customer.addr;
   $("#qNo").value = Q.quoteNo; $("#qDate").value = Q.date; $("#qNotes").value = Q.notes;
@@ -644,14 +942,17 @@ function renderQuote(){
 function renderLines(){
   const cur = S.currency || "AED";
   $("#noLines").hidden = Q.lines.length > 0;
-  $("#itemsTitle").textContent = "Items" + (Q.lines.length ? " (" + Q.lines.length + ")" : "");
+  $("#itemsTitle").textContent = tr("Items") + (Q.lines.length ? " (" + Q.lines.length + ")" : "");
+  Q.lines.forEach(l => { const im = lineImg(l); if (im) pdfImg(l.pid || l.key, im.b64); });
   $("#lines").innerHTML = Q.lines.map((l, i) => `
     <div class="line" data-key="${l.key}">
-      <div class="hd">${(() => { const im = lineImg(l); return thumb(im ? imgURL(im.b64) : ""); })()}<div class="nm"><div class="t">${i+1}. ${esc(l.name)}</div><div class="s">${esc(l.section)}${l.box ? " · Box " + esc(l.box) : ""}</div></div><button type="button" class="x" data-del aria-label="Remove">✕</button></div>
+      <div class="hd">${(() => { const im = lineImg(l); return thumb(im ? imgURL(im.b64) : ""); })()}<div class="nm">${LANG === "zh"
+        ? `<div class="t">${i+1}. ${esc(zhName(l) || l.name)}</div><div class="s">${esc([zhName(l) ? l.name : "", SEC_ZH[l.section] || l.section, l.box ? tr("Box") + " " + boxT(l.box) : ""].filter(Boolean).join(" · "))}</div>`
+        : `<div class="t">${i+1}. ${esc(l.name)}</div><div class="s">${esc(l.section)}${l.box ? " · Box " + esc(l.box) : ""}</div>`}</div><button type="button" class="x" data-del aria-label="${tr("Remove")}">✕</button></div>
       <div class="in">
-        <label><span>Price (${esc(cur)})</span><input data-f="price" type="number" inputmode="decimal" step="0.01" min="0" value="${esc(l.price)}" placeholder="0.00" class="${l.price===""?"need":""}"></label>
-        <label><span>Per</span><select data-f="unit">${UNITS.map(u => `<option${u===l.unit?" selected":""}>${u}</option>`).join("")}</select></label>
-        <label><span>Qty (optional)</span><input data-f="qty" type="number" inputmode="decimal" step="any" min="0" value="${esc(l.qty)}" placeholder="—"></label>
+        <label><span>${tr("Price")} (${esc(cur)})</span><input data-f="price" type="number" inputmode="decimal" step="0.01" min="0" value="${esc(l.price)}" placeholder="0.00" class="${l.price===""?"need":""}"></label>
+        <label><span>${tr("Per")}</span><select data-f="unit">${UNITS.map(u => `<option value="${u}"${u===l.unit?" selected":""}>${unitT(u)}</option>`).join("")}</select></label>
+        <label${isCat() ? " hidden" : ""}><span>${tr("Qty (optional)")}</span><input data-f="qty" type="number" inputmode="decimal" step="any" min="0" value="${esc(l.qty)}" placeholder="—"></label>
       </div>
       <div class="amt" data-amt></div>
     </div>`).join("");
@@ -661,8 +962,8 @@ function updateLineAmounts(){
   const cur = S.currency || "AED";
   document.querySelectorAll("#lines .line").forEach(el => {
     const l = Q.lines.find(x => x.key === el.dataset.key); if (!l) return;
-    const q = num(l.qty);
-    el.querySelector("[data-amt]").innerHTML = q > 0 ? `${q} ${esc(l.unit)} × ${money(num(l.price))} = <b>${esc(cur)} ${money(q * num(l.price))}</b>` : "";
+    const q = isCat() ? 0 : num(l.qty);
+    el.querySelector("[data-amt]").innerHTML = q > 0 ? `${q} ${esc(unitT(l.unit))} × ${money(num(l.price))} = <b>${esc(cur)} ${money(q * num(l.price))}</b>` : "";
   });
 }
 function renderTotals(){
@@ -670,42 +971,78 @@ function renderTotals(){
   const card = $("#totCard");
   if (!Q.lines.length) { card.hidden = true; return; }
   card.hidden = false;
+  if (isCat()) {
+    $("#totals").innerHTML = `<div class="tot"><span>${tr("Catalogue – prices per unit, no total")}</span></div><div class="words" style="margin:0">${S.vatMode==="add" ? tr("Prices shown exclude {r}% VAT.", {r: c.rate}) : S.vatMode==="incl" ? tr("Prices include {r}% VAT.", {r: c.rate}) : ""}</div>`;
+    $("#words").textContent = ""; return;
+  }
   if (!c.anyQty) {
-    $("#totals").innerHTML = `<div class="tot"><span>Price list – no quantities entered</span></div><div class="words" style="margin:0">${S.vatMode==="add" ? "Prices shown exclude " + c.rate + "% VAT." : S.vatMode==="incl" ? "Prices include " + c.rate + "% VAT." : ""}</div>`;
+    $("#totals").innerHTML = `<div class="tot"><span>${tr("Price list – no quantities entered")}</span></div><div class="words" style="margin:0">${S.vatMode==="add" ? tr("Prices shown exclude {r}% VAT.", {r: c.rate}) : S.vatMode==="incl" ? tr("Prices include {r}% VAT.", {r: c.rate}) : ""}</div>`;
     $("#words").textContent = ""; return;
   }
   let h = "";
-  if (S.vatMode === "add") h += `<div class="tot"><span>Subtotal</span><span>${cur} ${money(c.sub)}</span></div><div class="tot"><span>VAT ${c.rate}%</span><span>${cur} ${money(c.vat)}</span></div>`;
-  if (S.vatMode === "incl") h += `<div class="tot"><span>Includes VAT ${c.rate}%</span><span>${cur} ${money(c.vat)}</span></div>`;
-  h += `<div class="tot big"><span>Total</span><span>${cur} ${money(c.total)}</span></div>`;
+  if (S.vatMode === "add") h += `<div class="tot"><span>${tr("Subtotal")}</span><span>${cur} ${money(c.sub)}</span></div><div class="tot"><span>${tr("VAT {r}%", {r: c.rate})}</span><span>${cur} ${money(c.vat)}</span></div>`;
+  if (S.vatMode === "incl") h += `<div class="tot"><span>${tr("Includes VAT {r}%", {r: c.rate})}</span><span>${cur} ${money(c.vat)}</span></div>`;
+  h += `<div class="tot big"><span>${tr("Total")}</span><span>${cur} ${money(c.total)}</span></div>`;
   $("#totals").innerHTML = h;
   $("#words").textContent = amountInWords(c.total, cur);
 }
 function updateBadge(){ $("#badge").textContent = Q.lines.length || ""; }
 
 /* ---------- Text version (WhatsApp / copy) ---------- */
+/* In 中文 a product reads "Chinese / English"; in English it stays as before */
+function lineTitle(l){ const z = LANG === "zh" ? zhName(l) : ""; return z ? z + " / " + l.name : l.name; }
+function originTag(l){
+  if (!(l.section && /Brazil|Indian|South Africa/.test(l.section))) return "";
+  return LANG === "zh" ? "（" + (SEC_ZH[l.section] || l.section) + "）" : " (" + l.section + ")";
+}
+const payText = () => LANG === "zh" ? S.paymentZh : S.payment;
+const termList = () => String((LANG === "zh" ? S.termsZh : S.terms) || "").split("\n").map(x => x.trim()).filter(Boolean);
+function catalogueText(){
+  const cur = S.currency || "AED", r = num(S.vatRate);
+  const L = [];
+  L.push(tr("*PRODUCT CATALOGUE*"));
+  L.push(S.company);
+  L.push(tr("Date: ") + fmtDate(Q.date));
+  if (Q.customer.name) L.push(tr("For: ") + Q.customer.name);
+  L.push("");
+  Q.lines.forEach((l, i) => {
+    let s = (i+1) + ". " + lineTitle(l) + originTag(l);
+    s += "\n    " + (l.price === "" || l.price == null ? tr("Price on request") : cur + " " + money(num(l.price)) + " / " + unitT(l.unit)) + (l.box ? "  ·  " + tr("Box") + " " + boxT(l.box) : "");
+    L.push(s);
+  });
+  L.push("");
+  if (S.vatMode === "add") L.push(tr("Prices exclude {r}% VAT.", {r}));
+  else if (S.vatMode === "incl") L.push(tr("Prices include {r}% VAT.", {r}));
+  termList().forEach(x => L.push(x));
+  if (payText()) L.push(tr("Payment: ") + payText());
+  if (Q.notes) L.push(Q.notes);
+  L.push("");
+  L.push((S.salesperson ? S.salesperson + " · " : "") + (S.salesPhone || S.phone));
+  return L.join("\n");
+}
 function quoteText(){
+  if (isCat()) return catalogueText();
   const c = calc(), cur = S.currency || "AED";
   const L = [];
-  L.push("*QUOTATION " + Q.quoteNo + "*");
+  L.push("*" + tr("QUOTATION") + " " + Q.quoteNo + "*");
   L.push(S.company);
-  L.push("Date: " + fmtDate(Q.date) + (S.validity ? "  |  Valid until: " + fmtDate(addDays(Q.date, S.validity)) : ""));
-  if (Q.customer.name) L.push("To: " + Q.customer.name);
+  L.push(tr("Date: ") + fmtDate(Q.date) + (S.validity ? tr("  |  Valid until: ") + fmtDate(addDays(Q.date, S.validity)) : ""));
+  if (Q.customer.name) L.push(tr("To: ") + Q.customer.name);
   L.push("");
   Q.lines.forEach((l, i) => {
     const q = num(l.qty);
-    let s = (i+1) + ". " + l.name + (l.section && /Brazil|Indian|South Africa/.test(l.section) ? " (" + l.section + ")" : "");
-    s += "\n    " + cur + " " + (l.price === "" ? "—" : money(num(l.price))) + " / " + l.unit + (l.box ? "  ·  Box " + l.box : "");
-    if (q > 0) s += "\n    " + q + " " + l.unit + " = " + cur + " " + money(q * num(l.price));
+    let s = (i+1) + ". " + lineTitle(l) + originTag(l);
+    s += "\n    " + cur + " " + (l.price === "" ? "—" : money(num(l.price))) + " / " + unitT(l.unit) + (l.box ? "  ·  " + tr("Box") + " " + boxT(l.box) : "");
+    if (q > 0) s += "\n    " + q + " " + unitT(l.unit) + " = " + cur + " " + money(q * num(l.price));
     L.push(s);
   });
   L.push("");
   if (c.anyQty) {
-    if (S.vatMode === "add") { L.push("Subtotal: " + cur + " " + money(c.sub)); L.push("VAT " + c.rate + "%: " + cur + " " + money(c.vat)); }
-    L.push("*Total: " + cur + " " + money(c.total) + "*" + (S.vatMode === "incl" ? " (incl. " + c.rate + "% VAT)" : ""));
-  } else if (S.vatMode === "add") L.push("Prices exclude " + c.rate + "% VAT.");
-  else if (S.vatMode === "incl") L.push("Prices include " + c.rate + "% VAT.");
-  if (S.payment) L.push("Payment: " + S.payment);
+    if (S.vatMode === "add") { L.push(tr("Subtotal: ") + cur + " " + money(c.sub)); L.push(tr("VAT {r}%: ", {r: c.rate}) + cur + " " + money(c.vat)); }
+    L.push("*" + tr("Total: ") + cur + " " + money(c.total) + "*" + (S.vatMode === "incl" ? tr(" (incl. {r}% VAT)", {r: c.rate}) : ""));
+  } else if (S.vatMode === "add") L.push(tr("Prices exclude {r}% VAT.", {r: c.rate}));
+  else if (S.vatMode === "incl") L.push(tr("Prices include {r}% VAT.", {r: c.rate}));
+  if (payText()) L.push(tr("Payment: ") + payText());
   if (Q.notes) L.push(Q.notes);
   L.push("");
   L.push((S.salesperson ? S.salesperson + " · " : "") + (S.salesPhone || S.phone));
@@ -796,10 +1133,11 @@ class PDFDoc {
   }
 }
 
-function buildQuotePDF(Q, S, c, getImg){
+function buildQuotePDF(Q, S, c, getImg, cat){
   const NAVY = "#12304f", TEAL = "#0f7a6e", MUT = "#6b7785", LINE = "#dfe5ec", ZEBRA = "#f5f7fa", INK = "#15202b";
   const cur = S.currency || "AED";
-  const d = new PDFDoc(), W = d.W, H = d.H, M = 36, CW = W - 2*M;
+  const zh = LANG === "zh";
+  const d = zh ? new CanvasDoc() : new PDFDoc(), W = d.W, H = d.H, M = 36, CW = W - 2*M;
   const fmt = n => (Math.round(n * 100) / 100).toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2});
   const n = v => { const x = parseFloat(String(v).replace(/,/g,"")); return isFinite(x) ? x : 0; };
   const BOTTOM = H - 64;
@@ -809,33 +1147,47 @@ function buildQuotePDF(Q, S, c, getImg){
   d.rect(0, 96, W, 4, TEAL);
   let hy = 38;
   const nameLines = d.wrap(S.company || "", 330, 17, true);
-  nameLines.slice(0, 2).forEach(t => { d.text(M, hy, t, {size:17, bold:true, color:"#ffffff"}); hy += 19; });
-  const sub = [S.address, [S.phone && "Tel: " + S.phone, S.email].filter(Boolean).join("   "), S.trn && "TRN: " + S.trn].filter(Boolean);
-  sub.forEach(t => { d.text(M, hy, t, {size:9, color:"#d6e0ea"}); hy += 12; });
-  d.text(W - M, 48, "QUOTATION", {size:24, bold:true, color:"#ffffff", align:"right"});
-  d.text(W - M, 66, Q.quoteNo, {size:10, color:"#d6e0ea", align:"right"});
+  nameLines.slice(0, 2).forEach(s => { d.text(M, hy, s, {size:17, bold:true, color:"#ffffff"}); hy += 19; });
+  const sub = [S.address, [S.phone && tr("Tel: ") + S.phone, S.email].filter(Boolean).join("   "), S.trn && tr("TRN: ") + S.trn].filter(Boolean);
+  sub.forEach(s => { d.text(M, hy, s, {size:9, color:"#d6e0ea"}); hy += 12; });
+  if (cat) {
+    if (zh) d.text(W - M, 58, tr("PRODUCT CATALOGUE"), {size:24, bold:true, color:"#ffffff", align:"right"});
+    else {
+      d.text(W - M, 44, "PRODUCT", {size:20, bold:true, color:"#ffffff", align:"right"});
+      d.text(W - M, 66, "CATALOGUE", {size:20, bold:true, color:"#ffffff", align:"right"});
+    }
+    d.text(W - M, 82, fmtDate(Q.date), {size:9.5, color:"#d6e0ea", align:"right"});
+  } else {
+    d.text(W - M, 48, tr("QUOTATION"), {size:24, bold:true, color:"#ffffff", align:"right"});
+    d.text(W - M, 66, Q.quoteNo, {size:10, color:"#d6e0ea", align:"right"});
+  }
 
   // Info blocks
   let ly = 128;
-  d.text(M, ly, "QUOTATION TO", {size:8, bold:true, color:TEAL}); ly += 16;
   const cust = Q.customer || {};
-  d.wrap(cust.name || "Customer", 270, 12, true).forEach(t => { d.text(M, ly, t, {size:12, bold:true}); ly += 15; });
-  [cust.contact && "Attn: " + cust.contact, cust.phone && "Tel: " + cust.phone].filter(Boolean).forEach(t => { d.text(M, ly, t, {size:9.5, color:INK}); ly += 13; });
-  if (cust.addr) d.wrap(cust.addr, 270, 9.5).forEach(t => { d.text(M, ly, t, {size:9.5, color:INK}); ly += 13; });
+  if (cat && !cust.name) {
+    d.text(M, ly, tr("OUR PRODUCTS"), {size:8, bold:true, color:TEAL}); ly += 16;
+    d.text(M, ly, tr(Q.lines.length === 1 ? "{n} product with prices" : "{n} products with prices", {n: Q.lines.length}), {size:12, bold:true}); ly += 15;
+  } else {
+  d.text(M, ly, tr(cat ? "PREPARED FOR" : "QUOTATION TO"), {size:8, bold:true, color:TEAL}); ly += 16;
+  d.wrap(cust.name || tr("Customer"), 270, 12, true).forEach(s => { d.text(M, ly, s, {size:12, bold:true}); ly += 15; });
+  [cust.contact && tr("Attn: ") + cust.contact, cust.phone && tr("Tel: ") + cust.phone].filter(Boolean).forEach(s => { d.text(M, ly, s, {size:9.5, color:INK}); ly += 13; });
+  if (cust.addr) d.wrap(cust.addr, 270, 9.5).forEach(s => { d.text(M, ly, s, {size:9.5, color:INK}); ly += 13; });
+  }
 
   let ry = 128; const lx = W - M - 200, vx = W - M;
-  const info = [["Quote No.", Q.quoteNo], ["Date", fmtDate(Q.date)]];
-  if (num(S.validity) > 0) info.push(["Valid Until", fmtDate(addDays(Q.date, S.validity))]);
-  if (S.salesperson) info.push(["Sales Person", S.salesperson]);
-  if (S.salesPhone) info.push(["Mobile", S.salesPhone]);
+  const info = cat ? [[tr("Date"), fmtDate(Q.date)]] : [[tr("Quote No."), Q.quoteNo], [tr("Date"), fmtDate(Q.date)]];
+  if (!cat && num(S.validity) > 0) info.push([tr("Valid Until"), fmtDate(addDays(Q.date, S.validity))]);
+  if (S.salesperson) info.push([tr("Sales Person"), S.salesperson]);
+  if (S.salesPhone) info.push([tr("Mobile"), S.salesPhone]);
   info.forEach(([k, v]) => { d.text(lx, ry, k, {size:9, color:MUT}); d.text(vx, ry, v, {size:9.5, bold:true, align:"right"}); ry += 15; });
 
   // Table
-  const qtyMode = c.anyQty;
+  const qtyMode = !cat && c.anyQty;
   const hasImg = typeof getImg === "function" && Q.lines.some(l => getImg(l));
   const cols = qtyMode
-    ? [["#",20,"left","n"],["Photo",56,"left","img"],["Product",0,"left","name"],["Box Wt",58,"left","box"],["Unit",32,"left","unit"],["Rate ("+cur+")",62,"right","price"],["Qty",40,"right","qty"],["Amount ("+cur+")",78,"right","amt"]]
-    : [["#",22,"left","n"],["Photo",60,"left","img"],["Product",0,"left","name"],["Box Weight",84,"left","box"],["Unit",44,"left","unit"],["Price ("+cur+")",92,"right","price"]];
+    ? [["#",20,"left","n"],[tr("Photo"),56,"left","img"],[tr("Product"),0,"left","name"],[tr("Box Wt"),58,"left","box"],[tr("Unit"),32,"left","unit"],[tr("Rate")+" ("+cur+")",62,"right","price"],[tr("Qty"),40,"right","qty"],[tr("Amount")+" ("+cur+")",78,"right","amt"]]
+    : [["#",22,"left","n"],[tr("Photo"),60,"left","img"],[tr("Product"),0,"left","name"],[tr("Box Weight"),84,"left","box"],[tr("Unit"),44,"left","unit"],[tr("Price")+" ("+cur+")",92,"right","price"]];
   if (!hasImg) cols.splice(1, 1);
   const C = {}; cols.forEach((col, i) => C[col[3]] = i);
   const fixed = cols.reduce((a, x) => a + x[1], 0);
@@ -852,9 +1204,11 @@ function buildQuotePDF(Q, S, c, getImg){
   const newPage = () => { d.addPage(); return head(40); };
 
   Q.lines.forEach((l, i) => {
-    const nl = d.wrap(l.name, cols[C.name][1] - 2*PAD, 9.5, true);
+    const nmZh = zh ? zhName(l) : "";
+    const nl = d.wrap(nmZh || l.name, cols[C.name][1] - 2*PAD, 9.5, true);
+    const en = nmZh ? d.wrap(l.name, cols[C.name][1] - 2*PAD, 8) : [];
     const showSec = l.section && !String(l.name).toLowerCase().startsWith(String(l.section).toLowerCase());
-    const contentH = nl.length * 12 + (showSec ? 10 : 0);
+    const contentH = nl.length * 12 + en.length * 10 + (showSec ? 10 : 0);
     const rh = Math.max(hasImg ? 50 : 0, contentH + 18);
     if (y + rh > BOTTOM) y = newPage();
     if (i % 2 === 1) d.rect(M, y, CW, rh, ZEBRA);
@@ -864,11 +1218,12 @@ function buildQuotePDF(Q, S, c, getImg){
       const im = getImg(l);
       if (im) d.image(l.pid || l.key, im.b64, im.w, im.h, colX[C.img] + 4, y + 5, cols[C.img][1] - 8, rh - 10);
     }
-    nl.forEach((t, k) => d.text(cellX(C.name), ty + k*12, t, {size:9.5, bold:true}));
-    if (showSec) d.text(cellX(C.name), ty + nl.length*12 - 1, l.section, {size:7.5, color:MUT});
-    d.wrap(l.box || "-", cols[C.box][1] - 2*PAD, 8.5).forEach((t, k) => d.text(cellX(C.box), ty + k*11, t, {size:8.5, color:INK}));
-    d.text(cellX(C.unit), ty, l.unit || "", {size:9, color:INK});
-    const price = l.price === "" || l.price == null ? "On request" : fmt(n(l.price));
+    nl.forEach((s, k) => d.text(cellX(C.name), ty + k*12, s, {size:9.5, bold:true}));
+    en.forEach((s, k) => d.text(cellX(C.name), ty + nl.length*12 - 1 + k*10, s, {size:8, color:INK}));
+    if (showSec) d.text(cellX(C.name), ty + nl.length*12 + en.length*10 - 1, zh ? (SEC_ZH[l.section] || l.section) : l.section, {size:7.5, color:MUT});
+    d.wrap(boxT(l.box) || "-", cols[C.box][1] - 2*PAD, 8.5).forEach((s, k) => d.text(cellX(C.box), ty + k*11, s, {size:8.5, color:INK}));
+    d.text(cellX(C.unit), ty, unitT(l.unit), {size:9, color:INK});
+    const price = l.price === "" || l.price == null ? tr("On request") : fmt(n(l.price));
     d.text(cellX(C.price), ty, price, {size:9.5, bold:true, align:"right"});
     if (qtyMode) {
       const q = n(l.qty);
@@ -883,39 +1238,40 @@ function buildQuotePDF(Q, S, c, getImg){
   y += 12;
   if (qtyMode) {
     const rows = [];
-    if (S.vatMode === "add") { rows.push(["Subtotal", fmt(c.sub)]); rows.push(["VAT " + c.rate + "%", fmt(c.vat)]); }
-    if (S.vatMode === "incl") rows.push(["VAT " + c.rate + "% (included)", fmt(c.vat)]);
+    if (S.vatMode === "add") { rows.push([tr("Subtotal"), fmt(c.sub)]); rows.push([tr("VAT {r}%", {r: c.rate}), fmt(c.vat)]); }
+    if (S.vatMode === "incl") rows.push([tr("VAT {r}% (included)", {r: c.rate}), fmt(c.vat)]);
     const need = rows.length * 18 + 30 + 30;
     if (y + need > BOTTOM) { d.addPage(); y = 40; }
     const tx = W - M - 230;
     rows.forEach(([k, v]) => { d.text(tx + 10, y + 12, k, {size:9.5, color:MUT}); d.text(W - M - PAD, y + 12, cur + " " + v, {size:9.5, align:"right"}); y += 18; });
     d.rect(tx, y + 2, 230, 26, TEAL);
-    d.text(tx + 10, y + 19, "TOTAL" + (S.vatMode === "incl" ? " (incl. VAT)" : ""), {size:10.5, bold:true, color:"#ffffff"});
+    d.text(tx + 10, y + 19, tr("TOTAL") + (S.vatMode === "incl" ? tr(" (incl. VAT)") : ""), {size:10.5, bold:true, color:"#ffffff"});
     d.text(W - M - PAD, y + 19, cur + " " + fmt(c.total), {size:12, bold:true, color:"#ffffff", align:"right"});
     y += 40;
-    d.wrap("Amount in words: " + amountInWords(c.total, cur), CW, 9).forEach(t => { d.text(M, y, t, {size:9, color:INK}); y += 12; });
+    d.wrap(tr("Amount in words: ") + amountInWords(c.total, cur), CW, 9).forEach(s => { d.text(M, y, s, {size:9, color:INK}); y += 12; });
     y += 6;
   } else {
-    const note = S.vatMode === "add" ? "All prices are in " + cur + " per unit shown and exclude " + num(S.vatRate) + "% VAT." : S.vatMode === "incl" ? "All prices are in " + cur + " per unit shown and include " + num(S.vatRate) + "% VAT." : "All prices are in " + cur + " per unit shown.";
+    const note = S.vatMode === "add" ? tr("All prices are in {cur} per unit shown and exclude {r}% VAT.", {cur, r: num(S.vatRate)}) : S.vatMode === "incl" ? tr("All prices are in {cur} per unit shown and include {r}% VAT.", {cur, r: num(S.vatRate)}) : tr("All prices are in {cur} per unit shown.", {cur});
     if (y + 14 > BOTTOM) { d.addPage(); y = 40; }
     d.text(M, y + 4, note, {size:9, color:INK}); y += 20;
   }
 
   // Terms
   const terms = [];
-  if (S.payment) terms.push("Payment: " + S.payment);
-  if (num(S.validity) > 0) terms.push("This quotation is valid until " + fmtDate(addDays(Q.date, S.validity)) + ".");
-  String(S.terms || "").split("\n").map(t => t.trim()).filter(Boolean).forEach(t => terms.push(t));
+  const pay = zh ? S.paymentZh : S.payment;
+  if (pay) terms.push(tr("Payment: ") + pay);
+  if (!cat && num(S.validity) > 0) terms.push(tr("This quotation is valid until {d}.", {d: fmtDate(addDays(Q.date, S.validity))}));
+  String((zh ? S.termsZh : S.terms) || "").split("\n").map(s => s.trim()).filter(Boolean).forEach(s => terms.push(s));
   const termLines = [];
-  terms.forEach(t => d.wrap(t, CW - 12, 9).forEach((w, k) => termLines.push((k ? "   " : "- ") + w)));
+  terms.forEach(s => d.wrap(s, CW - 12, 9).forEach((w, k) => termLines.push((k ? "   " : "- ") + w)));
   const noteLines = Q.notes ? d.wrap(Q.notes, CW, 9) : [];
   const blocks = [];
-  if (termLines.length) blocks.push(["TERMS & CONDITIONS", termLines]);
-  if (noteLines.length) blocks.push(["NOTES", noteLines]);
+  if (termLines.length) blocks.push([tr("TERMS & CONDITIONS"), termLines]);
+  if (noteLines.length) blocks.push([tr("NOTES"), noteLines]);
   blocks.forEach(([title, lines]) => {
     if (y + 30 > BOTTOM) { d.addPage(); y = 40; }
     y += 8; d.text(M, y, title, {size:8, bold:true, color:TEAL}); y += 14;
-    lines.forEach(t => { if (y > BOTTOM) { d.addPage(); y = 40; } d.text(M, y, t, {size:9, color:INK}); y += 12; });
+    lines.forEach(s => { if (y > BOTTOM) { d.addPage(); y = 40; } d.text(M, y, s, {size:9, color:INK}); y += 12; });
   });
 
   // Footer on every page
@@ -923,8 +1279,8 @@ function buildQuotePDF(Q, S, c, getImg){
   d.pages.forEach((ops, i) => {
     d.cur = ops;
     d.line(M, H - 44, W - M, H - 44, LINE, 0.8);
-    d.text(M, H - 30, "Thank you for your business!  " + [S.company, S.salesPhone || S.phone].filter(Boolean).join("  |  "), {size:8, color:MUT});
-    d.text(W - M, H - 30, "Page " + (i + 1) + " of " + total, {size:8, color:MUT, align:"right"});
+    d.text(M, H - 30, tr("Thank you for your business!") + "  " + [S.company, S.salesPhone || S.phone].filter(Boolean).join("  |  "), {size:8, color:MUT});
+    d.text(W - M, H - 30, tr("Page {i} of {n}", {i: i + 1, n: total}), {size:8, color:MUT, align:"right"});
   });
   return d.output();
 }
@@ -939,28 +1295,39 @@ let DL = null;
 
 const CAN_SHARE_FILES = (() => { try { return !!(navigator.canShare && navigator.canShare({ files: [new File([new Uint8Array([37])], "t.pdf", { type: "application/pdf" })] })); } catch(e) { return false; } })();
 
-function makePdfFile(){
-  const bytes = buildQuotePDF(Q, S, calc(), lineImg);
-  const safe = s => pdfAscii(s).replace(/[\\/:*?"<>|]+/g, "").trim();
-  const filename = "Quotation " + safe(Q.quoteNo) + (Q.customer.name ? " - " + safe(Q.customer.name) : "") + ".pdf";
-  return { bytes, filename };
+/* lang: "en" or "zh" to make the PDF in that language without switching the app (default: the app's language) */
+async function makePdfFile(lang){
+  const keep = LANG; if (lang) LANG = lang;
+  let out, filename;
+  try {
+    const cat = isCat();
+    out = buildQuotePDF(Q, S, calc(), lineImg, cat);
+    const safe = s => (LANG === "zh" ? String(s ?? "") : pdfAscii(s)).replace(/[\\/:*?"<>|]+/g, "").trim();
+    if (cat) filename = tr("Product Catalogue") + (Q.customer.name ? " - " + safe(Q.customer.name) : "") + " - " + fmtDate(Q.date) + ".pdf";
+    else filename = tr("Quotation") + " " + safe(Q.quoteNo) + (Q.customer.name ? " - " + safe(Q.customer.name) : "") + ".pdf";
+  } finally { LANG = keep; }
+  return { bytes: await out, filename };
 }
 function checkReady(){
-  if (!Q.lines.length) { toast("Add at least one product first"); return false; }
+  if (!Q.lines.length) { toast(tr("Add at least one product first")); return false; }
   const missing = Q.lines.filter(l => l.price === "" || l.price == null).length;
-  if (missing) toast(missing + " item" + (missing>1?"s have":" has") + " no price – shown as 'On request'");
+  if (missing) toast(tr(missing > 1 ? "{n} items have no price – shown as 'On request'" : "{n} item has no price – shown as 'On request'", {n: missing}));
   return true;
 }
-/* mode: "share" = open the phone's share sheet (pick WhatsApp); "save" = download the file */
-async function sharePdf(mode){
+/* mode: "share" = open the phone's share sheet (pick WhatsApp); "save" = download the file
+   both: also make the PDF in the other language and share the two together (app's language first) */
+async function sharePdf(mode, both){
   if (!checkReady()) return;
-  const { bytes, filename } = makePdfFile();
-  recordHistory();
+  const list = [await makePdfFile()];
+  if (both) list.push(await makePdfFile(LANG === "zh" ? "en" : "zh"));
+  if (isCat()) { if (Q.customer.name) { ensureCustomer(Q.customer.name, { phone: Q.customer.phone, area: Q.customer.addr }); queueSync(); } }
+  else recordHistory();
   if (mode === "share" && CAN_SHARE_FILES) {
     try {
-      const file = new File([bytes], filename, { type: "application/pdf" });
-      await navigator.share({ files: [file], title: filename });
-      toast("Shared");
+      const files = list.map(f => new File([f.bytes], f.filename, { type: "application/pdf" }));
+      if (files.length > 1 && navigator.canShare && !navigator.canShare({ files })) throw new Error("multi");
+      await navigator.share({ files, title: list[0].filename });
+      toast(tr("Shared"));
       return;
     } catch(e) {
       if (e && e.name === "AbortError") return;           // user closed the share sheet
@@ -968,29 +1335,35 @@ async function sharePdf(mode){
     }
   }
   if (DL) {
-    try {
-      const r = await DL.save({ filename, data: new Blob([bytes], { type: "application/pdf" }) });
-      if (r && r.status === "saved") toast(mode === "share" ? "PDF saved – now attach it in WhatsApp" : "PDF saved: " + filename);
-    } catch(e) {
-      const code = e && e.code;
-      if (code === "declined") toast("Cancelled");
-      else if (code === "rate_limited") toast("Please wait a moment and try again");
-      else toast("Couldn't save the PDF here" + (e && e.message ? ": " + e.message : ""));
+    for (const { bytes, filename } of list) {
+      try {
+        const r = await DL.save({ filename, data: new Blob([bytes], { type: "application/pdf" }) });
+        if (r && r.status === "saved") toast(mode === "share" ? tr("PDF saved – now attach it in WhatsApp") : tr("PDF saved: {f}", {f: filename}));
+      } catch(e) {
+        const code = e && e.code;
+        if (code === "declined") toast(tr("Cancelled"));
+        else if (code === "rate_limited") toast(tr("Please wait a moment and try again"));
+        else toast(tr("Couldn't save the PDF here") + (e && e.message ? ": " + e.message : ""));
+        return;
+      }
     }
     return;
   }
   try {
-    const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
-    const a = document.createElement("a"); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 30000);
-    toast("PDF downloaded: " + filename);
-  } catch(e) { toast("Couldn't create the PDF download on this device"); }
+    const dl = ({ bytes, filename }) => {
+      const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+      const a = document.createElement("a"); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+    };
+    list.forEach((f, i) => i ? setTimeout(() => dl(f), i * 600) : dl(f));
+    toast(tr("PDF downloaded: {f}", {f: list.map(f => f.filename).join(", ")}));
+  } catch(e) { toast(tr("Couldn't create the PDF download on this device")); }
 }
 function updateShareUi(){
   const hint = $("#pdfHint");
-  if (CAN_SHARE_FILES && !DL) hint.textContent = "Share PDF opens your phone's share menu – tap WhatsApp, pick the customer, send. The PDF goes as an attachment.";
-  else if (DL) hint.textContent = "Inside Claude, the PDF is saved first (on iPhone the share sheet opens, so you can tap WhatsApp). For one-tap WhatsApp sharing on Android, use the standalone version of this page in Chrome.";
-  else hint.textContent = "This browser can't share files directly, so the PDF is downloaded – attach it in WhatsApp from your Downloads.";
+  if (CAN_SHARE_FILES && !DL) hint.textContent = tr("Share PDF opens your phone's share menu – tap WhatsApp, pick the customer, send. The PDF goes as an attachment.");
+  else if (DL) hint.textContent = tr("Inside Claude, the PDF is saved first (on iPhone the share sheet opens, so you can tap WhatsApp). For one-tap WhatsApp sharing on Android, use the standalone version of this page in Chrome.");
+  else hint.textContent = tr("This browser can't share files directly, so the PDF is downloaded – attach it in WhatsApp from your Downloads.");
 }
 function recordHistory(){
   if (!Q.saved) { Q.saved = true; S.nextNo = (Number(S.nextNo) || 1) + 1; saveSettings(); }
@@ -1002,13 +1375,14 @@ function recordHistory(){
 }
 function renderHistory(){
   const cur = S.currency || "AED";
-  $("#history").innerHTML = HISTORY.length ? HISTORY.map((h, i) => `<div class="hist"><div><div style="font-weight:700">${esc(h.quoteNo)} · ${esc(h.name || "No name")}</div><div class="s">${fmtDate(h.date)} · ${h.items} item${h.items===1?"":"s"}${h.total != null ? " · " + cur + " " + money(h.total) : " · price list"}</div></div><button type="button" data-h="${i}">Open</button></div>`).join("") : `<div class="hint" style="margin:0">Quotes appear here after you save a PDF.</div>`;
+  $("#history").innerHTML = HISTORY.length ? HISTORY.map((h, i) => `<div class="hist"><div><div style="font-weight:700">${esc(h.quoteNo)} · ${esc(h.name || tr("No name"))}</div><div class="s">${fmtDate(h.date)} · ${tr(h.items===1 ? "{n} item" : "{n} items", {n: h.items})}${h.total != null ? " · " + cur + " " + money(h.total) : " · " + tr("price list")}</div></div><button type="button" data-h="${i}">${tr("Open")}</button></div>`).join("") : `<div class="hint" style="margin:0">${tr("Quotes appear here after you save a PDF.")}</div>`;
 }
 
 /* ---------- Settings ---------- */
 function renderSettings(){
   document.querySelectorAll("[data-s]").forEach(el => { el.value = S[el.dataset.s] ?? ""; });
   document.querySelectorAll("#vatSeg button").forEach(b => b.classList.toggle("on", b.dataset.v === S.vatMode));
+  document.querySelectorAll("#langSeg button").forEach(b => b.classList.toggle("on", b.dataset.v === LANG));
   renderHistory(); renderSyncLine();
 }
 
@@ -1076,43 +1450,43 @@ const isClosed = date => !!(DAYS[date] && DAYS[date].closed);
 function closeDay(date){
   const t = dayTotals(date);
   DAYS[date] = Object.assign({}, DAYS[date] || {}, t, { closed: true, closedAt: nowISO(), updatedAt: nowISO(), synced: false });
-  saveDays(); renderCollect(); queueSync(); toast("Day closed: " + fmtDate(date) + " – AED " + money(t.total));
+  saveDays(); renderCollect(); queueSync(); toast(tr("Day closed: {d} – AED {t}", {d: fmtDate(date), t: money(t.total)}));
 }
 
 /* ---------- collect tab ---------- */
 let colView = "today", editColId = null, cmMode = "Cash", cmFromStop = null, cmFromPend = null;
 function renderCollect(){
   const today = todayISO(), t = dayTotals(today), closed = isClosed(today);
-  $("#dayLabel").textContent = "Today · " + fmtDate(today);
-  $("#dayPill").textContent = closed ? "CLOSED" : "OPEN"; $("#dayPill").className = "pill " + (closed ? "closed" : "open");
+  $("#dayLabel").textContent = tr("Today · {d}", {d: fmtDate(today)});
+  $("#dayPill").textContent = closed ? tr("CLOSED") : tr("OPEN"); $("#dayPill").className = "pill " + (closed ? "closed" : "open");
   $("#dayTotal").textContent = "AED " + money(t.total);
   $("#dCash").textContent = money(t.cash); $("#dChq").textContent = money(t.cheque); $("#dBank").textContent = money(t.bank);
   $("#closeDay").hidden = closed; $("#reopenDay").hidden = !closed; $("#addCol").hidden = closed;
   // older days left open
   const old = [...new Set(COLS.filter(c => c.status !== "deleted" && c.date < today).map(c => c.date))].filter(d => !isClosed(d)).sort();
-  $("#oldDayBanner").innerHTML = old.length ? `<div class="banner"><span><b>${fmtDate(old[0])}</b> wasn't closed (AED ${money(dayTotals(old[0]).total)}).</span><button type="button" data-closeold="${old[0]}">Close it</button></div>` : "";
+  $("#oldDayBanner").innerHTML = old.length ? `<div class="banner"><span>${LANG === "zh" ? "<b>" + fmtDate(old[0]) + "</b> 尚未日结（AED " + money(dayTotals(old[0]).total) + "）。" : `<b>${fmtDate(old[0])}</b> wasn't closed (AED ${money(dayTotals(old[0]).total)}).`}</span><button type="button" data-closeold="${old[0]}">${tr("Close it")}</button></div>` : "";
   // pending
-  $("#pendList").innerHTML = PENDING.length ? PENDING.map(p => { const c = custById(p.custId) || { name: p.name }; return `<div class="item" data-pid="${p.id}"><div class="nm"><div class="t">${esc(c.name)}</div>${c.area ? `<div class="s">${esc(c.area)}</div>` : ""}</div><button type="button" class="sbtn g" data-pcol ${closed?"disabled":""}>Collect</button><button type="button" class="x" data-pdel aria-label="Remove">✕</button></div>`; }).join("") : `<div class="muted" style="padding:8px 0 2px">Type names above to prepare today's list.</div>`;
+  $("#pendList").innerHTML = PENDING.length ? PENDING.map(p => { const c = custById(p.custId) || { name: p.name }; return `<div class="item" data-pid="${p.id}"><div class="nm"><div class="t">${esc(c.name)}</div>${c.area ? `<div class="s">${esc(c.area)}</div>` : ""}</div><button type="button" class="sbtn g" data-pcol ${closed?"disabled":""}>${tr("Collect")}</button><button type="button" class="x" data-pdel aria-label="${tr("Remove")}">✕</button></div>`; }).join("") : `<div class="muted" style="padding:8px 0 2px">${tr("Type names above to prepare today's list.")}</div>`;
   $("#pendRoute").hidden = PENDING.length === 0;
   // entries
   const ents = activeCols(today).sort((a, b) => b.time.localeCompare(a.time));
-  $("#entTitle").textContent = "Collected" + (ents.length ? " (" + ents.length + ")" : "");
-  $("#entList").innerHTML = ents.length ? ents.map(c => `<div class="item" data-cid="${c.id}"><div class="nm"><div class="t">${esc(c.customer)}</div><div class="s">${hhmm(c.time)} · ${esc(c.mode)}${c.chqNo ? " #" + esc(c.chqNo) : ""}${c.note ? " · " + esc(c.note) : ""}${c.synced ? "" : " · ⏳"}</div></div><div class="amt">${money(num(c.amount))}</div>${closed ? "" : `<button type="button" class="sbtn i" data-cedit aria-label="Edit">✎</button>`}</div>`).join("") : `<div class="muted" style="padding:8px 0 2px">No collections yet today.</div>`;
+  $("#entTitle").textContent = tr("Collected") + (ents.length ? " (" + ents.length + ")" : "");
+  $("#entList").innerHTML = ents.length ? ents.map(c => `<div class="item" data-cid="${c.id}"><div class="nm"><div class="t">${esc(c.customer)}</div><div class="s">${hhmm(c.time)} · ${esc(tr(c.mode))}${c.chqNo ? " #" + esc(c.chqNo) : ""}${c.note ? " · " + esc(c.note) : ""}${c.synced ? "" : " · ⏳"}</div></div><div class="amt">${money(num(c.amount))}</div>${closed ? "" : `<button type="button" class="sbtn i" data-cedit aria-label="${tr("Edit")}">✎</button>`}</div>`).join("") : `<div class="muted" style="padding:8px 0 2px">${tr("No collections yet today.")}</div>`;
   renderSyncLine();
 }
 function renderHistoryDays(){
   const dates = [...new Set(COLS.filter(c => c.status !== "deleted").map(c => c.date))].sort().reverse();
-  $("#dayList").innerHTML = dates.length ? dates.map(d => { const t = dayTotals(d); return `<div><button type="button" class="dayh" data-day="${d}"><div><div style="font-weight:800">${fmtDate(d)}</div><div class="muted">${t.count} collection${t.count===1?"":"s"} · Cash ${money(t.cash)} · Chq ${money(t.cheque)} · Bank ${money(t.bank)}</div></div><div style="text-align:right"><div style="font-weight:800">${money(t.total)}</div><span class="pill ${isClosed(d)?"closed":"open"}">${isClosed(d)?"CLOSED":"OPEN"}</span></div></button><div data-dayents="${d}" hidden></div></div>`; }).join("") : `<div class="muted">No collections recorded yet.</div>`;
+  $("#dayList").innerHTML = dates.length ? dates.map(d => { const t = dayTotals(d); return `<div><button type="button" class="dayh" data-day="${d}"><div><div style="font-weight:800">${fmtDate(d)}</div><div class="muted">${tr(t.count===1 ? "{n} collection · Cash {a} · Chq {b} · Bank {c}" : "{n} collections · Cash {a} · Chq {b} · Bank {c}", {n: t.count, a: money(t.cash), b: money(t.cheque), c: money(t.bank)})}</div></div><div style="text-align:right"><div style="font-weight:800">${money(t.total)}</div><span class="pill ${isClosed(d)?"closed":"open"}">${isClosed(d)?tr("CLOSED"):tr("OPEN")}</span></div></button><div data-dayents="${d}" hidden></div></div>`; }).join("") : `<div class="muted">${tr("No collections recorded yet.")}</div>`;
   const m = $("#monthPick").value || todayISO().slice(0, 7); $("#monthPick").value = m;
   const by = {}; let tot = 0;
   COLS.filter(c => c.status !== "deleted" && c.date.slice(0, 7) === m).forEach(c => { by[c.customer] = (by[c.customer] || 0) + num(c.amount); tot += num(c.amount); });
   const rows = Object.entries(by).sort((a, b) => b[1] - a[1]);
-  $("#monthList").innerHTML = rows.length ? rows.map(([n, a]) => `<div class="item"><div class="nm"><div class="t">${esc(n)}</div></div><div class="amt">${money(a)}</div></div>`).join("") + `<div class="tot big"><span>Month total</span><span>AED ${money(tot)}</span></div>` : `<div class="muted">Nothing collected in this month.</div>`;
+  $("#monthList").innerHTML = rows.length ? rows.map(([n, a]) => `<div class="item"><div class="nm"><div class="t">${esc(n)}</div></div><div class="amt">${money(a)}</div></div>`).join("") + `<div class="tot big"><span>${tr("Month total")}</span><span>AED ${money(tot)}</span></div>` : `<div class="muted">${tr("Nothing collected in this month.")}</div>`;
 }
 function openColModal(opts){
   opts = opts || {}; editColId = opts.id || null; cmFromStop = opts.stopCustId || null; cmFromPend = opts.pendId || null;
   const c = editColId ? COLS.find(x => x.id === editColId) : null;
-  $("#colMTitle").textContent = c ? "Edit collection" : "Add collection";
+  $("#colMTitle").textContent = c ? tr("Edit collection") : tr("Add collection");
   $("#cmName").value = c ? c.customer : (opts.name || "");
   $("#cmAmt").value = c ? c.amount : ""; $("#cmChq").value = c ? c.chqNo || "" : ""; $("#cmChqDate").value = c ? c.chqDate || "" : ""; $("#cmNote").value = c ? c.note || "" : "";
   setCmMode(c ? c.mode : "Cash"); $("#cmDelete").hidden = !c;
@@ -1121,19 +1495,19 @@ function openColModal(opts){
 function setCmMode(m){ cmMode = m; document.querySelectorAll("#cmMode button").forEach(b => b.classList.toggle("on", b.dataset.v === m)); document.querySelectorAll("[data-chq]").forEach(el => el.hidden = m !== "Cheque"); }
 function saveColModal(){
   const name = $("#cmName").value.trim(), amt = num($("#cmAmt").value);
-  if (!name) { toast("Enter the customer name"); return; }
-  if (!(amt > 0)) { toast("Enter the amount collected"); return; }
+  if (!name) { toast(tr("Enter the customer name")); return; }
+  if (!(amt > 0)) { toast(tr("Enter the amount collected")); return; }
   const cust = ensureCustomer(name);
   const data = { customer: cust.name, custId: cust.id, amount: Math.round(amt * 100) / 100, mode: cmMode, chqNo: cmMode === "Cheque" ? $("#cmChq").value.trim() : "", chqDate: cmMode === "Cheque" ? $("#cmChqDate").value : "", note: $("#cmNote").value.trim(), updatedAt: nowISO(), synced: false };
   if (editColId) { Object.assign(COLS.find(x => x.id === editColId), data); }
   else {
-    const today = todayISO(); if (isClosed(today)) { toast("Today is closed – reopen it first"); return; }
+    const today = todayISO(); if (isClosed(today)) { toast(tr("Today is closed – reopen it first")); return; }
     COLS.push(Object.assign({ id: "k" + uid(), date: today, time: nowISO(), status: "active", by: S.salesperson || "" }, data));
     PENDING = PENDING.filter(p => p.id !== cmFromPend && p.custId !== cust.id); savePend();
     const st = ROUTE.stops.find(s => s.custId === (cmFromStop || cust.id)); if (st) { st.done = true; saveRoute(); }
   }
   saveCols(); $("#colModal").hidden = true; renderCollect(); if (!$("#tab-route").hidden) renderRoute();
-  toast((editColId ? "Updated: " : "Saved: ") + cust.name + " – AED " + money(data.amount)); queueSync();
+  toast(tr(editColId ? "Updated: " : "Saved: ") + cust.name + " – AED " + money(data.amount)); queueSync();
 }
 
 /* ---------- Google Sheet sync ---------- */
@@ -1141,18 +1515,18 @@ let syncTimer = null, syncing = false, lastSyncMsg = "";
 function unsyncedCount(){ return COLS.filter(c => !c.synced).length + CUSTOMERS.filter(c => !c.synced).length + Object.values(DAYS).filter(d => !d.synced).length; }
 function renderSyncLine(){
   const n = unsyncedCount(); let msg;
-  if (!S.sheetUrl) msg = "⚠ Not connected to Google Sheet – set it up in Settings";
-  else if (syncing) msg = "Syncing…";
-  else if (n) msg = "⏳ " + n + " change" + (n===1?"":"s") + " waiting to sync" + (lastSyncMsg ? " (" + lastSyncMsg + ")" : "");
-  else msg = "✓ All saved to Google Sheet";
+  if (!S.sheetUrl) msg = tr("⚠ Not connected to Google Sheet – set it up in Settings");
+  else if (syncing) msg = tr("Syncing…");
+  else if (n) msg = tr(n===1 ? "⏳ {n} change waiting to sync" : "⏳ {n} changes waiting to sync", {n}) + (lastSyncMsg ? " (" + lastSyncMsg + ")" : "");
+  else msg = tr("✓ All saved to Google Sheet");
   ["#syncLine", "#syncLine2"].forEach(s => { const el = $(s); if (el) el.textContent = msg; });
 }
 function queueSync(){ renderSyncLine(); clearTimeout(syncTimer); syncTimer = setTimeout(syncNow, 800); }
 async function syncNow(manual){
-  if (!S.sheetUrl) { if (manual) toast("Add the Google Sheet web app URL first"); renderSyncLine(); return; }
+  if (!S.sheetUrl) { if (manual) toast(tr("Add the Google Sheet web app URL first")); renderSyncLine(); return; }
   if (syncing) return;
   const cols = COLS.filter(c => !c.synced), custs = CUSTOMERS.filter(c => !c.synced), days = Object.entries(DAYS).filter(([, d]) => !d.synced);
-  if (!cols.length && !custs.length && !days.length) { if (manual) toast("Everything is already synced"); renderSyncLine(); return; }
+  if (!cols.length && !custs.length && !days.length) { if (manual) toast(tr("Everything is already synced")); renderSyncLine(); return; }
   syncing = true; renderSyncLine();
   const payload = { key: S.sheetKey || "", action: "save",
     collections: cols.map(c => ({ id: c.id, date: c.date, time: hhmm(c.time), customer: c.customer, amount: num(c.amount), mode: c.mode, chqNo: c.chqNo || "", chqDate: c.chqDate || "", note: c.note || "", status: c.status, by: c.by || "", updatedAt: c.updatedAt })),
@@ -1167,17 +1541,17 @@ async function syncNow(manual){
     stamp.u.forEach(([id, u]) => { const x = custById(id); if (x && x.updatedAt === u) x.synced = true; });
     stamp.d.forEach(([k, u]) => { if (DAYS[k] && DAYS[k].updatedAt === u) DAYS[k].synced = true; });
     saveCols(); saveCust(); saveDays(); lastSyncMsg = "";
-    if (manual) toast("Synced to Google Sheet");
+    if (manual) toast(tr("Synced to Google Sheet"));
   } catch(e) {
     lastSyncMsg = navigator.onLine === false ? "offline" : (e.message || "error");
-    if (manual) toast("Sync failed: " + lastSyncMsg);
+    if (manual) toast(tr("Sync failed: ") + lastSyncMsg);
   } finally {
     syncing = false; renderSyncLine();
     if (!$("#tab-collect").hidden) renderCollect();
   }
 }
 async function restoreFromSheet(){
-  if (!S.sheetUrl) { toast("Add the Google Sheet web app URL first"); return; }
+  if (!S.sheetUrl) { toast(tr("Add the Google Sheet web app URL first")); return; }
   try {
     const r = await fetch(S.sheetUrl + (S.sheetUrl.includes("?") ? "&" : "?") + "action=all&key=" + encodeURIComponent(S.sheetKey || ""));
     const j = await r.json(); if (!j.ok) throw new Error(j.error || "Sheet refused");
@@ -1186,8 +1560,8 @@ async function restoreFromSheet(){
     (j.collections || []).forEach(rc => { if (!rc.id) return; const l = COLS.find(c => c.id === rc.id); if (!l || (l.synced && String(rc.updatedAt) > String(l.updatedAt))) { const cu = custByName(rc.customer); const t = new Date(rc.date + "T" + (rc.time || "00:00") + ":00"); const c = { id: rc.id, date: rc.date, time: isNaN(t) ? nowISO() : t.toISOString(), customer: rc.customer, custId: cu ? cu.id : null, amount: num(rc.amount), mode: rc.mode || "Cash", chqNo: rc.chqNo || "", chqDate: rc.chqDate || "", note: rc.note || "", status: rc.status || "active", by: rc.by || "", updatedAt: rc.updatedAt, synced: true }; if (l) Object.assign(l, c); else COLS.push(c); n++; } });
     (j.days || []).forEach(rd => { if (!rd.date) return; const l = DAYS[rd.date]; if (!l || (l.synced && String(rd.updatedAt) > String(l.updatedAt))) { DAYS[rd.date] = { closed: rd.closed === "Yes" || rd.closed === true, closedAt: rd.closedAt || "", cash: num(rd.cash), cheque: num(rd.cheque), bank: num(rd.bank), total: num(rd.total), count: num(rd.count), updatedAt: rd.updatedAt, synced: true }; n++; } });
     saveCust(); saveCols(); saveDays(); fillCustList(); renderCollect();
-    toast(n ? "Restored " + n + " record" + (n===1?"":"s") + " from Google Sheet" : "This phone is already up to date");
-  } catch(e) { toast("Restore failed: " + (e.message || "error")); }
+    toast(n ? tr(n===1 ? "Restored {n} record from Google Sheet" : "Restored {n} records from Google Sheet", {n}) : tr("This phone is already up to date"));
+  } catch(e) { toast(tr("Restore failed: ") + (e.message || "error")); }
 }
 
 /* ---------- route planner ---------- */
@@ -1195,39 +1569,39 @@ let rtView = "plan", editCustId = null, cuLocTmp = null, pickSel = new Set(), na
 function renderRoute(){
   ROUTE.stops = ROUTE.stops.filter(s => custById(s.custId));
   const st = ROUTE.stops; const done = st.filter(s => s.done).length;
-  $("#rtTitle").textContent = st.length ? `Stops (${done}/${st.length} done)` : "Stops";
+  $("#rtTitle").textContent = st.length ? tr("Stops ({d}/{n} done)", {d: done, n: st.length}) : tr("Stops");
   let prev = null;
   $("#rtList").innerHTML = st.length ? st.map((s, i) => {
     const c = custById(s.custId); const sub = [];
     if (c.area) sub.push(esc(c.area));
-    if (prev && hasLoc(prev) && hasLoc(c)) sub.push(km(prev, c).toFixed(1) + " km from previous");
-    if (!hasLoc(c)) sub.push(c.link ? "map link" : "no location");
+    if (prev && hasLoc(prev) && hasLoc(c)) sub.push(tr("{k} km from previous", {k: km(prev, c).toFixed(1)}));
+    if (!hasLoc(c)) sub.push(c.link ? tr("map link") : tr("no location"));
     prev = c;
     return `<div class="item${s.done ? " done" : ""}" data-sid="${c.id}"><div class="num">${s.done ? "✓" : i + 1}</div><div class="nm"><div class="t">${esc(c.name)}</div>${sub.length ? `<div class="s">${sub.join(" · ")}</div>` : ""}
-      <div class="rbar"><button type="button" class="sbtn g" data-snav>Navigate</button>${s.done ? `<button type="button" class="sbtn" data-sundo>Undo</button>` : `<button type="button" class="sbtn" data-scol>Collect</button><button type="button" class="sbtn i" data-sdone aria-label="Mark done">✓</button>`}<span class="sp"></span><button type="button" class="sbtn i" data-sup aria-label="Move up">↑</button><button type="button" class="sbtn i" data-sdown aria-label="Move down">↓</button><button type="button" class="sbtn i" data-srm aria-label="Remove">✕</button></div></div></div>`;
-  }).join("") : `<div class="muted" style="padding:8px 0 2px">No stops yet. Add customers, or use today's collection list.</div>`;
+      <div class="rbar"><button type="button" class="sbtn g" data-snav>${tr("Navigate")}</button>${s.done ? `<button type="button" class="sbtn" data-sundo>${tr("Undo")}</button>` : `<button type="button" class="sbtn" data-scol>${tr("Collect")}</button><button type="button" class="sbtn i" data-sdone aria-label="Mark done">✓</button>`}<span class="sp"></span><button type="button" class="sbtn i" data-sup aria-label="Move up">↑</button><button type="button" class="sbtn i" data-sdown aria-label="Move down">↓</button><button type="button" class="sbtn i" data-srm aria-label="Remove">✕</button></div></div></div>`;
+  }).join("") : `<div class="muted" style="padding:8px 0 2px">${tr("No stops yet. Add customers, or use today's collection list.")}</div>`;
   $("#rtOpen").disabled = !st.some(s => !s.done); $("#rtSave").disabled = !st.length;
 }
 function renderCustomers(){
   const q = normName($("#custSearch").value);
   const list = CUSTOMERS.filter(c => !q || normName(c.name + " " + (c.area || "")).includes(q)).sort((a, b) => a.name.localeCompare(b.name));
-  $("#custListView").innerHTML = list.length ? list.map(c => `<div class="item" data-cuid="${c.id}"><div class="nm"><div class="t">${esc(c.name)}</div><div class="s">${esc([c.area, c.phone].filter(Boolean).join(" · ") || "—")} · ${hasLoc(c) ? "📍 location saved" : c.link ? "🔗 map link" : "no location"}</div></div><button type="button" class="sbtn" data-cuedit>Edit</button></div>`).join("") : `<div class="muted" style="padding:8px 0">No customers yet. They're added automatically from quotes and collections, or tap + New.</div>`;
+  $("#custListView").innerHTML = list.length ? list.map(c => `<div class="item" data-cuid="${c.id}"><div class="nm"><div class="t">${esc(c.name)}</div><div class="s">${esc([c.area, c.phone].filter(Boolean).join(" · ") || "—")} · ${hasLoc(c) ? tr("📍 location saved") : c.link ? tr("🔗 map link") : tr("no location")}</div></div><button type="button" class="sbtn" data-cuedit>${tr("Edit")}</button></div>`).join("") : `<div class="muted" style="padding:8px 0">${tr("No customers yet. They're added automatically from quotes and collections, or tap + New.")}</div>`;
 }
 function renderSaved(){
-  $("#savedList").innerHTML = ROUTES.length ? ROUTES.map(r => `<div class="item" data-rid="${r.id}"><div class="nm"><div class="t">${esc(r.name)}</div><div class="s">${r.custIds.map(id => (custById(id) || {}).name).filter(Boolean).map(esc).join(", ")}</div></div><button type="button" class="sbtn g" data-rload>Load</button><button type="button" class="x" data-rdel aria-label="Delete">✕</button></div>`).join("") : `<div class="muted">No saved routes yet. Plan a route and tap "Save as a regular route".</div>`;
+  $("#savedList").innerHTML = ROUTES.length ? ROUTES.map(r => `<div class="item" data-rid="${r.id}"><div class="nm"><div class="t">${esc(r.name)}</div><div class="s">${r.custIds.map(id => (custById(id) || {}).name).filter(Boolean).map(esc).join(", ")}</div></div><button type="button" class="sbtn g" data-rload>${tr("Load")}</button><button type="button" class="x" data-rdel aria-label="Delete">✕</button></div>`).join("") : `<div class="muted">${tr("No saved routes yet. Plan a route and tap \"Save as a regular route\".")}</div>`;
 }
 function addStops(ids){ let n = 0; ids.forEach(id => { if (!ROUTE.stops.some(s => s.custId === id)) { ROUTE.stops.push({ custId: id, done: false }); n++; } }); saveRoute(); renderRoute(); return n; }
-function getPosition(){ return new Promise((res, rej) => { if (!navigator.geolocation) return rej(new Error("Location isn't available on this device")); navigator.geolocation.getCurrentPosition(p => res({ lat: +p.coords.latitude.toFixed(6), lng: +p.coords.longitude.toFixed(6) }), e => rej(new Error(e.code === 1 ? "Location permission denied" : "Couldn't get your location")), { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }); }); }
+function getPosition(){ return new Promise((res, rej) => { if (!navigator.geolocation) return rej(new Error(tr("Location isn't available on this device"))); navigator.geolocation.getCurrentPosition(p => res({ lat: +p.coords.latitude.toFixed(6), lng: +p.coords.longitude.toFixed(6) }), e => rej(new Error(e.code === 1 ? tr("Location permission denied") : tr("Couldn't get your location"))), { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }); }); }
 async function sortNearest(){
   const todo = ROUTE.stops.filter(s => !s.done), done = ROUTE.stops.filter(s => s.done);
   const withLoc = todo.filter(s => hasLoc(custById(s.custId))), noLoc = todo.filter(s => !hasLoc(custById(s.custId)));
-  if (withLoc.length < 2) { toast("Need at least 2 stops with saved locations to sort"); return; }
-  let start = null; try { start = await getPosition(); } catch(e) { toast(e.message + " – sorting from the first stop"); }
+  if (withLoc.length < 2) { toast(tr("Need at least 2 stops with saved locations to sort")); return; }
+  let start = null; try { start = await getPosition(); } catch(e) { toast(e.message + tr(" – sorting from the first stop")); }
   const left = withLoc.slice(), out = [];
   let cur = start || custById(left[0].custId);
   while (left.length) { let bi = 0, bd = Infinity; left.forEach((s, i) => { const d = km(cur, custById(s.custId)); if (d < bd) { bd = d; bi = i; } }); const s = left.splice(bi, 1)[0]; out.push(s); cur = custById(s.custId); }
   ROUTE.stops = [...done, ...out, ...noLoc]; saveRoute(); renderRoute();
-  toast("Sorted nearest-first" + (noLoc.length ? " · " + noLoc.length + " without location at the end" : ""));
+  toast(tr("Sorted nearest-first") + (noLoc.length ? tr(" · {n} without location at the end", {n: noLoc.length}) : ""));
 }
 function openNextStops(){
   const next = ROUTE.stops.filter(s => !s.done).map(s => custById(s.custId));
@@ -1237,35 +1611,35 @@ function openNextStops(){
   let u = `https://www.google.com/maps/dir/?api=1&destination=${dest.lat},${dest.lng}&travelmode=driving`;
   if (wps.length) u += "&waypoints=" + encodeURIComponent(wps.map(c => c.lat + "," + c.lng).join("|"));
   openUrl(u);
-  if (next.length > withLoc.length) toast("Opened " + withLoc.length + " stops. Mark them done to open the next ones.");
+  if (next.length > withLoc.length) toast(tr("Opened {n} stops. Mark them done to open the next ones.", {n: withLoc.length}));
 }
 function openCustModal(id, presetName){
   editCustId = id || null; const c = id ? custById(id) : null;
   cuLocTmp = c && hasLoc(c) ? { lat: c.lat, lng: c.lng } : null;
-  $("#cuTitle").textContent = c ? "Edit customer" : "New customer";
+  $("#cuTitle").textContent = c ? tr("Edit customer") : tr("New customer");
   $("#cuName").value = c ? c.name : (presetName || ""); $("#cuPhone").value = c ? c.phone || "" : ""; $("#cuArea").value = c ? c.area || "" : ""; $("#cuLink").value = c ? c.link || "" : "";
   $("#cuDelete").hidden = !c; showCuLoc(); $("#custModal").hidden = false;
 }
 function showCuLoc(){
   const link = $("#cuLink").value.trim(); const p = parseLoc(link);
   const loc = p || cuLocTmp;
-  $("#cuLoc").textContent = loc ? `📍 Location saved (${loc.lat.toFixed(5)}, ${loc.lng.toFixed(5)})` : link ? "🔗 Link saved – it will open in Maps, but can't be used for sorting (short links don't include the location)." : "No location yet.";
+  $("#cuLoc").textContent = loc ? tr("📍 Location saved ({a}, {b})", {a: loc.lat.toFixed(5), b: loc.lng.toFixed(5)}) : link ? tr("🔗 Link saved – it will open in Maps, but can't be used for sorting (short links don't include the location).") : tr("No location yet.");
 }
 function saveCustModal(){
-  const name = $("#cuName").value.trim().replace(/\s+/g, " "); if (!name) { toast("Enter a name"); return; }
-  const other = custByName(name); if (other && other.id !== editCustId) { toast("A customer with this name already exists"); return; }
+  const name = $("#cuName").value.trim().replace(/\s+/g, " "); if (!name) { toast(tr("Enter a name")); return; }
+  const other = custByName(name); if (other && other.id !== editCustId) { toast(tr("A customer with this name already exists")); return; }
   const link = $("#cuLink").value.trim(), p = parseLoc(link), loc = p || cuLocTmp;
   let c = editCustId ? custById(editCustId) : null;
   if (!c) { c = { id: "c" + uid() }; CUSTOMERS.push(c); }
   const oldName = c.name;
   Object.assign(c, { name, phone: $("#cuPhone").value.trim(), area: $("#cuArea").value.trim(), link, lat: loc ? loc.lat : null, lng: loc ? loc.lng : null, updatedAt: nowISO(), synced: false });
   if (oldName && oldName !== name) PENDING.forEach(pn => { if (pn.custId === c.id) pn.name = name; });
-  saveCust(); savePend(); fillCustList(); $("#custModal").hidden = true; renderCustomers(); renderRoute(); queueSync(); toast("Customer saved");
+  saveCust(); savePend(); fillCustList(); $("#custModal").hidden = true; renderCustomers(); renderRoute(); queueSync(); toast(tr("Customer saved"));
 }
 function renderPick(){
   const q = normName($("#pickSearch").value);
   const list = CUSTOMERS.filter(c => !ROUTE.stops.some(s => s.custId === c.id)).filter(c => !q || normName(c.name + " " + (c.area || "")).includes(q)).sort((a, b) => a.name.localeCompare(b.name));
-  $("#pickList").innerHTML = list.length ? list.map(c => `<button type="button" class="row${pickSel.has(c.id) ? " on" : ""}" data-pk="${c.id}" style="padding:10px 4px"><div class="chk">${pickSel.has(c.id) ? "✓" : ""}</div><div class="nm"><div class="t">${esc(c.name)}</div><div class="s">${esc(c.area || "")}${hasLoc(c) ? " · 📍" : ""}</div></div></button>`).join("") : `<div class="muted" style="padding:10px 0">No more customers to add. Add customers in the Customers tab.</div>`;
+  $("#pickList").innerHTML = list.length ? list.map(c => `<button type="button" class="row${pickSel.has(c.id) ? " on" : ""}" data-pk="${c.id}" style="padding:10px 4px"><div class="chk">${pickSel.has(c.id) ? "✓" : ""}</div><div class="nm"><div class="t">${esc(c.name)}</div><div class="s">${esc(c.area || "")}${hasLoc(c) ? " · 📍" : ""}</div></div></button>`).join("") : `<div class="muted" style="padding:10px 0">${tr("No more customers to add. Add customers in the Customers tab.")}</div>`;
 }
 function askName(title, preset, action){ $("#nmTitle").textContent = title; $("#nmIn").value = preset || ""; nameAction = action; $("#nameModal").hidden = false; setTimeout(() => $("#nmIn").focus(), 60); }
 
@@ -1273,7 +1647,7 @@ function askName(title, preset, action){ $("#nmTitle").textContent = title; $("#
 $("#colSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; colView = b.dataset.v; document.querySelectorAll("#colSeg button").forEach(x => x.classList.toggle("on", x === b)); $("#colToday").hidden = colView !== "today"; $("#colHistory").hidden = colView !== "history"; if (colView === "history") renderHistoryDays(); else renderCollect(); });
 function addPending(){
   const v = $("#pendIn").value.trim(); if (!v) return;
-  const c = ensureCustomer(v); if (PENDING.some(p => p.custId === c.id)) { toast(c.name + " is already in the list"); }
+  const c = ensureCustomer(v); if (PENDING.some(p => p.custId === c.id)) { toast(tr("{n} is already in the list", {n: c.name})); }
   else { PENDING.push({ id: "p" + uid(), custId: c.id, name: c.name }); savePend(); queueSync(); }
   $("#pendIn").value = ""; $("#pendIn").focus(); renderCollect();
 }
@@ -1284,28 +1658,28 @@ $("#pendList").addEventListener("click", e => {
   if (e.target.closest("[data-pdel]")) { PENDING = PENDING.filter(x => x !== p); savePend(); renderCollect(); }
   else if (e.target.closest("[data-pcol]")) openColModal({ name: (custById(p.custId) || p).name, pendId: p.id });
 });
-$("#pendRoute").onclick = () => { const n = addStops(PENDING.map(p => p.custId)); showTab("route"); toast(n ? n + " stop" + (n===1?"":"s") + " added to today's route" : "They're already on the route"); };
+$("#pendRoute").onclick = () => { const n = addStops(PENDING.map(p => p.custId)); showTab("route"); toast(n ? tr(n===1 ? "{n} stop added to today's route" : "{n} stops added to today's route", {n}) : tr("They're already on the route")); };
 $("#addCol").onclick = () => openColModal();
 $("#entList").addEventListener("click", e => { const it = e.target.closest("[data-cid]"); if (it && e.target.closest("[data-cedit]")) openColModal({ id: it.dataset.cid }); });
 $("#cmMode").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setCmMode(b.dataset.v); });
 $("#cmCancel").onclick = () => $("#colModal").hidden = true;
 $("#cmSave").onclick = saveColModal;
-$("#cmDelete").onclick = () => { const c = COLS.find(x => x.id === editColId); if (!c) return; $("#colModal").hidden = true; confirmSheet("Delete this collection?", c.customer + " – AED " + money(num(c.amount)) + ". It will be marked as deleted in the Google Sheet.", () => { c.status = "deleted"; c.updatedAt = nowISO(); c.synced = false; saveCols(); renderCollect(); queueSync(); toast("Entry deleted"); }); };
-$("#closeDay").onclick = () => { const d = todayISO(), t = dayTotals(d); confirmSheet("Close " + fmtDate(d) + "?", `Total AED ${money(t.total)} from ${t.count} collection${t.count===1?"":"s"} (cash ${money(t.cash)}, cheque ${money(t.cheque)}, bank ${money(t.bank)}). Entries will be locked.`, () => closeDay(d)); };
-$("#reopenDay").onclick = () => { const d = todayISO(); confirmSheet("Reopen today?", "You'll be able to add and edit today's collections again. Close the day again when you're done.", () => { DAYS[d] = Object.assign({}, DAYS[d], { closed: false, updatedAt: nowISO(), synced: false }); saveDays(); renderCollect(); queueSync(); }); };
+$("#cmDelete").onclick = () => { const c = COLS.find(x => x.id === editColId); if (!c) return; $("#colModal").hidden = true; confirmSheet(tr("Delete this collection?"), tr("{c} – AED {a}. It will be marked as deleted in the Google Sheet.", {c: c.customer, a: money(num(c.amount))}), () => { c.status = "deleted"; c.updatedAt = nowISO(); c.synced = false; saveCols(); renderCollect(); queueSync(); toast(tr("Entry deleted")); }); };
+$("#closeDay").onclick = () => { const d = todayISO(), t = dayTotals(d); confirmSheet(tr("Close {d}?", {d: fmtDate(d)}), tr(t.count===1 ? "Total AED {t} from {n} collection (cash {a}, cheque {b}, bank {c}). Entries will be locked." : "Total AED {t} from {n} collections (cash {a}, cheque {b}, bank {c}). Entries will be locked.", {t: money(t.total), n: t.count, a: money(t.cash), b: money(t.cheque), c: money(t.bank)}), () => closeDay(d)); };
+$("#reopenDay").onclick = () => { const d = todayISO(); confirmSheet(tr("Reopen today?"), tr("You'll be able to add and edit today's collections again. Close the day again when you're done."), () => { DAYS[d] = Object.assign({}, DAYS[d], { closed: false, updatedAt: nowISO(), synced: false }); saveDays(); renderCollect(); queueSync(); }); };
 $("#oldDayBanner").addEventListener("click", e => { const b = e.target.closest("[data-closeold]"); if (b) closeDay(b.dataset.closeold); });
 $("#monthPick").addEventListener("input", renderHistoryDays);
 $("#dayList").addEventListener("click", e => {
   const b = e.target.closest("[data-day]"); if (!b) return; const d = b.dataset.day; const box = document.querySelector(`[data-dayents="${d}"]`);
   if (!box.hidden) { box.hidden = true; return; }
-  box.innerHTML = activeCols(d).sort((a, b) => a.time.localeCompare(b.time)).map(c => `<div class="item" style="padding-left:10px"><div class="nm"><div class="t">${esc(c.customer)}</div><div class="s">${hhmm(c.time)} · ${esc(c.mode)}${c.chqNo ? " #" + esc(c.chqNo) : ""}${c.note ? " · " + esc(c.note) : ""}</div></div><div class="amt">${money(num(c.amount))}</div></div>`).join("") + (isClosed(d) || d === todayISO() ? "" : `<button type="button" class="btn s" data-closeold="${d}" style="width:100%;margin:6px 0 10px">Close this day</button>`);
+  box.innerHTML = activeCols(d).sort((a, b) => a.time.localeCompare(b.time)).map(c => `<div class="item" style="padding-left:10px"><div class="nm"><div class="t">${esc(c.customer)}</div><div class="s">${hhmm(c.time)} · ${esc(tr(c.mode))}${c.chqNo ? " #" + esc(c.chqNo) : ""}${c.note ? " · " + esc(c.note) : ""}</div></div><div class="amt">${money(num(c.amount))}</div></div>`).join("") + (isClosed(d) || d === todayISO() ? "" : `<button type="button" class="btn s" data-closeold="${d}" style="width:100%;margin:6px 0 10px">${tr("Close this day")}</button>`);
   box.hidden = false;
 });
 $("#dayList").addEventListener("click", e => { const b = e.target.closest("[data-closeold]"); if (b) { closeDay(b.dataset.closeold); renderHistoryDays(); } });
 
 /* ---------- events: sync ---------- */
 $("#syncNow").onclick = () => syncNow(true);
-$("#restoreBtn").onclick = () => confirmSheet("Restore from Google Sheet?", "Collections, closed days and customers saved in the sheet will be added to this phone. Nothing on this phone is deleted.", restoreFromSheet);
+$("#restoreBtn").onclick = () => confirmSheet(tr("Restore from Google Sheet?"), tr("Collections, closed days and customers saved in the sheet will be added to this phone. Nothing on this phone is deleted."), restoreFromSheet);
 window.addEventListener("online", () => syncNow());
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") syncNow(); });
 
@@ -1315,16 +1689,16 @@ $("#rtAdd").onclick = () => { pickSel = new Set(); $("#pickSearch").value = ""; 
 $("#pickSearch").addEventListener("input", renderPick);
 $("#pickList").addEventListener("click", e => { const r = e.target.closest("[data-pk]"); if (!r) return; const id = r.dataset.pk; pickSel.has(id) ? pickSel.delete(id) : pickSel.add(id); renderPick(); });
 $("#pickCancel").onclick = () => $("#pickModal").hidden = true;
-$("#pickAdd").onclick = () => { const n = addStops([...pickSel]); $("#pickModal").hidden = true; if (n) toast(n + " stop" + (n===1?"":"s") + " added"); };
-$("#rtFromPend").onclick = () => { if (!PENDING.length) { toast("The collection list is empty"); return; } const n = addStops(PENDING.map(p => p.custId)); toast(n ? n + " stop" + (n===1?"":"s") + " added" : "They're already on the route"); };
+$("#pickAdd").onclick = () => { const n = addStops([...pickSel]); $("#pickModal").hidden = true; if (n) toast(tr(n===1 ? "{n} stop added" : "{n} stops added", {n})); };
+$("#rtFromPend").onclick = () => { if (!PENDING.length) { toast(tr("The collection list is empty")); return; } const n = addStops(PENDING.map(p => p.custId)); toast(n ? tr(n===1 ? "{n} stop added" : "{n} stops added", {n}) : tr("They're already on the route")); };
 $("#rtSort").onclick = sortNearest;
-$("#rtClear").onclick = () => { if (!ROUTE.stops.length) return; confirmSheet("Clear today's route?", "All stops will be removed. Customers and saved routes stay.", () => { ROUTE.stops = []; saveRoute(); renderRoute(); }); };
+$("#rtClear").onclick = () => { if (!ROUTE.stops.length) return; confirmSheet(tr("Clear today's route?"), tr("All stops will be removed. Customers and saved routes stay."), () => { ROUTE.stops = []; saveRoute(); renderRoute(); }); };
 $("#rtOpen").onclick = openNextStops;
-$("#rtSave").onclick = () => askName("Name this route", "", name => { ROUTES.push({ id: "r" + uid(), name, custIds: ROUTE.stops.map(s => s.custId) }); saveRoutes(); toast("Route saved: " + name); });
+$("#rtSave").onclick = () => askName(tr("Name this route"), "", name => { ROUTES.push({ id: "r" + uid(), name, custIds: ROUTE.stops.map(s => s.custId) }); saveRoutes(); toast(tr("Route saved: {n}", {n: name})); });
 $("#rtList").addEventListener("click", e => {
   const it = e.target.closest("[data-sid]"); if (!it) return; const id = it.dataset.sid; const i = ROUTE.stops.findIndex(s => s.custId === id); if (i < 0) return; const s = ROUTE.stops[i], c = custById(id);
   if (e.target.closest("[data-snav]")) openUrl(mapsUrl(c));
-  else if (e.target.closest("[data-scol]")) { if (isClosed(todayISO())) { toast("Today is closed – reopen it in Collect"); return; } openColModal({ name: c.name, stopCustId: id }); }
+  else if (e.target.closest("[data-scol]")) { if (isClosed(todayISO())) { toast(tr("Today is closed – reopen it in Collect")); return; } openColModal({ name: c.name, stopCustId: id }); }
   else if (e.target.closest("[data-sdone]")) { s.done = true; saveRoute(); renderRoute(); }
   else if (e.target.closest("[data-sundo]")) { s.done = false; saveRoute(); renderRoute(); }
   else if (e.target.closest("[data-sup]") && i > 0) { ROUTE.stops.splice(i - 1, 0, ROUTE.stops.splice(i, 1)[0]); saveRoute(); renderRoute(); }
@@ -1335,20 +1709,22 @@ $("#custSearch").addEventListener("input", renderCustomers);
 $("#custNew").onclick = () => openCustModal(null, $("#custSearch").value.trim());
 $("#custListView").addEventListener("click", e => { const it = e.target.closest("[data-cuid]"); if (it) openCustModal(it.dataset.cuid); });
 $("#cuLink").addEventListener("input", showCuLoc);
-$("#cuHere").onclick = async () => { $("#cuHere").textContent = "Getting location…"; try { cuLocTmp = await getPosition(); $("#cuLink").value = ""; showCuLoc(); toast("Location captured"); } catch(e) { toast(e.message); } $("#cuHere").textContent = "📍 Save my current location"; };
+$("#cuHere").onclick = async () => { $("#cuHere").textContent = tr("Getting location…"); try { cuLocTmp = await getPosition(); $("#cuLink").value = ""; showCuLoc(); toast(tr("Location captured")); } catch(e) { toast(e.message); } $("#cuHere").textContent = tr("📍 Save my current location"); };
 $("#cuCancel").onclick = () => $("#custModal").hidden = true;
 $("#cuSave").onclick = saveCustModal;
-$("#cuDelete").onclick = () => { const c = custById(editCustId); if (!c) return; $("#custModal").hidden = true; confirmSheet("Delete " + c.name + "?", "Their past collections stay in your records. They'll be removed from routes and the to-collect list.", () => { CUSTOMERS = CUSTOMERS.filter(x => x !== c); ROUTE.stops = ROUTE.stops.filter(s => s.custId !== c.id); PENDING = PENDING.filter(p => p.custId !== c.id); ROUTES.forEach(r => r.custIds = r.custIds.filter(id => id !== c.id)); saveCust(); saveRoute(); savePend(); saveRoutes(); fillCustList(); renderCustomers(); toast("Customer deleted"); }); };
+$("#cuDelete").onclick = () => { const c = custById(editCustId); if (!c) return; $("#custModal").hidden = true; confirmSheet(tr("Delete {n}?", {n: c.name}), tr("Their past collections stay in your records. They'll be removed from routes and the to-collect list."), () => { CUSTOMERS = CUSTOMERS.filter(x => x !== c); ROUTE.stops = ROUTE.stops.filter(s => s.custId !== c.id); PENDING = PENDING.filter(p => p.custId !== c.id); ROUTES.forEach(r => r.custIds = r.custIds.filter(id => id !== c.id)); saveCust(); saveRoute(); savePend(); saveRoutes(); fillCustList(); renderCustomers(); toast(tr("Customer deleted")); }); };
 $("#savedList").addEventListener("click", e => {
   const it = e.target.closest("[data-rid]"); if (!it) return; const r = ROUTES.find(x => x.id === it.dataset.rid); if (!r) return;
-  if (e.target.closest("[data-rdel]")) confirmSheet("Delete route " + r.name + "?", "The customers themselves are kept.", () => { ROUTES = ROUTES.filter(x => x !== r); saveRoutes(); renderSaved(); });
-  else if (e.target.closest("[data-rload]")) { const go = () => { ROUTE.stops = r.custIds.filter(id => custById(id)).map(id => ({ custId: id, done: false })); saveRoute(); document.querySelector('#rtSeg [data-v="plan"]').click(); toast("Loaded: " + r.name); }; ROUTE.stops.length ? confirmSheet("Load " + r.name + "?", "Today's current stops will be replaced.", go) : go(); }
+  if (e.target.closest("[data-rdel]")) confirmSheet(tr("Delete route {n}?", {n: r.name}), tr("The customers themselves are kept."), () => { ROUTES = ROUTES.filter(x => x !== r); saveRoutes(); renderSaved(); });
+  else if (e.target.closest("[data-rload]")) { const go = () => { ROUTE.stops = r.custIds.filter(id => custById(id)).map(id => ({ custId: id, done: false })); saveRoute(); document.querySelector('#rtSeg [data-v="plan"]').click(); toast(tr("Loaded: {n}", {n: r.name})); }; ROUTE.stops.length ? confirmSheet(tr("Load {n}?", {n: r.name}), tr("Today's current stops will be replaced."), go) : go(); }
 });
 $("#nmCancel").onclick = () => $("#nameModal").hidden = true;
-$("#nmOk").onclick = () => { const v = $("#nmIn").value.trim(); if (!v) { toast("Enter a name"); return; } $("#nameModal").hidden = true; const a = nameAction; nameAction = null; a && a(v); };
+$("#nmOk").onclick = () => { const v = $("#nmIn").value.trim(); if (!v) { toast(tr("Enter a name")); return; } $("#nameModal").hidden = true; const a = nameAction; nameAction = null; a && a(v); };
 
 /* ---------- Tabs & events ---------- */
+let CUR_TAB = "products";
 function showTab(t){
+  CUR_TAB = t;
   ["products","quote","collect","route","settings"].forEach(x => $("#tab-" + x).hidden = x !== t);
   document.querySelectorAll("nav.tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
   if (t === "quote") { renderQuote(); updateWaLink(); }
@@ -1384,33 +1760,42 @@ $("#lines").addEventListener("click", e => {
   Q.lines = Q.lines.filter(l => l.key !== key); saveDraft(); renderLines(); renderTotals(); updateBadge(); updateWaLink();
 });
 
+$("#modeSeg").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  Q.mode = b.dataset.v === "cat" ? "cat" : "quote"; saveDraft();
+  applyMode(); renderLines(); renderTotals(); updateWaLink();
+});
 $("#pdfBtn").onclick = () => sharePdf("share");
 $("#dlBtn").onclick = () => sharePdf("save");
+$("#bothBtn").onclick = () => sharePdf("share", true);
 $("#copyBtn").onclick = async () => {
   const t = quoteText();
-  try { await navigator.clipboard.writeText(t); toast("Quote copied – paste it in WhatsApp or email"); }
-  catch(e) { const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand("copy"); } catch(_){} ta.remove(); toast(ok ? "Quote copied" : "Copy isn't allowed here – use the WhatsApp button"); }
+  try { await navigator.clipboard.writeText(t); toast(tr(isCat() ? "Catalogue copied – paste it in WhatsApp or email" : "Quote copied – paste it in WhatsApp or email")); }
+  catch(e) { const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand("copy"); } catch(_){} ta.remove(); toast(ok ? tr("Quote copied") : tr("Copy isn't allowed here – use the WhatsApp button")); }
 };
-$("#waBtn").addEventListener("click", () => { if (!Q.lines.length) toast("Add products first"); updateWaLink(); });
+$("#waBtn").addEventListener("click", () => { if (!Q.lines.length) toast(tr("Add products first")); updateWaLink(); });
 
 $("#newBtn").onclick = () => {
-  const go = () => { Q = newQuote(); saveDraft(); updateBadge(); refreshCatalog(); showTab("products"); toast("New quote " + Q.quoteNo); };
-  if (Q.lines.length && !Q.saved) confirmSheet("Start a new quote?", "This quote hasn't been saved as a PDF yet. It will be cleared.", go);
+  const go = () => { Q = newQuote(); saveDraft(); updateBadge(); refreshCatalog(); showTab("products"); toast(tr("New quote {no}", {no: Q.quoteNo})); };
+  if (Q.lines.length && !Q.saved) confirmSheet(tr("Start a new quote?"), tr("This quote hasn't been saved as a PDF yet. It will be cleared."), go);
   else go();
 };
 
 // custom product
-$("#mUnit").innerHTML = UNITS.map(u => `<option>${u}</option>`).join("");
+$("#mUnit").innerHTML = UNITS.map(u => `<option value="${u}">${unitT(u)}</option>`).join("");
 let mImg = null;
-function setMThumb(){ const t = $("#mThumb"); if (mImg) { t.className = "th"; t.textContent = ""; t.style.backgroundImage = `url('${imgURL(mImg.b64)}')`; } else { t.className = "th none"; t.textContent = "No photo"; t.style.backgroundImage = ""; } }
+function setMThumb(){ const t = $("#mThumb"); if (mImg) { t.className = "th"; t.textContent = ""; t.style.backgroundImage = `url('${imgURL(mImg.b64)}')`; } else { t.className = "th none"; t.textContent = tr("No photo"); t.style.backgroundImage = ""; } }
 $("#mPhoto").addEventListener("change", async e => { const f = e.target.files && e.target.files[0]; if (!f) return; try { mImg = await fileToJpeg(f, 240, 180); setMThumb(); } catch(err) { toast(err.message); } e.target.value = ""; });
-$("#addCustom").onclick = () => { ["#mName","#mBox","#mPrice"].forEach(s => $(s).value = ""); $("#mUnit").value = "kg"; mImg = null; setMThumb(); $("#customModal").hidden = false; setTimeout(() => $("#mName").focus(), 50); };
+$("#addCustom").onclick = () => { ["#mName","#mNameZh","#mBox","#mPrice"].forEach(s => $(s).value = ""); $("#mUnit").value = "kg"; mImg = null; setMThumb(); $("#customModal").hidden = false; setTimeout(() => $("#mName").focus(), 50); };
 $("#mCancel").onclick = () => $("#customModal").hidden = true;
 $("#mAdd").onclick = () => {
-  const name = $("#mName").value.trim(); if (!name) { toast("Enter a product name"); return; }
+  const name = $("#mName").value.trim(); if (!name) { toast(tr("Enter a product name")); return; }
+  const nameZh = $("#mNameZh").value.trim();
   let box = $("#mBox").value.trim(); if (/^[\d.]+$/.test(box)) box += " kg";
-  Q.lines.push({ key: "l" + Date.now(), pid: null, name, section: "", box, unit: $("#mUnit").value, price: $("#mPrice").value, qty: "", img: mImg });
-  saveDraft(); updateBadge(); $("#customModal").hidden = true; toast("Added to quote");
+  const line = { key: "l" + Date.now(), pid: null, name, section: "", box, unit: $("#mUnit").value, price: $("#mPrice").value, qty: "", img: mImg };
+  if (nameZh) line.nameZh = nameZh;
+  Q.lines.push(line);
+  saveDraft(); updateBadge(); $("#customModal").hidden = true; toast(tr("Added to quote"));
 };
 document.querySelectorAll(".modal").forEach(m => m.addEventListener("click", e => { if (e.target === m) m.hidden = true; }));
 
@@ -1426,15 +1811,27 @@ $("#history").addEventListener("click", e => {
   const b = e.target.closest("[data-h]"); if (!b) return;
   const h = HISTORY[+b.dataset.h]; if (!h) return;
   const go = () => { Q = JSON.parse(JSON.stringify(h.q)); Q.saved = true; saveDraft(); updateBadge(); showTab("quote"); };
-  if (Q.lines.length && !Q.saved) confirmSheet("Open " + h.quoteNo + "?", "Your current unsaved quote will be replaced.", go); else go();
+  if (Q.lines.length && !Q.saved) confirmSheet(tr("Open {no}?", {no: h.quoteNo}), tr("Your current unsaved quote will be replaced."), go); else go();
 });
-$("#clearPrices").onclick = () => confirmSheet("Clear saved prices?", "All remembered prices will be removed. Quotes already made are not affected.", () => { PRICES = {}; LS.set("prices", PRICES); refreshCatalog(); toast("Saved prices cleared"); });
+$("#clearPrices").onclick = () => confirmSheet(tr("Clear saved prices?"), tr("All remembered prices will be removed. Quotes already made are not affected."), () => { PRICES = {}; LS.set("prices", PRICES); refreshCatalog(); toast(tr("Saved prices cleared")); });
+// language
+function setLang(v){
+  if (v !== "zh" && v !== "en") return;
+  if (v === LANG) return;
+  S.lang = v; saveSettings();
+  try { sessionStorage.setItem("wdq_tab", CUR_TAB); } catch(e){}
+  location.reload();
+}
+$("#langSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setLang(b.dataset.v); });
+$("#langBtn").textContent = LANG === "zh" ? "EN" : "中文";
+$("#langBtn").onclick = () => setLang(LANG === "zh" ? "en" : "zh");
 
 // offline support when hosted on https
 if ("serviceWorker" in navigator && location.protocol === "https:") { navigator.serviceWorker.register("sw.js").catch(() => {}); }
 // boot
 $("#nojs").remove();
 buildCatalog(); updateBadge(); updateShareUi(); fillCustList(); renderCollect(); renderRoute();
+(() => { let tb = null; try { tb = sessionStorage.getItem("wdq_tab"); sessionStorage.removeItem("wdq_tab"); } catch(e){} if (tb && tb !== "products" && $("#tab-" + tb)) showTab(tb); })();
 setTimeout(() => syncNow(), 1500);
 </script>
 </body>
