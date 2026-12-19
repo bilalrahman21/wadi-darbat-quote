@@ -178,6 +178,30 @@ nav.tabs svg{width:22px;height:22px}
 .plmiss .s{font-size:12px;color:var(--mut)}
 .plfoot{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom));background:#fff;padding:10px 0 4px;margin:12px 0 0!important;grid-template-columns:1fr 1.5fr}
 [hidden]{display:none!important}
+
+/* find customers */
+#tab-leads .stick{position:static}
+.lfil{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.lfil select{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:#fff;font-size:14px;font-weight:600;color:var(--ink)}
+.ltools{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.ltools .sbtn.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.lcount{font-size:12.5px;color:var(--mut);margin:8px 2px 0}
+.lead{align-items:flex-start}
+.lead .t{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.lead .why{color:var(--ink);opacity:.8}
+.lead .rbar{flex-wrap:wrap;gap:5px}
+.lead .rbar .sbtn{padding:6px 9px}
+.lead .rbar .sbtn{text-decoration:none;display:inline-block}
+.lst{display:inline-block;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:800;white-space:nowrap}
+.lst.new{background:#eef1f4;color:#4a5866}
+.lst.contacted{background:#fff1d6;color:#8a5a12}
+.lst.quote{background:#e3ecfb;color:#1d4fa0}
+.lst.customer{background:#d8f3ec;color:#0b5e55}
+.lsel{border:1px solid var(--line);border-radius:9px;padding:5px 4px;font-size:12.5px;font-weight:700;background:#fff;color:var(--navy);max-width:112px}
+.ldist{color:var(--teal);font-weight:800}
+.linfo{font-size:13.5px;line-height:1.55;margin:0 0 10px}
+.linfo a{color:var(--navy);font-weight:700}
+.linfo .muted{font-size:12.5px}
 </style>
 </head>
 <body>
@@ -315,6 +339,23 @@ nav.tabs svg{width:22px;height:22px}
     </div>
   </section>
 
+  <!-- FIND CUSTOMERS -->
+  <section id="tab-leads" hidden>
+    <div class="stick">
+      <input id="ldQ" class="search" type="search" placeholder="Search name, area or type…" autocomplete="off">
+      <div id="ldStChips" class="chips"></div>
+      <div class="lfil"><select id="ldGroup" aria-label="Group"></select><select id="ldArea" aria-label="Area"></select></div>
+      <div class="ltools">
+        <button id="ldNear" class="sbtn" type="button">📍 Nearby</button>
+        <button id="ldAdd" class="sbtn" type="button">+ Add lead</button>
+        <button id="ldMsgBtn" class="sbtn" type="button">✎ Intro message</button>
+      </div>
+      <div id="ldCount" class="lcount"></div>
+    </div>
+    <div class="card" style="margin-top:4px"><div id="ldList"></div></div>
+    <p class="hint">Leads come from public business directories and restaurant guides (December 2026). Numbers can change, so check before you visit. Statuses and notes stay on this phone.</p>
+  </section>
+
   <!-- SETTINGS -->
   <section id="tab-settings" hidden>
     <div class="card">
@@ -389,6 +430,7 @@ nav.tabs svg{width:22px;height:22px}
   <button type="button" data-tab="quote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Quote<span class="badge" id="badge"></span></button>
   <button type="button" data-tab="collect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M16 12h2M2 10h20M6 3h12"/></svg>Collect</button>
   <button type="button" data-tab="route"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Route</button>
+  <button type="button" data-tab="leads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="M20 20l-5.2-5.2"/><circle cx="10" cy="8.6" r="1.8"/><path d="M7 13c.7-1.3 1.8-2 3-2s2.3.7 3 2"/></svg>Find</button>
   <button type="button" data-tab="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
 </nav>
 
@@ -503,6 +545,56 @@ nav.tabs svg{width:22px;height:22px}
     <div class="btns" style="margin:16px 0 0;grid-template-columns:1fr 1fr">
       <button id="nmCancel" class="btn s" type="button">Cancel</button>
       <button id="nmOk" class="btn p" type="button">Save</button>
+    </div>
+  </div>
+</div>
+
+<div id="leadModal" class="modal" hidden>
+  <div class="sheet tall">
+    <h2 id="lmTitle">Lead</h2>
+    <div id="lmInfo" class="linfo"></div>
+    <div class="f">Status
+      <div class="seg" id="lmSt"><button type="button" data-v="new">New</button><button type="button" data-v="contacted">Contacted</button><button type="button" data-v="quote">Quote sent</button><button type="button" data-v="customer">Customer</button></div>
+    </div>
+    <label class="f" style="margin-top:10px">My note<textarea id="lmNote" placeholder="e.g. Ask for the chef. Buys chicken every Monday."></textarea></label>
+    <div class="f" style="margin-top:10px">Shop location
+      <div class="btns" style="margin:6px 0 0;grid-template-columns:1fr"><button id="lmHere" class="btn s" type="button">📍 Save my current location as this shop</button></div>
+      <div class="locline" id="lmLoc"></div>
+    </div>
+    <div class="btns" style="margin:16px 0 0;grid-template-columns:1fr 1fr">
+      <button id="lmEdit" class="btn s" type="button">Edit details</button>
+      <button id="lmClose" class="btn p" type="button">Done</button>
+    </div>
+    <button id="lmDelete" class="btn s" type="button" style="width:100%;margin-top:10px;color:var(--red)" hidden>Delete this lead</button>
+  </div>
+</div>
+
+<div id="leadAddModal" class="modal" hidden>
+  <div class="sheet tall">
+    <h2 id="laTitle">Add lead</h2>
+    <div class="grid">
+      <label class="f full">Business name<input id="laName" autocomplete="off"></label>
+      <label class="f full">Type<select id="laGroup"></select></label>
+      <label class="f">Area<input id="laArea" autocomplete="off" placeholder="e.g. Karama"></label>
+      <label class="f">Mobile / WhatsApp<input id="laMob" type="tel" inputmode="tel" autocomplete="off" placeholder="05x xxx xxxx"></label>
+      <label class="f full">Landline (optional)<input id="laPhone" type="tel" inputmode="tel" autocomplete="off" placeholder="04 xxx xxxx"></label>
+      <label class="f full">Why they could buy (optional)<input id="laWhy" autocomplete="off"></label>
+    </div>
+    <div class="btns" style="margin:16px 0 0;grid-template-columns:1fr 1fr">
+      <button id="laCancel" class="btn s" type="button">Cancel</button>
+      <button id="laSave" class="btn p" type="button">Save</button>
+    </div>
+  </div>
+</div>
+
+<div id="leadMsgModal" class="modal" hidden>
+  <div class="sheet tall">
+    <h2>Intro message</h2>
+    <p class="hint" style="margin:0 0 8px">Opens in WhatsApp when you tap the WhatsApp button on a lead. You can still change it in WhatsApp before sending. {name} becomes the business name.</p>
+    <label class="f"><textarea id="lmsgText" style="min-height:170px"></textarea></label>
+    <div class="btns" style="margin:16px 0 0;grid-template-columns:1fr 1fr">
+      <button id="lmsgReset" class="btn s" type="button">Reset to default</button>
+      <button id="lmsgSave" class="btn p" type="button">Save</button>
     </div>
   </div>
 </div>
@@ -674,6 +766,8 @@ Object.assign(ZH, {
   "last used {v}": "上次 {v}", "Goes to": "对应产品", "Product name": "产品名称", "Chinese name": "中文名称", "Group": "类别", "Section": "分类",
   "Prices updated: {a} · New products: {b}": "已更新价格：{a} · 新产品：{b}", "Cancel": "取消"
 });
+/* Chinese for the Find customers screen */
+Object.assign(ZH, {"Find": "找客户", "Search name, area or type…": "搜索名称、地区或类型…", "📍 Nearby": "📍 附近", "+ Add lead": "+ 添加潜在客户", "✎ Intro message": "✎ 介绍消息", "Leads come from public business directories and restaurant guides (December 2026). Numbers can change, so check before you visit. Statuses and notes stay on this phone.": "潜在客户来自公开的商业名录和餐厅指南（2026年12月）。电话可能有变，拜访前请先确认。状态和备注只保存在这部手机上。", "Lead": "潜在客户", "Status": "状态", "New": "新", "Contacted": "已联系", "Quote sent": "已报价", "Customer": "客户", "My note": "我的备注", "e.g. Ask for the chef. Buys chicken every Monday.": "例如：找厨师长。每周一买鸡肉。", "Shop location": "店铺位置", "📍 Save my current location as this shop": "📍 把我当前位置存为此店位置", "Edit details": "编辑资料", "Done": "完成", "Delete this lead": "删除此潜在客户", "Add lead": "添加潜在客户", "Edit lead": "编辑潜在客户", "Business name": "商家名称", "Type": "类型", "Area": "地区", "Mobile / WhatsApp": "手机 / WhatsApp", "Landline (optional)": "座机（选填）", "Why they could buy (optional)": "可能购买的原因（选填）", "Save": "保存", "Intro message": "介绍消息", "Opens in WhatsApp when you tap the WhatsApp button on a lead. You can still change it in WhatsApp before sending. {name} becomes the business name.": "点潜在客户的 WhatsApp 按钮时会打开这条消息，发送前仍可在 WhatsApp 里修改。{name} 会换成商家名称。", "Reset to default": "恢复默认", "All types": "全部类型", "All areas": "全部地区", "All": "全部", "Area not listed": "未注明地区", "{n} leads": "{n} 个潜在客户", "{n} lead": "{n} 个潜在客户", " · sorted by distance from you": " · 按与您的距离排序", "WhatsApp": "WhatsApp", "Call": "致电", "Map": "地图", "No leads match.": "没有符合的潜在客户。", "≈{k} km (area)": "约 {k} 公里（地区）", "{k} km": "{k} 公里", "Getting your location…": "正在获取您的位置…", "Sorted nearest first": "已按最近排序", "Showing the list order again": "已恢复原排序", "Marked as contacted": "已标记为已联系", "No mobile number for WhatsApp. Try calling.": "没有可用 WhatsApp 的手机号，请尝试致电。", "Put {name} on the current quote?": "把 {name} 设为当前报价的客户？", "The products you picked stay. Only the customer details change.": "已选的产品保留，只更换客户资料。", "Quote for {name}: pick products, then share.": "给 {name} 报价：选好产品后分享。", "Added to your customers and to the Google Sheet backup": "已加入您的客户列表，并备份到 Google 表格", "Added to your customers": "已加入您的客户列表", "Location saved for {name}": "已保存 {name} 的位置", "Exact location saved ({a}, {b})": "已保存准确位置（{a}，{b}）", "Only the area is known, so distances are approximate. Save the location when you visit.": "只知道所在地区，距离为约数。拜访时请保存位置。", "No location yet.": "还没有位置。", "Phone": "电话", "Mobile": "手机", "Why": "原因", "Note": "备注", "Source": "来源", "open listing": "打开来源", "Enter the business name": "请输入商家名称", "Lead saved": "潜在客户已保存", "Delete {name}?": "删除 {name}？", "This lead and its note will be removed from this phone.": "此潜在客户及备注将从这部手机删除。", "Lead deleted": "潜在客户已删除", "Message saved": "消息已保存", "Added by you": "您添加的", "No location for this lead. Save it when you visit, or open the map.": "此潜在客户没有位置。拜访时可保存位置，或打开地图。", "Leads without a location are at the end.": "没有位置的潜在客户排在最后。", "Meat & seafood traders": "肉类及海鲜贸易商", "Foodstuff traders": "食品贸易公司", "Butchers & fish shops": "肉店及鱼店", "Catering companies": "餐饮配送公司", "Mandi & Arabic restaurants": "曼迪及阿拉伯餐厅", "Pakistani & Afghan restaurants": "巴基斯坦及阿富汗餐厅", "Indian & Kerala restaurants": "印度及喀拉拉餐厅", "Seafood restaurants": "海鲜餐厅", "Chinese & Asian restaurants": "中餐及亚洲餐厅", "Filipino restaurants": "菲律宾餐厅", "Other": "其他"});
 function tr(s, p){
   let r = LANG === "zh" && Object.prototype.hasOwnProperty.call(ZH, s) ? ZH[s] : s;
   if (p) r = r.replace(/\{(\w+)\}/g, (m, k) => p[k] != null ? String(p[k]) : m);
@@ -1724,6 +1818,7 @@ async function sharePdf(mode, both){
   if (both) list.push(await makePdfFile(LANG === "zh" ? "en" : "zh"));
   if (isCat()) { if (Q.customer.name) { ensureCustomer(Q.customer.name, { phone: Q.customer.phone, area: Q.customer.addr }); queueSync(); } }
   else recordHistory();
+  leadAfterSend(isCat() ? "contacted" : "quote");
   if (mode === "share" && CAN_SHARE_FILES) {
     try {
       const files = list.map(f => new File([f.bytes], f.filename, { type: "application/pdf" }));
@@ -2123,14 +2218,194 @@ $("#savedList").addEventListener("click", e => {
 $("#nmCancel").onclick = () => $("#nameModal").hidden = true;
 $("#nmOk").onclick = () => { const v = $("#nmIn").value.trim(); if (!v) { toast(tr("Enter a name")); return; } $("#nameModal").hidden = true; const a = nameAction; nameAction = null; a && a(v); };
 
+/* =====================================================================
+   FIND CUSTOMERS · 100 Dubai leads, status, WhatsApp intro, nearby, map
+   ===================================================================== */
+const LGROUPS = ["Meat & seafood traders", "Foodstuff traders", "Butchers & fish shops", "Catering companies", "Mandi & Arabic restaurants", "Pakistani & Afghan restaurants", "Indian & Kerala restaurants", "Seafood restaurants", "Chinese & Asian restaurants", "Filipino restaurants"];
+const LSRC = ["https://www.yellowpages-uae.com/uae/dubai/meat-merchant", "https://www.yellowpages-uae.com/uae/frozen-sea-food", "https://www.yellowpages-uae.com/uae/foodstuff-trading", "https://www.yellowpages-uae.com/uae/dubai/food-suppliers", "https://www.propertyfinder.ae/blog/seafood-restaurant-in-deira/", "https://www.yellowpages-uae.com/uae/industrial-catering", "https://www.yellowpages-uae.com/uae/corporate-caterers", "https://focus.hidubai.com/best-catering-companies-dubai", "https://www.bayut.com/mybayut/mandi-restaurants-dubai", "https://www.bayut.com/mybayut/best-restaurants-deira-dubai/", "https://www.bayut.com/mybayut/best-shawarma-places-dubai/", "https://www.bayut.com/mybayut/top-restaurants-international-city-dubai", "https://www.bayut.com/mybayut/best-pakistani-restaurants-dubai/", "https://www.yellowpages-uae.com/uae/dubai/chinese-restaurants", "https://www.bayut.com/mybayut/top-afghan-restaurants-dubai/", "https://bayut.com/mybayut/best-kerala-restaurants-dubai", "https://www.propertyfinder.ae/blog/kerala-restaurants-in-karama/", "https://www.propertyfinder.ae/blog/chinese-restaurant-international-city/", "https://www.bayut.com/mybayut/filipino-restaurants-dubai/"];
+const LEAD_SEED = [["L001", 0, "Siam Trading Co LLC", "Rashidiya", "04 251 5300", "050 650 4356", "Imports chilled meat and frozen seafood; can buy lines they don't stock", "Second mobile 052 856 6000; Another listing shows Dubai Festival City, so the office may have moved", 0, 25.23, 55.39], ["L002", 0, "Capsicum Foodstuff Trading LLC", "Al Qusais Industrial 4", "04 267 9889", "", "Meat merchant and food wholesaler", "", 0, 25.278, 55.406], ["L003", 0, "Dabbagh Meat Trading LLC", "Al Nahda", "04 267 3811", "", "Meat trader and food wholesaler", "", 0, 25.29, 55.37], ["L004", 0, "Green Hill Meat Trading", "Karama Fish Market", "04 336 7824", "050 455 6621", "Meat trader at Karama market; buys stock for resale", "", 0, 25.244, 55.305], ["L005", 0, "Khamas Meat Trading", "Waterfront Market, Deira", "04 225 1311", "050 451 8089", "Meat trader in the Deira fish market", "Listed at the old Deira Fish Market; check it moved to Waterfront Market", 0, 25.2795, 55.3165], ["L006", 0, "Meats and Cuts Meat Trading LLC", "Dubai Investments Park", "", "050 164 6223", "Meat processor and wholesaler; needs steady frozen supply", "", 0, 24.985, 55.16], ["L007", 0, "Parmeet Ishwar Goods Wholesalers", "Al Aweer Market", "", "052 377 9399", "Wholesaler of meat and eggs at Al Aweer market", "", 0, 25.1715, 55.392], ["L008", 0, "Qazaq Gourmet Foodstuff Trading", "Al Warsan", "", "055 790 3364", "Meat trader near International City", "", 0, 25.161, 55.418], ["L009", 0, "Royal Lamb Meat Trading Co LLC", "Ras Al Khor Industrial", "", "050 313 7409", "Meat trader; could add frozen beef, chicken and seafood", "", 0, 25.18, 55.37], ["L010", 0, "Seaman King Sea Food Trading LLC", "Karama", "04 224 6553", "050 141 2795", "Seafood and meat trader in Karama", "", 0, 25.245, 55.303], ["L011", 0, "Seascape International General Trading", "Al Quoz 2", "04 339 1019", "", "Imports and wholesales chilled meat", "", 0, 25.145, 55.244], ["L012", 0, "Sunfield General Trading LLC", "Deira (Baniyas Rd)", "04 256 6702", "", "Fish, seafood and frozen food importer", "Office in Dubai Creek Tower", 0, 25.265, 55.31], ["L013", 0, "Al Khalsan General Trading LLC", "Al Muraqqabat", "04 268 5286", "050 654 6132", "Frozen seafood and frozen food wholesaler", "", 1, 25.262, 55.33], ["L014", 0, "Alshahik General Trading LLC", "", "04 326 0855", "050 485 3262", "Foodstuff trader dealing in chicken", "Address not listed; ask where they are", 2, null, null], ["L015", 0, "Italian Food Masters LLC", "Dubai Investments Park", "04 882 9791", "", "Meat merchant and importer supplying Italian kitchens", "", 0, 24.985, 55.16], ["L016", 1, "A R Y Foodstuff Trading LLC", "Al Ras, Deira", "04 232 5011", "055 432 2814", "Foodstuff trader in Al Ras wholesale market", "", 2, 25.269, 55.296], ["L017", 1, "Afro Asian Foodstuff LLC", "Al Ras, Deira", "04 259 2201", "055 483 5355", "Foodstuff trader in Al Ras", "", 2, 25.269, 55.296], ["L018", 1, "Arham Foodstuff / Alturab Foodstuff Trading", "Al Warsan", "04 564 4106", "055 618 0015", "Deals in frozen food and dry goods; warehouse in Warsan 1", "Two names listed at the same warehouse; another mobile 052 801 3692", 2, 25.161, 55.418], ["L019", 1, "Damasca Food Trading LLC", "Dubai Investments Park", "", "050 593 7853", "Foodstuff trader in DIP", "", 2, 24.985, 55.16], ["L020", 1, "Dar Al Qarneyn Trading Company LLC", "Deira (Baniyas Rd)", "04 232 4296", "052 557 0466", "Foodstuff trader, Twin Towers, Deira", "", 2, 25.265, 55.31], ["L021", 1, "First Farmex General Trading LLC", "Ras Al Khor Industrial 2", "050 625 3687", "050 342 9592", "Foodstuff trader in Ras Al Khor", "", 2, 25.188, 55.372], ["L022", 1, "Goharchin Foodstuffs Trading LLC", "Al Ras, Deira", "", "050 135 4254", "Foodstuff trader in Al Ras", "", 2, 25.269, 55.296], ["L023", 1, "Greencrop Food Stuff Trading", "Hor Al Anz", "", "054 797 3014", "Foodstuff trader in Hor Al Anz East", "Another mobile 056 288 1984", 2, 25.277, 55.342], ["L024", 1, "JMJ Zircon General Trading & Food Stuff", "Al Qusais Industrial 2", "", "054 578 0436", "Foodstuff trader in Qusais", "", 2, 25.284, 55.399], ["L025", 1, "Al Harbi Foodstuff Trading Co LLC", "Ras Al Khor Industrial 3", "04 320 2792", "", "Food supplier in Ras Al Khor", "", 3, 25.168, 55.38], ["L026", 1, "Al Rabiah Trading Company LLC", "Ras Al Khor Industrial", "04 320 3744", "", "Food importer and wholesaler; also supplies hotels and restaurants", "", 3, 25.18, 55.37], ["L027", 1, "Al Redha International General Trading", "Ras Al Khor Industrial", "04 333 5393", "", "Food importer supplying hotels and restaurants (HORECA)", "", 3, 25.18, 55.37], ["L028", 2, "Al Sada Meat Shop", "Karama Fish Market", "04 337 7703", "", "Meat shop in Karama market; buys frozen cuts", "", 0, 25.244, 55.305], ["L029", 2, "Abdulla Hassan Al Balooshi Trading Est", "Satwa", "04 342 2464", "", "Meat merchant near Satwa Clinic", "", 0, 25.229, 55.278], ["L030", 2, "Mohd Abdulla Meat House", "Deira (Maktoum St)", "04 221 4061", "", "Meat shop near Deira taxi stand", "", 0, 25.26, 55.32], ["L031", 2, "Public Meat House", "Waterfront Market, Deira", "04 226 4798", "", "Meat shop in the Deira fish market", "Listed at the old Deira Fish Market", 0, 25.2795, 55.3165], ["L032", 2, "Saleh Al Arif Meat Shop", "Deira", "04 271 2686", "", "Meat shop behind Zarouni Masjid, Deira", "", 0, 25.269, 55.31], ["L033", 2, "Al Sheraa Fisheries Centre", "Al Muraqqabat", "04 227 1803", "", "Fish centre and seafood restaurant; buys seafood daily", "", 4, 25.262, 55.33], ["L034", 3, "Procat Catering Services LLC", "Dubai Investments Park", "04 885 9990", "055 503 6484", "Labour camp catering; large daily volumes of chicken and meat", "", 5, 24.985, 55.16], ["L035", 3, "Unique Catering Services LLC", "Sheikh Zayed Rd", "04 305 0840", "", "Industrial catering company", "", 5, 25.224, 55.285], ["L036", 3, "Abela and Company LLC", "Garhoud", "04 282 0707", "", "Corporate and event caterer", "", 6, 25.244, 55.35], ["L037", 3, "Al Mazroui Catering Services Group", "Dubai Investments Park 2", "04 885 2899", "", "Caterer in DIP 2", "", 5, 24.994, 55.183], ["L038", 3, "Albert Abela Catering Services LLC", "Deira", "04 266 6227", "", "Caterer in Deira", "May be linked to Abela and Company", 5, 25.269, 55.31], ["L039", 3, "Fitnessbites Caters LLC", "Al Quoz 1", "04 576 0144", "058 576 1496", "Meal-plan and corporate caterer; buys chicken and fish", "", 6, 25.149, 55.238], ["L040", 3, "Almaraseem Hospitality", "Al Qusais", "04 258 3334", "", "Caterer in Al Qusais 3", "", 6, 25.277, 55.383], ["L041", 3, "Elements Catering Services LLC", "Al Quoz 4", "04 321 2669", "", "Event caterer with a central kitchen", "", 7, 25.13, 55.238], ["L042", 3, "Cedar Tree Catering", "Al Quoz", "04 346 7022", "", "Corporate caterer", "", 7, 25.145, 55.244], ["L043", 3, "Basil and Spice Catering", "Jebel Ali Free Zone", "04 883 3001", "", "Corporate and event caterer in JAFZA", "", 7, 25.01, 55.07], ["L044", 3, "Taste Studio Catering", "Jebel Ali Free Zone", "", "055 409 5540", "Corporate and event caterer", "", 7, 25.01, 55.07], ["L045", 3, "Bouffage Catering", "Dubai Maritime City", "", "050 154 2652", "Event and corporate caterer", "", 7, 25.269, 55.273], ["L046", 3, "Al Hamra Street", "Dubai Production City", "", "050 509 4060", "Event and corporate caterer", "", 7, 25.04, 55.19], ["L047", 3, "Epicure Catering Services LLC", "Al Quoz", "", "050 213 5742", "Corporate, event and school lunch caterer", "", 7, 25.145, 55.244], ["L048", 3, "Royal Treat Catering Services", "Dubai Investments Park", "04 885 6709", "", "Event and corporate caterer", "", 7, 24.985, 55.16], ["L049", 3, "Foodie Brands", "Al Quoz Industrial 3", "04 343 5446", "", "Corporate and event caterer with central kitchen", "", 7, 25.138, 55.231], ["L050", 4, "Zam Zam Mandi Restaurant", "Karama", "04 370 6777", "050 996 6918", "Mandi chain with several branches; heavy lamb and chicken use", "", 8, 25.245, 55.303], ["L051", 4, "Maraheb Restaurant", "Al Safa", "04 346 9996", "", "Mandi restaurant; lamb and chicken every day", "", 8, 25.185, 55.24], ["L052", 4, "Bait Al Mandi", "Al Muraqqabat", "04 262 9139", "", "Mandi restaurant; lamb and chicken every day", "", 8, 25.262, 55.33], ["L053", 4, "Raidan Mandi", "Al Nahda", "04 238 8160", "050 696 4632", "Mandi restaurant in Al Nahda", "", 8, 25.29, 55.37], ["L054", 4, "Makarem / Madfoon Al Sadda", "Al Barsha", "04 385 2323", "050 285 2798", "Two mandi restaurants on Hessa Street sharing one number", "", 8, 25.113, 55.198], ["L055", 4, "Halla Mandi", "Dubai Marina", "04 551 5530", "", "Mandi restaurant in Dubai Marina", "", 8, 25.08, 55.14], ["L056", 4, "Al Marhabani Restaurant", "Umm Suqeim", "04 394 9888", "", "Yemeni mandi; also a Hor Al Anz branch", "", 8, 25.15, 55.21], ["L057", 4, "Al Yemen Mandi", "Hor Al Anz", "04 266 2207", "050 479 1047", "Mandi restaurant in Hor Al Anz", "", 8, 25.277, 55.342], ["L058", 4, "Noor Al Mandi", "Al Nahda", "04 294 8584", "", "Mandi restaurant with several numbers listed", "", 8, 25.29, 55.37], ["L059", 4, "Aroos Damascus", "Al Muraqqabat", "04 221 9825", "", "Busy Syrian grill and shawarma restaurant", "", 9, 25.262, 55.33], ["L060", 4, "Shawerma & Furun", "Al Nahda", "04 263 9876", "056 818 9715", "Shawarma and bakery; buys chicken in bulk", "", 10, 25.29, 55.37], ["L061", 4, "Falafel & Shawarma", "Karama", "04 396 8301", "058 150 0066", "Shawarma shop in Karama", "", 10, 25.245, 55.303], ["L062", 4, "Dyar Al Sham", "International City", "04 430 8842", "", "Middle Eastern restaurant, Italy cluster", "", 11, 25.165, 55.41], ["L063", 5, "Pak Liyari Restaurant", "Meena Bazaar, Bur Dubai", "04 220 0418", "", "Pakistani restaurant with several branches", "", 12, 25.262, 55.296], ["L064", 5, "Al Ibrahimi Restaurant", "Karama", "04 397 7070", "", "Pakistani grill and karahi; heavy meat use", "", 12, 25.245, 55.303], ["L065", 5, "Daily Restaurant", "Karama", "04 337 3123", "", "Pakistani restaurant with several branches", "", 12, 25.245, 55.303], ["L066", 5, "Shehar-E-Karachi Restaurant", "Meena Bazaar, Bur Dubai", "04 351 0605", "", "Pakistani restaurant with several branches", "", 12, 25.262, 55.296], ["L067", 5, "Ravi Restaurant", "Satwa", "04 331 5353", "", "Well-known Pakistani restaurant, several branches", "", 12, 25.229, 55.278], ["L068", 5, "Nayaab Haandi", "Al Barsha", "04 351 3333", "", "Pakistani restaurant with several branches", "", 12, 25.113, 55.198], ["L069", 5, "Student Biryani", "Al Barsha", "04 452 9989", "", "Biryani chain; chicken and mutton in bulk", "", 12, 25.113, 55.198], ["L070", 5, "Biryani Hut", "Muhaisnah", "04 234 4885", "052 883 3248", "Biryani restaurant near Madina Mall", "", 13, 25.26, 55.41], ["L071", 5, "Afghan Khorasan Kabab", "Al Quoz", "04 338 9838", "", "Afghan kabab house; lamb and beef every day", "", 14, 25.145, 55.244], ["L072", 5, "Afghan Kabab House", "Naif, Deira", "04 222 3292", "", "Afghan kabab house behind Al Ghurair Mosque", "", 14, 25.271, 55.307], ["L073", 5, "Kabul Darbar", "Naif, Deira", "04 239 4445", "", "Afghan restaurant in Naif", "", 14, 25.271, 55.307], ["L074", 5, "Qasar Al Afghan Al Kabab", "Naif, Deira", "04 224 3300", "", "Afghan kabab restaurant on Al Musallah Street", "", 14, 25.271, 55.307], ["L075", 6, "Calicut Paragon", "Karama", "04 335 8700", "", "Busy Kerala restaurant; another branch in Al Nahda 04 251 2545", "", 15, 25.245, 55.303], ["L076", 6, "Aaraamam Restaurant", "Karama", "04 397 8139", "", "Kerala restaurant with several branches", "", 15, 25.245, 55.303], ["L077", 6, "Ustad Hotel", "Karama", "04 340 3111", "050 710 4237", "Kerala restaurant in Karama", "", 15, 25.245, 55.303], ["L078", 6, "Malabar Paris", "Karama", "04 357 8788", "056 844 5510", "Kerala restaurant in Karama", "", 15, 25.245, 55.303], ["L079", 6, "Lallumma's Restaurant", "Al Qusais", "04 262 1885", "056 509 8066", "Kerala restaurant on Baghdad Street", "", 15, 25.277, 55.383], ["L080", 6, "Adaminte Chayakada", "Al Qusais", "04 228 4822", "", "Kerala restaurant chain", "", 15, 25.277, 55.383], ["L081", 6, "Kanjikada Dubai", "Karama", "04 394 2550", "", "Kerala restaurant in Karama", "", 16, 25.245, 55.303], ["L082", 6, "Manchatti Restaurant", "Karama", "04 397 3388", "", "Kerala seafood and meat dishes", "", 16, 25.245, 55.303], ["L083", 6, "Thakkolam Restaurant", "Karama", "04 321 1819", "", "Kerala restaurant near ADCB metro", "", 16, 25.245, 55.303], ["L084", 6, "Gazebo", "Port Saeed, Deira", "04 256 6999", "", "North Indian chain; biryani and kebabs", "", 9, 25.254, 55.33], ["L085", 6, "Royal Hyderabad Restaurant", "International City", "04 432 8609", "", "Hyderabadi biryani; Greece cluster", "", 11, 25.165, 55.41], ["L086", 7, "Dampa Seafood Grill", "Port Saeed, Deira", "04 299 0884", "", "Seafood grill; shrimps, crab and squid", "", 4, 25.254, 55.33], ["L087", 7, "Yahya Seafood Restaurant", "Waterfront Market, Deira", "", "050 940 9591", "Seafood restaurant at Waterfront Market", "", 4, 25.2795, 55.3165], ["L088", 7, "Emirates Sea Restaurant", "Abu Hail", "04 220 8686", "", "Seafood restaurant in Abu Hail", "", 4, 25.28, 55.335], ["L089", 7, "Fresh Fish Restaurant", "Al Muteena", "", "052 601 4196", "Fish restaurant on Al Muteena Street", "", 4, 25.27, 55.326], ["L090", 7, "MotaFish Restaurant", "Al Qusais", "800 66823474", "", "Kerala seafood chain; also Al Barsha", "", 15, 25.277, 55.383], ["L091", 8, "Chongqing Noodle House", "International City", "", "050 284 0038", "Chinese restaurant, China cluster; good fit for your 中文 quotes", "", 17, 25.165, 55.41], ["L092", 8, "Lucky Panda Restaurant", "International City", "", "055 587 7298", "Chinese restaurant, China cluster; good fit for your 中文 quotes", "", 17, 25.165, 55.41], ["L093", 8, "Beijing Chinese Restaurant", "Abu Hail", "04 343 7674", "055 505 0865", "Chinese restaurant near Al Mamzar Centre", "", 13, 25.28, 55.335], ["L094", 8, "Bruce Lunchbox", "International City", "", "050 685 1911", "Chinese lunchbox kitchen in International City", "", 13, 25.165, 55.41], ["L095", 8, "Nine Squares Restaurant", "International City", "04 526 0478", "", "Pan-Asian restaurant, France cluster", "", 11, 25.165, 55.41], ["L096", 9, "Hot Palayok Restaurant", "Karama", "04 221 9797", "", "Filipino restaurant; chicken, beef and seafood dishes", "", 18, 25.245, 55.303], ["L097", 9, "Dagat Dagatan", "Al Rigga", "04 274 0305", "055 978 9296", "Filipino seafood restaurant", "", 18, 25.263, 55.322], ["L098", 9, "Paluto Restaurant", "Waterfront Market, Deira", "", "054 581 2130", "Filipino seafood restaurant at Waterfront Market", "", 18, 25.2795, 55.3165], ["L099", 9, "Talk Hang", "Port Saeed, Deira", "04 255 5130", "", "Filipino restaurant, Centurion Star Tower", "", 18, 25.254, 55.33], ["L100", 9, "Carinderia Ni Tandang Sora", "Port Saeed, Deira", "04 297 1835", "", "Filipino restaurant; also a Karama branch", "", 18, 25.254, 55.33]].map(r => ({ id: r[0], group: LGROUPS[r[1]], name: r[2], area: r[3], phone: r[4], mobile: r[5], why: r[6], note: r[7], source: LSRC[r[8]], alat: r[9], alng: r[10] }));
+const LGROUP_ZH = {"Meat & seafood traders": "肉类及海鲜贸易商", "Foodstuff traders": "食品贸易公司", "Butchers & fish shops": "肉店及鱼店", "Catering companies": "餐饮配送公司", "Mandi & Arabic restaurants": "曼迪及阿拉伯餐厅", "Pakistani & Afghan restaurants": "巴基斯坦及阿富汗餐厅", "Indian & Kerala restaurants": "印度及喀拉拉餐厅", "Seafood restaurants": "海鲜餐厅", "Chinese & Asian restaurants": "中餐及亚洲餐厅", "Filipino restaurants": "菲律宾餐厅", "Other": "其他"};
+const lgT = g => LANG === "zh" && LGROUP_ZH[g] ? LGROUP_ZH[g] : g;
+const LST = ["new", "contacted", "quote", "customer"];
+const LST_NAME = { new: "New", contacted: "Contacted", quote: "Quote sent", customer: "Customer" };
+let LSTATE = LS.get("leadState", {});   // id -> { st, note, lat, lng, at }
+let LXTRA = LS.get("leadsX", []);       // leads added on this phone
+let ldFilt = { st: "all", group: "", area: "", q: "" }, ldNear = null, ldOpenId = null, ldEditId = null;
+const saveLState = () => LS.set("leadState", LSTATE);
+const saveLX = () => LS.set("leadsX", LXTRA);
+const allLeads = () => [...LEAD_SEED, ...LXTRA];
+const leadById = id => allLeads().find(l => l.id === id);
+const lst = id => (LSTATE[id] && LSTATE[id].st) || "new";
+function setLeadSt(id, st){ const o = LSTATE[id] || (LSTATE[id] = {}); o.st = st; o.at = nowISO(); saveLState(); }
+const isMob = p => { const d = waNumber(p); return /^9715\d{8}$/.test(d); };
+const leadMob = l => [l.mobile, l.phone].find(isMob) || "";
+const leadCall = l => l.phone || l.mobile || "";
+function leadLoc(l){ const o = LSTATE[l.id]; if (o && o.lat != null && o.lng != null) return { lat: o.lat, lng: o.lng, exact: true }; if (l.lat != null && l.lng != null) return { lat: l.lat, lng: l.lng, exact: true }; if (l.alat != null && l.alng != null) return { lat: l.alat, lng: l.alng, exact: false }; return null; }
+function leadMap(l){ const p = leadLoc(l); if (p && p.exact) return `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`; return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(l.name + " " + (l.area || "") + " Dubai"); }
+function defaultLeadMsg(){
+  const me = S.salesperson || "", co = S.company || "Wadi Darbat Foodstuff Trading";
+  if (LANG === "zh") return `您好，{name}！我是 ${co} 的 ${me}。我们公司在迪拜 Al Karama，供应冷冻鸡肉、牛肉、羊肉、虾、鱼及其他海鲜，客户包括餐厅、餐饮公司和贸易商。可以发一份我们的价格表给您吗？谢谢！`;
+  return `Hello {name} team, this is ${me} from ${co}, Al Karama, Dubai. We supply frozen chicken, beef, mutton, shrimps, fish and other seafood to restaurants, caterers and traders. May I send you our price list? Thank you.`;
+}
+const leadMsg = () => (LANG === "zh" ? S.leadMsgZh : S.leadMsg) || defaultLeadMsg();
+function leadWaUrl(l){ return "https://wa.me/" + waNumber(leadMob(l)) + "?text=" + encodeURIComponent(leadMsg().replace(/\{name\}/g, l.name)); }
+
+function fillLeadFilters(){
+  const all = allLeads();
+  const gs = [...new Set([...LGROUPS, ...all.map(l => l.group)])];
+  const cnt = k => all.filter(l => l.group === k).length;
+  $("#ldGroup").innerHTML = `<option value="">${tr("All types")} (${all.length})</option>` + gs.filter(cnt).map(g => `<option value="${esc(g)}"${ldFilt.group === g ? " selected" : ""}>${esc(lgT(g))} (${cnt(g)})</option>`).join("");
+  const areas = [...new Set(all.map(l => l.area || ""))].sort((a, b) => (a ? 0 : 1) - (b ? 0 : 1) || a.localeCompare(b));
+  $("#ldArea").innerHTML = `<option value="">${tr("All areas")}</option>` + areas.map(a => `<option value="${esc(a || "__none")}"${ldFilt.area === (a || "__none") ? " selected" : ""}>${esc(a || tr("Area not listed"))}</option>`).join("");
+  if (ldFilt.area && !areas.map(a => a || "__none").includes(ldFilt.area)) ldFilt.area = "";
+  $("#laGroup").innerHTML = [...gs, "Other"].filter((g, i, a) => a.indexOf(g) === i).map(g => `<option value="${esc(g)}">${esc(lgT(g))}</option>`).join("");
+}
+function leadRow(l){
+  const st = lst(l.id), loc = leadLoc(l), sub = [esc(lgT(l.group))];
+  if (l.area) sub.push(esc(l.area));
+  if (ldNear && loc) { const k = km(ldNear, loc); sub.push(`<span class="ldist">${loc.exact ? tr("{k} km", {k: k.toFixed(1)}) : tr("≈{k} km (area)", {k: Math.max(1, Math.round(k))})}</span>`); }
+  const why = l.why, myNote = LSTATE[l.id] && LSTATE[l.id].note;
+  const mob = leadMob(l), call = leadCall(l);
+  return `<div class="item lead" data-lid="${esc(l.id)}"><div class="nm">
+    <div class="t" data-lopen>${esc(l.name)} <span class="lst ${st}">${tr(LST_NAME[st])}</span></div>
+    <div class="s" data-lopen>${sub.join(" · ")}</div>
+    ${why ? `<div class="s why" data-lopen>${esc(why)}</div>` : ""}
+    ${myNote ? `<div class="s" data-lopen>📝 ${esc(myNote)}</div>` : ""}
+    <div class="rbar">
+      ${mob ? `<a class="sbtn g" data-lwa href="${leadWaUrl(l)}" target="_blank" rel="noopener">${tr("WhatsApp")}</a>` : ""}
+      ${call ? `<a class="sbtn" data-lcall href="tel:${esc(String(call).replace(/[^\d+]/g, ""))}">${tr("Call")}</a>` : ""}
+      <a class="sbtn" href="${leadMap(l)}" target="_blank" rel="noopener">${tr("Map")}</a>
+      <button type="button" class="sbtn" data-lquote>${tr("Quote")}</button>
+      <span class="sp"></span>
+      <select class="lsel" data-lst aria-label="${tr("Status")}">${LST.map(v => `<option value="${v}"${v === st ? " selected" : ""}>${tr(LST_NAME[v])}</option>`).join("")}</select>
+    </div></div></div>`;
+}
+function renderLeads(){
+  const all = allLeads(), q = normName(ldFilt.q);
+  const base = all.filter(l => (!ldFilt.group || l.group === ldFilt.group) && (!ldFilt.area || (l.area || "__none") === ldFilt.area) && (!q || normName([l.name, l.area, l.group, lgT(l.group), l.why, (LSTATE[l.id] || {}).note].join(" ")).includes(q)));
+  const counts = { all: base.length }; LST.forEach(v => counts[v] = base.filter(l => lst(l.id) === v).length);
+  $("#ldStChips").innerHTML = ["all", ...LST].map(v => `<button type="button" class="chip${ldFilt.st === v ? " on" : ""}" data-lchip="${v}">${v === "all" ? tr("All") : tr(LST_NAME[v])} ${counts[v]}</button>`).join("");
+  let list = base.filter(l => ldFilt.st === "all" || lst(l.id) === ldFilt.st);
+  if (ldNear) { const d = l => { const p = leadLoc(l); return p ? km(ldNear, p) : Infinity; }; list = list.slice().sort((a, b) => d(a) - d(b)); }
+  const noLoc = ldNear ? list.filter(l => !leadLoc(l)).length : 0;
+  $("#ldCount").textContent = tr(list.length === 1 ? "{n} lead" : "{n} leads", {n: list.length}) + (ldNear ? tr(" · sorted by distance from you") : "") + (noLoc ? " · " + tr("Leads without a location are at the end.") : "");
+  $("#ldList").innerHTML = list.length ? list.map(leadRow).join("") : `<div class="muted" style="padding:10px 0">${tr("No leads match.")}</div>`;
+  $("#ldNear").classList.toggle("on", !!ldNear);
+}
+function quoteForLead(l){
+  const apply = () => {
+    if (Q.saved) Q = newQuote();
+    Q.customer.name = l.name; Q.customer.phone = leadMob(l) || l.phone || ""; Q.customer.addr = l.area ? l.area + ", Dubai" : "Dubai";
+    Q.leadId = l.id; saveDraft(); updateBadge(); showTab(Q.lines.length ? "quote" : "products");
+    toast(tr("Quote for {name}: pick products, then share.", {name: l.name}));
+  };
+  const cur = normName(Q.customer.name);
+  if (!Q.saved && cur && cur !== normName(l.name) && Q.lines.length) confirmSheet(tr("Put {name} on the current quote?", {name: l.name}), tr("The products you picked stay. Only the customer details change."), apply);
+  else apply();
+}
+function leadAfterSend(kind){
+  const id = Q.leadId; if (!id || !leadById(id)) return;
+  const st = lst(id), rank = LST.indexOf(st), want = LST.indexOf(kind);
+  if (want > rank) { setLeadSt(id, kind); if (!$("#tab-leads").hidden) renderLeads(); }
+}
+function leadToCustomer(l){
+  const p = leadLoc(l);
+  ensureCustomer(l.name, { phone: leadMob(l) || l.phone || "", area: l.area || "", lat: p && p.exact ? p.lat : null, lng: p && p.exact ? p.lng : null });
+  queueSync(); toast(S.sheetUrl ? tr("Added to your customers and to the Google Sheet backup") : tr("Added to your customers"));
+}
+function openLead(id){
+  const l = leadById(id); if (!l) return; ldOpenId = id;
+  const o = LSTATE[id] || {};
+  $("#lmTitle").textContent = l.name;
+  const tel = p => `<a href="tel:${esc(String(p).replace(/[^\d+]/g, ""))}">${esc(p)}</a>`;
+  const lines = [`<div class="muted">${esc(lgT(l.group))}${l.area ? " · " + esc(l.area) : ""}</div>`];
+  if (l.phone) lines.push(`${tr("Phone")}: ${tel(l.phone)}`);
+  if (l.mobile) lines.push(`${tr("Mobile")}: ${tel(l.mobile)}`);
+  if (l.why) lines.push(`${tr("Why")}: ${esc(l.why)}`);
+  if (l.note) lines.push(`${tr("Note")}: ${esc(l.note)}`);
+  lines.push(l.source ? `<span class="muted">${tr("Source")}: <a href="${esc(l.source)}" target="_blank" rel="noopener">${tr("open listing")}</a></span>` : `<span class="muted">${tr("Added by you")}</span>`);
+  $("#lmInfo").innerHTML = lines.join("<br>");
+  document.querySelectorAll("#lmSt button").forEach(b => b.classList.toggle("on", b.dataset.v === lst(id)));
+  $("#lmNote").value = o.note || "";
+  const own = LXTRA.some(x => x.id === id); $("#lmDelete").hidden = !own; $("#lmEdit").hidden = !own; $("#lmEdit").parentNode.style.gridTemplateColumns = own ? "1fr 1fr" : "1fr";
+  showLmLoc(); $("#leadModal").hidden = false;
+}
+function showLmLoc(){
+  const l = leadById(ldOpenId); const p = l && leadLoc(l);
+  $("#lmLoc").textContent = !p ? tr("No location for this lead. Save it when you visit, or open the map.") : p.exact ? tr("Exact location saved ({a}, {b})", {a: p.lat.toFixed(5), b: p.lng.toFixed(5)}) : tr("Only the area is known, so distances are approximate. Save the location when you visit.");
+}
+function closeLead(){
+  const id = ldOpenId; if (!id) return;
+  const note = $("#lmNote").value.trim(), o = LSTATE[id] || {};
+  if (note !== (o.note || "")) { LSTATE[id] = Object.assign(o, { note, at: nowISO() }); saveLState(); }
+  $("#leadModal").hidden = true; ldOpenId = null; renderLeads();
+}
+function openLeadAdd(id){
+  ldEditId = id || null; const l = id ? LXTRA.find(x => x.id === id) : null;
+  fillLeadFilters();
+  $("#laTitle").textContent = l ? tr("Edit lead") : tr("Add lead");
+  $("#laName").value = l ? l.name : ""; $("#laGroup").value = l ? l.group : (ldFilt.group || LGROUPS[0]); $("#laArea").value = l ? l.area : "";
+  $("#laMob").value = l ? l.mobile : ""; $("#laPhone").value = l ? l.phone : ""; $("#laWhy").value = l ? l.why : "";
+  $("#leadAddModal").hidden = false; setTimeout(() => $("#laName").focus(), 60);
+}
+function saveLeadAdd(){
+  const name = $("#laName").value.trim().replace(/\s+/g, " "); if (!name) { toast(tr("Enter the business name")); return; }
+  let l = ldEditId ? LXTRA.find(x => x.id === ldEditId) : null;
+  if (!l) { l = { id: "X" + uid(), note: "", source: "", alat: null, alng: null }; LXTRA.push(l); }
+  Object.assign(l, { name, group: $("#laGroup").value || "Other", area: $("#laArea").value.trim(), mobile: $("#laMob").value.trim(), phone: $("#laPhone").value.trim(), why: $("#laWhy").value.trim() });
+  saveLX(); $("#leadAddModal").hidden = true; fillLeadFilters(); renderLeads(); toast(tr("Lead saved"));
+  if (ldOpenId === l.id) openLead(l.id);
+}
+// events
+$("#ldQ").addEventListener("input", e => { ldFilt.q = e.target.value; renderLeads(); });
+$("#ldGroup").addEventListener("change", e => { ldFilt.group = e.target.value; renderLeads(); });
+$("#ldArea").addEventListener("change", e => { ldFilt.area = e.target.value; renderLeads(); });
+$("#ldStChips").addEventListener("click", e => { const b = e.target.closest("[data-lchip]"); if (!b) return; ldFilt.st = b.dataset.lchip; renderLeads(); });
+$("#ldNear").onclick = async () => {
+  if (ldNear) { ldNear = null; renderLeads(); toast(tr("Showing the list order again")); return; }
+  const b = $("#ldNear"), t = b.textContent; b.textContent = tr("Getting your location…");
+  try { ldNear = await getPosition(); renderLeads(); window.scrollTo(0, 0); toast(tr("Sorted nearest first")); } catch(e) { toast(e.message); }
+  b.textContent = t; b.classList.toggle("on", !!ldNear);
+};
+$("#ldAdd").onclick = () => openLeadAdd();
+$("#ldMsgBtn").onclick = () => { $("#lmsgText").value = leadMsg(); $("#leadMsgModal").hidden = false; };
+$("#lmsgReset").onclick = () => { $("#lmsgText").value = defaultLeadMsg(); };
+$("#lmsgSave").onclick = () => { const v = $("#lmsgText").value.trim(); const k = LANG === "zh" ? "leadMsgZh" : "leadMsg"; S[k] = v && v !== defaultLeadMsg() ? v : ""; saveSettings(); $("#leadMsgModal").hidden = true; renderLeads(); toast(tr("Message saved")); };
+$("#ldList").addEventListener("change", e => {
+  const sel = e.target.closest("[data-lst]"); if (!sel) return; const id = sel.closest("[data-lid]").dataset.lid; const l = leadById(id);
+  setLeadSt(id, sel.value); if (sel.value === "customer" && l) leadToCustomer(l); renderLeads();
+});
+$("#ldList").addEventListener("click", e => {
+  const it = e.target.closest("[data-lid]"); if (!it) return; const l = leadById(it.dataset.lid); if (!l) return;
+  if (e.target.closest("[data-lwa]") || e.target.closest("[data-lcall]")) { if (lst(l.id) === "new") { setLeadSt(l.id, "contacted"); setTimeout(renderLeads, 300); toast(tr("Marked as contacted")); } return; }
+  if (e.target.closest("[data-lquote]")) { quoteForLead(l); return; }
+  if (e.target.closest("[data-lopen]")) openLead(l.id);
+});
+$("#lmSt").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || !ldOpenId) return; const l = leadById(ldOpenId); setLeadSt(ldOpenId, b.dataset.v); document.querySelectorAll("#lmSt button").forEach(x => x.classList.toggle("on", x === b)); if (b.dataset.v === "customer" && l) leadToCustomer(l); });
+$("#lmHere").onclick = async () => {
+  const id = ldOpenId, b = $("#lmHere"), t = b.textContent; b.textContent = tr("Getting location…");
+  try { const p = await getPosition(); const o = LSTATE[id] || (LSTATE[id] = {}); o.lat = p.lat; o.lng = p.lng; o.at = nowISO(); saveLState(); showLmLoc(); const l = leadById(id); toast(tr("Location saved for {name}", {name: l ? l.name : ""})); } catch(e) { toast(e.message); }
+  b.textContent = t;
+};
+$("#lmClose").onclick = closeLead;
+$("#leadModal").addEventListener("click", e => { if (e.target.id === "leadModal") closeLead(); });
+$("#lmEdit").onclick = () => { const id = ldOpenId; closeLead(); openLeadAdd(id); };
+$("#lmDelete").onclick = () => { const id = ldOpenId, l = leadById(id); if (!l) return; $("#leadModal").hidden = true; confirmSheet(tr("Delete {name}?", {name: l.name}), tr("This lead and its note will be removed from this phone."), () => { LXTRA = LXTRA.filter(x => x.id !== id); delete LSTATE[id]; saveLX(); saveLState(); ldOpenId = null; fillLeadFilters(); renderLeads(); toast(tr("Lead deleted")); }); };
+$("#laCancel").onclick = () => { $("#leadAddModal").hidden = true; };
+$("#laSave").onclick = saveLeadAdd;
+$("#leadMsgModal").addEventListener("click", e => { if (e.target.id === "leadMsgModal") $("#leadMsgModal").hidden = true; });
+fillLeadFilters();
+
+
 /* ---------- Tabs & events ---------- */
 let CUR_TAB = "products";
 function showTab(t){
   CUR_TAB = t;
-  ["products","quote","collect","route","settings"].forEach(x => $("#tab-" + x).hidden = x !== t);
+  ["products","quote","collect","route","leads","settings"].forEach(x => $("#tab-" + x).hidden = x !== t);
   document.querySelectorAll("nav.tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
   if (t === "quote") { renderQuote(); updateWaLink(); }
   if (t === "settings") renderSettings();
+  if (t === "leads") renderLeads();
   if (t === "products") refreshCatalog();
   if (t === "collect") { if (colView === "history") renderHistoryDays(); else renderCollect(); }
   if (t === "route") { if (rtView === "cust") renderCustomers(); else if (rtView === "saved") renderSaved(); else renderRoute(); }
